@@ -14,8 +14,8 @@ Start with the [project definitions](assets/core/definitions.md) for identity, p
 
 1. **Create a topic** — Establish a scoped topic with `info.md` and a `source/` subfolder, and add it to the master index.
 2. **Learn information** — Register each supplied document under the topic's `source/` with its original source, summary, description and an optional useful transcription; update the topic overview.
-3. **Search information** — Inspect topics or search registered records for a question and return attributed findings.
-4. **Create reports** — Use registered evidence to create a cited report and register it in the master index for human review.
+3. **Show knowledge** — Display the topic inventory or inspect one topic and its sources.
+4. **Search knowledge** — Query registered records and return attributed findings and gaps in chat.
 
 Enter the cycle through the requested action. Create or change knowledge only on an explicit request. A single agent can run each workflow and return decisions to the user.
 
@@ -37,7 +37,6 @@ Match the request to an action below and follow its owning skill. Keep workflow 
 | Knowledge operations | Learn information | Learn info about {topic} | For each document: preflight topic and source → create document info under source/ → decide transcription → update topic summary and list → check consistency and report. | [info-learn](skills/info-learn/SKILL.md) |
 | Knowledge operations | Search information | Show knowledge [ALL or topic] | Inspect topics → show source-backed information and report gaps. | [knowledge-show](skills/knowledge-show/SKILL.md) |
 | Knowledge operations | Search information | Search knowledge {query} [in {topic}] | Search indexed records → inspect evidence → return citations and coverage gaps. | [knowledge-search](skills/knowledge-search/SKILL.md) |
-| Knowledge operations | Create reports | Create report {purpose} [from {topics}] | Inspect registered evidence → write a cited report → register it in Knowledge reports → verify and return for review. | [report-create](skills/report-create/SKILL.md) |
 | Implementation | Bounded component | Request approved plan step | Implement → test → assess → human review | Select from the [skills index](skills/INDEX.md) for that component. |
 | Validation | Basic project check | Validate project | Check structure, definitions schema, controls, dispatcher routes and index freshness → record findings in the canonical validation sequence → review results | [project-maintain](skills/project-maintain/SKILL.md), [project-verify](skills/project-verify/SKILL.md) for report format |
 | Documentation | Project documentation | Maintain documentation | Maintain definitions, requirements and validation in `assets/core/` using the target identity → check local evidence, skill ownership and applicable artifacts; README work only when applicable or directly requested | [document-maintain](skills/document-maintain/SKILL.md), [agent-maintain](skills/agent-maintain/SKILL.md); [readme-maintain](skills/readme-maintain/SKILL.md) and [infographics-maintain](skills/infographics-maintain/SKILL.md) when applicable |
@@ -66,8 +65,7 @@ schema in the `topic-create` skill package, and skill instructions in their
 packages. The master index contains a Knowledge reports table for reports
 created from knowledge, followed by a Knowledge topics table. Project control
 documents are linked above, not listed as knowledge reports. Topic creation
-preserves the reports table. Report creation adds its entry while preserving
-the topic table and other content. Do not create
+preserves the reports table. When a project needs a report, its purpose-specific skill owns creation, revisions, citations and the report’s index entry. Route the request to that skill when installed. If it is missing, identify the capability gap. Do not create
 a topic index under `assets/knowledge/`.
 A README requires an applicable project release profile or a direct request;
 create a nested README only when the user explicitly requests one.

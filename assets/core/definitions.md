@@ -19,7 +19,7 @@ Knowledge Studio succeeds TeamK as the starting point for new projects. Each pro
   documents and their short summaries.
 - Register each document with its original source reference, summary,
   description and an optional useful transcription.
-- Help people and agents find and inspect knowledge and create reports from it.
+- Help people and agents retrieve attributed findings from registered sources.
 - Provide reusable actions and skills with clear human-review boundaries.
 - Let a target project start from a portable clone of the project baseline.
 
@@ -31,7 +31,7 @@ defines one topic `info.md` and a `source/` subfolder containing one
 `{document}_source.md` transcription. The master
 `INDEX.md` lists reports created from knowledge and knowledge
 topics in separate tables; project control documents are not knowledge reports.
-The knowledge graph is represented by links from report claims to document records and from those records to original sources. Cite a passage or locator when available and identify disagreement and uncertainty. Connecting related topics is
+The knowledge graph is represented by links from findings to document records and from those records to original sources. Cite a passage or locator when available and identify disagreement and uncertainty. Connecting related topics is
 not a supported feature.
 
 ## Operating cycle overview
@@ -49,16 +49,7 @@ as the visual standard. Its connectors and agents are a conceptual illustration,
 not proof of topic-linking functionality, a graph database implementation or a
 required multi-agent runtime.
 
-The knowledge cycle is **create a topic → learn information → search
-information → create reports**. Topic creation establishes a scoped place for
-knowledge. Learning retains original source references, summarizes documents,
-and decides whether a transcription is useful.
-Search finds relevant knowledge, and report creation communicates it for a
-purpose. Actions may be requested independently when their preconditions hold.
-Show knowledge displays a topic or the inventory. Search knowledge returns
-attributed findings from registered records. Create report saves a cited local
-report and adds it to the master index for human review. The dispatcher in
-AGENTS.md defines actions and human handoffs.
+The knowledge loop has four public actions. Create a topic establishes its scope. Learn information registers each document with its original source and an optional transcription. Show knowledge displays the inventory or a topic’s records. Search knowledge returns attributed findings and gaps in chat. A project that needs a report supplies a skill for that report’s purpose. The skill owns creation, ongoing maintenance and the report’s entry in the project index.
 
 The project-development lifecycle is **intention → requirements →
 implementation → validation → documentation → verification → release**.
@@ -82,4 +73,4 @@ The `assets/` directory holds the groups of files Knowledge Studio maintains or 
 - `assets/core/` Project definitions, requirements and validation evidence.
 - `assets/diagrams/` Project diagrams and briefs.
 - `assets/knowledge/` Topic overviews and their registered source records.
-- `assets/reports/` Cited knowledge reports created on request and listed in the master index.
+- `assets/reports/` Cited reports created and maintained by purpose-specific skills and listed in the master index.

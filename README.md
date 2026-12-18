@@ -2,12 +2,14 @@
 
 <p align="center">A base project template for building AI-enabled solutions around knowledge and agent skills.</p>
 
-![Documents, information, and conversations feed a four-stage knowledge workflow with human review and topic-based records](assets/diagrams/knowledge-workflow.png)
+![Example project that extends topic and source management with report output](assets/diagrams/knowledge-workflow.png)
+
+*The report output in this example belongs to a purpose-specific project skill.*
 
 <p align="center">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent-Skills-teal">
   <img alt="Python 3.12 and 3.15" src="https://img.shields.io/badge/Python-3.12%20%7C%203.15-blue">
-  <img alt="Skills: 14" src="https://img.shields.io/badge/Skills-14-blue">
+  <img alt="Skills: 13" src="https://img.shields.io/badge/Skills-13-blue">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green"></a>
 </p>
 
@@ -15,13 +17,9 @@
 
 Knowledge Studio starts from a premise shared by every project built from the template. An AI-enabled solution is a knowledge management system extended with agentic capabilities. Each project uses two loops.
 
-**Build the system.** Define what the agent should do and how to check its work. Develop each skill through Define → Requirements → Implement → Validate → Index → Verify → Release.
+**Loop 2 — Knowledge management actions.** Create topics, register sources, browse records and search for evidence. Each topic links to its documents, and each document retains its original source. Projects can add skills that create and maintain reports for a particular purpose.
 
-**Build knowledge.** Use the installed skills to register sources, find evidence and write cited reports. Knowledge Studio stores each topic in a folder of Markdown records. A topic overview links to its documents, each document retains its source, and reports cite the records behind their findings. Reusable agent skills guide this work in a local clone.
-
-The diagram shows a conceptual view of the knowledge base. A single agent can run the workflows using the files in the checkout.
-
-<p align="center"><strong>Create a topic → Learn information → Search information → Create reports</strong></p>
+**Loop 1 — Core development.** Define what the agent should do and how to check its work. Develop each skill through Define → Requirements → Implement → Validate → Index → Verify → Release.
 
 Each action can be requested independently when its preconditions are met. A human remains responsible for decisions and review.
 
@@ -82,9 +80,13 @@ Ask the agent to `Refresh project skills` to review updates from Knowledge Studi
 
 These are requests to the agent, not shell commands. Detailed workflows are in the [skills catalog](skills/INDEX.md).
 
-- `Create skill {name}` starts the system loop by defining a capability and its acceptance checks.
-- `Show knowledge [ALL or topic]` displays available topics or a topic's source-backed information without changing files.
+### Loop 2 — Knowledge management actions
+
 - `Create topic {name}` creates a topic overview under `assets/knowledge/` and adds it to the master index.
 - `Learn info about {topic}` registers each supplied document, retains its source reference, and updates the topic summary and document list.
+- `Show knowledge [ALL or topic]` displays available topics or a topic’s source-backed information.
 - `Search knowledge {query} [in {topic}]` finds supporting records and returns cited findings and gaps in chat.
-- `Create report {purpose} [from {topics}]` saves a cited report under `assets/reports/` and registers it in the master report table for review.
+
+### Loop 1 — Core development
+
+- `Create skill {name}` defines a capability and its acceptance checks.
