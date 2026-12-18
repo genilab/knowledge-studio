@@ -86,7 +86,7 @@ Then, open `«folder»` in your AI coding agent. «Introduce the task.»
 
 ### Overview
 
-Explain the purpose, vision and operating principle in that order. Let the opening sentences introduce each idea without separate headings. Introduce the cycle with “The operating cycle follows the sequence below.” Show the steps in order with arrows. Repeat each step as a bold bullet label followed by one sentence explaining how it advances the project’s vision. When the project has an infographic, follow its sequence and explain how people review the agent’s work. Identify any illustrated outputs that require specialized skills.
+Explain the purpose, vision and operating principle in that order. Let the opening sentences introduce each idea without separate headings. Introduce the cycle with “The operating cycle follows the sequence below.” Show the steps in order with arrows. Repeat each step as a bold bullet label followed by one sentence explaining how it advances the project’s vision. When the project has an infographic, follow its sequence and explain how people review the agent’s work. Check illustrated capabilities against the public catalog before describing them as available.
 
 Close the overview with **Why do we need this?** Explain the need in the reader’s context and give three concrete benefits. Start each bullet with a short bold phrase and explain how the project delivers that benefit. For Knowledge Studio, cover traceability, review as work progresses and retrieval by topic.
 
@@ -108,7 +108,7 @@ List primary actions directly under the heading. Use the exact public request in
 
 ## Component choices and checks
 
-Use the verified clone URL and project destination in setup examples. If AGENTS.md is absent, point readers to the skill catalog. Embed the selected infographic with a project-relative link and meaningful alt text when both components are selected for composition. A README can stand alone. Preserve a kept README and report a proposed embed change for a later update.
+Use the verified clone URL and project destination in setup examples. If AGENTS.md is absent, point readers to the skill catalog. Embed the selected infographic with a project-relative link and meaningful alt text when both components are selected for composition. Omit captions about which skill owns an illustrated output unless the user requests one. A README can stand alone. Preserve a kept README and report a proposed embed change for a later update.
 
 Check the author’s wording, inline notes and any explicit format exceptions. Record the applicable findings in the project’s validation record.
 

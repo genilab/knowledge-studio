@@ -4,8 +4,6 @@
 
 ![Example project that extends topic and source management with report output](assets/diagrams/knowledge-workflow.png)
 
-*The report output in this example belongs to a purpose-specific project skill.*
-
 <p align="center">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent-Skills-teal">
   <img alt="Python 3.12 and 3.15" src="https://img.shields.io/badge/Python-3.12%20%7C%203.15-blue">
