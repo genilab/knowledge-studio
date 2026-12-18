@@ -11,3 +11,5 @@
 - Guidelines [PASSED] -- Instructions separate assessment, implementation and sharing, with portable paths.
 - Structure [PASSED] -- Required files, catalog entry, documented code justification and tests are present.
 - Operation [PASSED] -- The workflow specifies requirement-by-requirement evidence and catalog refresh; the current structural checks cover the active package inventory and catalog evidence.
+- README maintenance [PASSED] -- The indexing instructions route authorized edits to the README skill. They distinguish reader benefits and decisions in the walkthroughs from complete requests and results in the action reference. Internal skills remain outside the public list.
+- AGENTS.md maintenance [PASSED] -- Reviewed the indexing step for changes to startup, routes, handling or checks. A sample action rename required updates in the opening, cycle and dispatcher. The internal owner stayed outside the public table.

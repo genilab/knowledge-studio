@@ -1,21 +1,88 @@
 ---
 name: agent-maintain
-description: Create, revise or review a project's AGENTS.md when its entry points, shared working rules or skill routing need attention.
+description: Create, update or review a project's AGENTS.md for first use, request routing and safe handling of project records. Use internally during specialization, skill changes, verification or a direct AGENTS.md request.
 ---
 
 # Maintain project instructions
 
-Internal component skill. Run on a Create or Update selection or direct request. During specialization Keep preserves the existing file and Skip leaves it absent. On a later creation or update record the component choice in project definitions. Keep public dispatch separate from the internal component skills. The skills catalog provides discovery when AGENTS.md is skipped.
+## Workflow
 
-Use `## Operations` in AGENTS.md with `### Operating cycle` and `### Action dispatcher`. Use the dispatcher columns `Cycle | Subcycle | Action | Workflow | Owning skills` in that order. Write the action as a request the user can make and the workflow as a short description of its outcome or handoffs.
-Project definitions explain the purpose of the cycle and its activities in overview.
+1. **Confirm scope.** Use the target’s component choice. Create or Update authorizes the selected work. Keep preserves the file byte for byte. Skip leaves it absent and the skills catalog provides discovery. Record a changed choice in the target definitions on a direct creation or update request. Review leaves the project instructions and choice untouched.
+2. **Trace the work.** Read the existing instructions, including narrower rules in the affected directories. Check the target’s definitions, requirements, validation record, master index, catalog and relevant `SKILL.md` files. Identify the first useful request, what a new checkout contains, what the agent may change and how it can check the result.
+3. **Write or revise.** Apply the default below unless the user or target specifies another format. Rebuild inherited instructions from the target’s own facts during specialization. For a focused edit, change only affected passages. Check Start here, cycle text, dispatcher rows and handling rules for references to renamed or retired requests. Preserve unique local rules and wording. Locate the owner of a rule before removing it and flag unclear ownership.
+4. **Check the result.** Use the [review checks](#review-checks) for edits and assessments. Show one request a person can try, the route the agent should take, and the output or stopping condition they can check. Return changed sections or findings with locations and any unresolved decisions.
 
-Begin AGENTS.md with the configured project name and its purpose. Use reference projects for the structure of the instructions. Write the operating cycle, guide labels and dispatcher for the target, using its bundled controls and installed skills. Check generated text as well as the current file so maintenance preserves that identity. Explain how each stage of its operating cycle advances the work. Maintain the authoritative dispatcher in AGENTS.md. Record each available action, its cycle and subcycle, a short workflow and links to its owning skills. Identify conditional and task-dependent capabilities. Keep detailed procedures in the implementing skills; do not create a separate workflow directory for them. When adapting a baseline, rebuild this view from the target's own definitions. Check cycle labels against the definitions and verify each route against the catalog and implementing skills.
+## Default AGENTS.md structure
 
-Inspect the target repository, its current AGENTS.md, project controls and skill catalog. For an existing file, identify local conventions worth preserving. Check directory-specific instructions when the change affects their scope.
+Use this pattern for the root file. Replace the text in angle quotes with project facts. Repeat the cycle paragraphs and dispatcher rows as needed. Keep the target’s request syntax. The default uses braces for required inputs and brackets for optional ones. Use the bundled guide paragraphs below where those checks are installed.
 
-Write for an agent starting its first task here. State the scope, link the authoritative records for intention, requirements and validation, and explain how to select and read a skill. Include durable constraints that change decisions across tasks, such as repository boundaries, preservation of local work and who can authorize publication. Use repository-relative links. Put a narrower rule in the directory where it applies when that scope needs distinct guidance.
+````markdown
+# «Project name» project instructions
 
-Keep each instruction with one owner. Put action-specific steps in the implementing skill, capability discovery in the catalog, configuration and the operating cycle in definitions, and current results in validation. Before shortening an existing file, locate the owner of each substantive rule and preserve any unique project customization. If ownership is unclear, flag the rule for review.
+«What this project does.» Resolve paths from this checkout. «What works on first use and any required setup.»
 
-For creation or revision, apply the smallest change that gives a newcomer a clear starting point. For a review request, report findings with locations. Resolve links from the file's directory, check named skills against the catalog and walk a representative request to its implementation. Report broken routes, conflicting rules and any review still needed.
+## Start here
+
+Match the user's intent to the [action dispatcher](#action-dispatcher) and read the linked `SKILL.md` before acting. Accept natural language as well as the listed requests.
+
+- **“«Opening request»”.** «Read the starting record, summarize what exists and handle first use or a missing record.»
+- **A specific request.** Go straight to the requested action. «Use supplied inputs, ask for missing details and check prerequisites before a handoff.»
+
+## Operations
+
+### Operating cycle
+
+**«Primary cycle label».** «Describe the work in order, link its records and identify who owns the result.»
+
+**«Maintenance cycle label».** «Say when to change the project.» Read the [definitions](assets/core/definitions.md), [requirements](assets/core/requirements.md) and [validation record](assets/core/validation.md). «State the applicable development steps and approvals.»
+
+### Action dispatcher
+
+| Cycle | Subcycle | Action | Workflow | Owning skills |
+| --- | --- | --- | --- | --- |
+| «Cycle» | «Stage» | «User request» | «Verb, object and outcome or handoff.» | [«skill-name»](skills/«skill-name»/SKILL.md) |
+
+## «Domain» handling
+
+- **Read-only requests.** «Follow the actual record paths and say what to return.»
+- **Evidence.** «Identify the authoritative source, how to cite it and how to report uncertainty.»
+- **Requested writes.** «State authorization, preservation and conflict rules.»
+- **Before returning.** «Name the checks, affected paths and unresolved issues to report.»
+
+## Project changes and checks
+
+- «Protect local work and explain project boundaries.»
+- «Explain component choices.» Use the [skills catalog](skills/INDEX.md) for internal work and direct component requests. «Link installed component owners.»
+- «Separate automated checks, human approval and permission to publish.»
+
+Apply the [writing guide](skills/project-verify/docs/writing-style.md) to project-authored prose. Preserve supplied text and quotations. Run `python3 -B skills/project-verify/code/validate_writing.py` during validation and verification.
+
+Follow the [project layout](skills/project-verify/docs/project-layout.md). Run `python3 -B skills/project-verify/code/validate_layout.py` from the project root during validation and verification.
+
+«Say where to run the tests and how to report failures or skipped checks.»
+
+```sh
+«Commands used by this project's test suites»
+```
+````
+
+### Writing style
+
+- Write for an agent about to act. Open with a short factual paragraph. Use the configured name, the work it supports and the first-use conditions. Leave the vision and reader walkthroughs to the README.
+- Start each instruction with a concrete verb. Name the record, decision or result. Use short sentences and bold lead-ins with the period inside the bold text. Quote user requests and questions. Put literal actions, paths and commands in backticks. Link the record where the agent needs it.
+- Give a concrete response for each distinct condition. For example, “Read the equipment register. Ask ‘Which item would you like to register first?’ when the register is empty. Report a missing register as a problem.” Use that distinction only when the target requires the register.
+- Keep shared decisions in this file, procedures in their owning skills, configuration in definitions and current findings in validation. Preserve narrower directory rules in their own scope.
+
+### Adapt the pattern
+
+- **Start here.** Use a supported opening request or describe a general request for orientation. Start with a read-only inventory when available. Distinguish normal first use from inaccessible required data. Give one useful first question. Honor supplied details on a specific request. Describe the prerequisite for a combined request when one action depends on another.
+- **Operating cycle.** Put routine work first. Use the labels in the target definitions. In a two-loop clone, show Loop 2 before Loop 1. Retain **Define → Requirements → Implement → Validate → Index → Verify → Release** for projects using that skill lifecycle. State what to agree on before building and when code needs a test plan.
+- **Action dispatcher.** Give each public request one row in cycle order. Match its trigger and owner to the catalog. Link the catalog for task-dependent selection. Explain conditional capabilities and missing owners. Keep component skills available for internal work and direct requests outside the table.
+- **Handling and checks.** Use `## Knowledge handling` for a knowledge base. Adapt the heading and bold labels to the target’s work. Explain how to handle supplied material, preserve originals, detect duplicates and report partial results where applicable. Use relative links from the file’s directory. Include only installed guides and runnable checks.
+
+## Review checks
+
+1. Compare the opening, section order, voice and handling rules with the target’s conventions. Flag copied identities, unsupported promises, unresolved template text or lost local rules. Preserve valid request parameters.
+2. Walk through first use, a populated checkout and a specific request without changing records. Check the expected response to inaccessible required data. Trace one request to its owner, the records it reads or changes and the result the user receives.
+3. Compare public requests and owners in both directions against the catalog and installed skills. Check for duplicate rows, missing routes and internal skills exposed as public actions. Check any selected README against the same actions.
+4. Resolve links, including the dispatcher anchor. Check commands against the target’s installed tools and CI. Use available layout and writing checks. Report skipped checks and discrepancies with the affected section and proposed correction.

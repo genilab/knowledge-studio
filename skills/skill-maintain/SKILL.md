@@ -12,6 +12,7 @@ Use for `Create skill {name}`. Create or revise the package directly under
 
 1. **Define.** Begin a HITL interaction with the human to define the skill's purpose, trigger,
    users, inputs, outputs, boundary, target result, and scope.
+   Work through a representative request with the user. Show the expected output, how they would recognize success, and a case the skill must hand back to them. Reuse examples and decisions already supplied. Resolve disagreements about the result before implementation.
 2. **Requirements.** Write only the requirements needed for the defined result.
    Use four inspectable criteria: Format, Guidelines, Structure and Operation. Verify the current instructions, required files, catalog links and available code checks. Operational approvals and artifact checks apply when the skill is used; they are separate from package alignment.
 3. **Implement.** Create or revise the package. Default to an instruction-only
@@ -30,6 +31,7 @@ Use for `Create skill {name}`. Create or revise the package directly under
 6. **Verify.** Review the definition, implementation, validation evidence, and
    index entry
    as one human-readable decision package. Correct unresolved findings.
+   For a new or revised skill, try the agreed example when feasible. If a plausible input could produce a convincing but wrong result, exercise that boundary case too and show what the user should expect there. Return the request, expected result, observed result and evidence the user can inspect. Name anything evaluated only by instruction review or awaiting a real input.
 7. **Release.** Request HITL approval before sharing a skill outside its project.
 
 ## Required Package
@@ -91,7 +93,10 @@ skills/{skill-name}/
    readable validation entry for each assessed requirement, using its status
    and direct evidence or the required correction. This process owns the
    validation record for every skill.
-5. **Index.** Update the single row in skills/INDEX.md with the public or internal trigger, scope, applicable requirements and link to package validation. Check catalog entries against installed packages in both directions. Call agent-maintain when a public route changes in selected agent instructions, and readme-maintain when selected public documentation changes. Keep skipped components absent. Update the Skill alignment summary.
+5. **Index.** Update the single row in skills/INDEX.md with the public or internal trigger, scope, applicable requirements and link to package validation. Check catalog entries against installed packages in both directions. Update the Skill alignment summary.
+   - During a build, use [agent-maintain](../agent-maintain/SKILL.md) for authorized AGENTS.md edits when a change affects startup, a public route, shared handling rules or checks. Reconcile the affected passages and dispatcher rows in the project’s voice. Trace the changed request to its owner. Keep internal skills outside the dispatcher.
+   - For an authorized README edit, use [readme-maintain](../readme-maintain/SKILL.md) for both the wording and the format. Explain the reader’s benefit and decisions in affected walkthroughs. Give the full request and result in Available Actions. Change the opening choices only when the ways to start change. Keep internal skills out of public lists.
+   - Preserve kept files and leave skipped components absent. During assessment, report inconsistencies without editing the components.
 6. **Verify.** Present the complete definition, implementation evidence, and
    findings for human review. Validation does not release or share a skill.
 

@@ -72,7 +72,7 @@ license in [LICENSE](../../LICENSE).
 
 ## Specialization boundary
 
-The public core actions are Specialize project, Create skill, Verify all and Commit version. During specialization the user chooses each optional component independently. Its internal skill also handles later direct maintenance requests. Commit version saves to the confirmed target repository and branch.
+The public core actions are Specialize project, Create skill, Verify all and Commit version. Specialization starts from a task the user wants to finish. The user sees the proposed behavior and acceptance checks before edits, chooses each optional component independently, and receives the observed result for each agreed requirement. Its internal skill also handles later direct maintenance requests. Commit version saves to the confirmed target repository and branch.
 
 Specialize each clone from its own definitions, installed skills and configured release profile. Give the project controls the confirmed target name and assess each requirement against that checkout. Record the target’s validation results and human decisions before release.
 

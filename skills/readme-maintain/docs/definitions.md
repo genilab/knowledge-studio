@@ -6,11 +6,11 @@ Provide the default README format for Knowledge Studio and projects that adopt t
 
 ## Operation
 
-Compose and review the README when selected or directly requested. Use project-specific public actions and embed an independently selected overview when applicable.
+Compose or revise the README during specialization, public skill changes or direct requests. Review the same format during verification. Derive the reader’s choices, setup and outcomes from the target’s definitions and installed public workflows.
 
 ## Requirements
 
-- **Format:** Present purpose, vision and operating principle in continuous prose. Use the standard lead-in, show the cycle with arrows and give each operation one sentence connecting it to the project’s vision. Use Why do we need this? as the only overview subsection. Introduce the need in the target’s context and explain three concrete benefits. Follow with two getting-started paths and the public actions.
-- **Guidelines:** Preserve the author’s voice and component choices. Introduce the reader’s situation, illustrate it with related examples and connect the procedure to its purpose. Address inline notes before presenting a revision.
-- **Structure:** Introduce the target’s getting-started paths in prose. Give each path its own setup and numbered operations. List primary actions directly under Available Actions and group development actions under the project’s chosen heading. Use document-relative links and verified image references.
-- **Operation:** Support README creation and maintenance with or without an infographic or AGENTS.md.
+- **Format:** Center the title and a short tagline connecting the project to its intended outcome. Present purpose, vision and operating principle in continuous prose. Introduce the cycle with the standard lead-in, show it with arrows and connect each operation to the vision in one sentence. Use Why do we need this? as the sole overview subsection and explain three concrete benefits.
+- **Guidelines:** Preserve the author’s voice and address inline notes. Start each Getting Started explanation with “This process…” and a benefit for the reader. Connect the reader’s choices and the agent’s work to a usable result in the same short paragraph.
+- **Structure:** Introduce the actual paths in one command-free paragraph. Bold each numbered choice when alternatives exist. Match the choices to ordered question headings, independent setup and numbered requests. In Available Actions, list each full public request with a verb and result in one sentence. Group maintenance actions under the chosen heading when applicable.
+- **Operation:** Honor component choices and project-specific formats. Verify links, images, setup, walkthroughs and public actions against the target. Keep assessments read-only for the README and support projects without an infographic or AGENTS.md.

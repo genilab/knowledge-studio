@@ -42,6 +42,7 @@ root. This portable package may be transferred as part of the approved reusable 
    double-loop, include both feedback directions and each loop's purpose.
    Present the map for review when the operating model is unresolved; an
    established user instruction authorizes the corresponding implementation.
+   Tell the reader what question the visual answers. If a relationship is tentative, label it or resolve it before depicting it as established. On delivery, point to the path through the diagram that answers that question and identify any remaining interpretation for human review.
 4. **Render.** Apply the selected template and common guidelines. Save all
    infographic deliverables and available editable sources beneath the target
    project's `assets/diagrams/`. Use precise diagram tooling for exact nodes,

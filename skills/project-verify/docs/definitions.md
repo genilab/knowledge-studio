@@ -10,7 +10,7 @@ Python is justified for deterministic layout, guide integrity and package checks
 
 ## Requirements
 
-- **Format:** Use the project validation table and requirements register.
+- **Format:** Maintain the project validation table and requirements register. Return a table in chat with a descriptive label, result and concrete evidence for each verification area, including gaps and open human decisions.
 - **Guidelines:** Treat skipped components as N/A and missing elected files as findings.
 - **Structure:** Run the checks from the target checkout.
-- **Operation:** Validate the installed catalog, applicable dispatcher, project assets, links and test results.
+- **Operation:** Validate the installed catalog, applicable dispatcher, project assets, links and test results. Review selected agent instructions for first use, direct requests, handling rules and the target’s style. Review a selected README against its project’s reader choices, walkthroughs and public actions without editing it.

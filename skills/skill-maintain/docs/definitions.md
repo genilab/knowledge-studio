@@ -32,4 +32,4 @@ Creation and semantic requirement assessment remain instruction-based.
 - **Format:** SKILL.md names the package and describes when to use it.
 - **Guidelines:** The instructions identify the skill's scope and expected result.
 - **Structure:** The package includes its instructions, definitions and validation record, with a working catalog entry.
-- **Operation:** Specify how to assess the package against its requirements, record findings and refresh the catalog.
+- **Operation:** Specify how to assess the package against its requirements, record findings and refresh the catalog. Route changes to public actions, startup or shared rules to the selected documentation skills within the authorized scope.

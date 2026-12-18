@@ -2,15 +2,15 @@
 
 ## Purpose
 
-Maintain concise repository instructions for agents entering a project.
+Give an agent enough project-specific guidance to start work, choose a skill and check the result.
 
 ## Operation
 
-Create, revise or assess AGENTS.md using the target's controls, existing conventions and indexed skills.
+Use the target’s controls, catalog, installed skills and local instructions to create, update or review the root AGENTS.md. Specialization supplies the component choice. Skill changes supply the affected routes and handling rules. A direct request can select a new choice. Reviews return findings without editing the file.
 
 ## Requirements
 
-- **Format:** SKILL.md names the package and describes when to use it.
-- **Guidelines:** The instructions identify the skill's scope and expected result.
-- **Structure:** The package includes its instructions, definitions and validation record, with a working catalog entry.
-- **Operation:** Derive the entry point from the local identity and resolve its Operations routes against the installed catalog.
+- **Format:** Use the configured project title, a short opening, Start here, Operations with the cycle and five-column dispatcher, domain handling and Project changes and checks. Honor explicit target conventions.
+- **Guidelines:** Address the agent directly. Pair conditions with actions and observable results. Preserve project-specific rules and keep internal skills out of the public dispatcher.
+- **Structure:** Bundle the reusable pattern in SKILL.md. Resolve links and checks within the target. Keep the catalog usable when AGENTS.md is skipped.
+- **Operation:** Walk through startup and a specific request. Check public routes in both directions, preserve Keep and Skip, and report review findings by location.

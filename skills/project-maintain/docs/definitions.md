@@ -6,11 +6,12 @@ Specialize the project while preserving local knowledge, custom skills and compo
 
 ## Operation
 
-Inspect the target, agree on purpose and destination, collect the three component decisions, apply the selected edits through internal skills, and check the result.
+Use one representative user task to agree on the outcome and its acceptance checks. Present the proposed behavior before editing, collect component decisions, apply agreed changes and compare the observed results with the original checks.
 
 ## Requirements
 
 - **Format:** Use the component table in target definitions.
 - **Guidelines:** Preserve Keep and Skip selections and existing work.
 - **Structure:** Use the project catalog as the independent route to installed skills.
-- **Operation:** Support independent choices, repeat runs and explicitly selected baseline updates.
+- **Operation:** Support independent choices, repeat runs and explicitly selected baseline updates. Ground selected agent instructions in first use, installed routes, records and checks. Supply the target’s goals, cycle, setup and public actions for selected README work.
+- **Operation:** Link each material user need to its proposed behavior, responsible skill, repeatable check and observed outcome. Distinguish essential needs from work the user deferred. When the user corrects a success condition, retain its ID and reassess the result against the revised check.

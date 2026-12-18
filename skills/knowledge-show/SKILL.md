@@ -11,7 +11,7 @@ Read [the knowledge schema](../topic-create/docs/knowledge-schema.md), owned by 
 
 1. Read the Knowledge topics table in the owning project's root `INDEX.md` and node records; identify missing or malformed records without repairing them. Do not use a separate index under the knowledge root.
 2. For ALL, present topics and their recorded scopes. For one topic, resolve its identity and show its Summary and Documents list, document descriptions and original source links where available. Report missing or inconsistent records.
-3. State when the requested topic or answer is absent. Return the view without changing any file, index, source or validation record.
+3. State when the requested topic or answer is absent. For a topic, lead with what the collection covers, link its overview and provide a source the reader can inspect when one exists. For an empty inventory, explain how to start with a question. For an existing topic with no documents, offer a learning request using its name. If a listed record could not be read, identify its path and what the reader cannot inspect until access is restored. Keep browsing read-only.
 
 ## Boundary
 

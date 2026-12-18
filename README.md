@@ -1,6 +1,6 @@
 <h1 align="center">Knowledge Studio</h1>
 
-<p align="center">A base project template for building AI-enabled solutions around knowledge and agent skills.</p>
+<p align="center">A graph-based knowledge base to support evidence-based AI systems.</p>
 
 ![Example project that extends topic and source management with report output](assets/diagrams/knowledge-workflow.png)
 
@@ -38,7 +38,7 @@ There is a growing need for a well-structured core of knowledge when working wit
 
 ## Getting Started
 
-Use Knowledge Studio as a **knowledge base** to organize sources and answer questions, or as the foundation for a **specialized project** with agent skills tailored to your work.
+You can use Knowledge Studio **(1) as a knowledge base** to organize sources and answer questions, or **(2) as the foundation for a specialized project** with agent skills tailored to your work.
 
 ### How do I start a knowledge base?
 
@@ -51,10 +51,10 @@ cd my-knowledge-base
 
 Then, open `my-knowledge-base` in your AI coding agent. Use these requests to build and explore your knowledge base.
 
-1. `Create topic {name}` — Describe what the topic should cover. The agent creates a topic overview and adds it to the [project index](INDEX.md) so you can keep related sources together.
-2. `Learn info about {topic}` — Attach a document, paste text or share a link. The agent updates the topic overview and creates a [standard Markdown record](skills/topic-create/docs/knowledge-schema.md) for each source. The record starts with the original reference (`source`) and a one-line `summary`, followed by **Summary** and **Description** sections. You can search these records and follow the reference back to the original when available.
-3. `Show knowledge {topic}` — Review the topic summary and its list of documents. Follow the source links to check how the agent represented each document.
-4. `Search knowledge {query} in {topic}` — Ask a question about the topic. Follow the citations to check the answer. Gaps in the evidence can help you decide what to add next.
+1. `Create topic {name}` — This process lets you organize related sources around a question you want to explore. Describe what the topic should cover. The agent creates a topic overview and adds it to the [project index](INDEX.md) so you can return to it as you gather more material.
+2. `Learn info about {topic}` — This process helps you find and reuse what you’ve read. Attach a document, paste text or share a link. The agent updates the topic overview and creates a searchable [Markdown record](skills/topic-create/docs/knowledge-schema.md). You can scan the one-line `summary`, read the **Summary** and **Description** for details or use the `source` reference to revisit the original.
+3. `Show knowledge {topic}` — This process lets you see at a glance what you’ve collected on a topic. The agent shows the topic summary and lists the documents. You can follow the source links to check each description against the original.
+4. `Search knowledge {query} in {topic}` — This process helps you judge how well your sources answer a question. When you ask a question, the agent searches the topic’s records, cites the relevant evidence and flags gaps or conflicting accounts. You can follow the citations to check the answer and decide what to investigate next.
 
 ### How do I start a specialized project?
 
@@ -69,10 +69,10 @@ cd my-specialized-project
 
 Then, open `my-specialized-project` in your AI coding agent and use the following core development skills to specialize the project.
 
-1. `Specialize project` — This workflow adapts Knowledge Studio to your project’s purpose, knowledge needs and tasks. For [AGENTS.md](AGENTS.md), `README.md` and the infographic, the agent asks whether to **Create** or **Skip** each missing component and **Keep** or **Update** each existing one. It applies your choices and verifies the setup.
-2. `Create skill {name}` — This workflow turns a recurring task into a reusable skill. You define when it should run, what it needs, what it should produce and how to check the result. The agent builds and validates the skill, then adds it to the [skills catalog](skills/INDEX.md).
-3. `Verify all` — This workflow checks your project against its requirements. The agent reviews the skills, public actions and selected components, runs the available tests and reports any gaps or decisions that need your attention.
-4. `Commit version` — This workflow saves your selected changes to GitHub. The agent checks the repository and branch, verifies the changes, then commits and pushes them. You receive a link to review the saved version.
+1. `Specialize project` — This process helps you tailor Knowledge Studio to the way you work. Bring one task you want to finish and an example of the result you need. Before changing files, the agent shows what it proposes to build, which skills already cover your needs and how you can check each requirement. For [AGENTS.md](AGENTS.md), `README.md` and the infographic, you choose whether to **Create** or **Skip** each missing component and **Keep** or **Update** each existing one. You can correct the expected result or say what can wait. The agent updates the check to match your correction. After the build, it tries your example and shows which first-use needs passed, where to inspect the evidence and which still need work.
+2. `Create skill {name}` — This process lets you teach the agent a recurring task so you don’t have to explain it each time. You describe when to use the skill, what it needs, what you expect it to produce and how you’ll check the result. The agent builds and validates the skill, then adds it to the [skills catalog](skills/INDEX.md) for reuse.
+3. `Verify all` — This process helps you build confidence that your project works as intended. The agent checks your skills, public actions and selected components against your requirements and runs the available tests. You can see what passed, what failed and what still needs your judgment.
+4. `Commit version` — This process gives you a saved version of your project you can return to later. You choose which changes to include. The agent checks the GitHub repository and branch, verifies your changes, then commits and pushes them. You get a link to review the saved version.
 
 ## Available Actions
 

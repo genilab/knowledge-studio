@@ -1,47 +1,117 @@
 ---
 name: readme-maintain
-description: Internal component skill for creating, updating or reviewing the project README during a workflow or on direct request.
+description: Create, revise or review a project README using its purpose, operating cycle, reader choices and public actions. Use internally during specialization, public skill changes, verification or a direct README request.
 ---
 
 # Maintain the project README
 
-Use the recorded component choice and the user's request. Create or Update authorizes the relevant edit. Keep preserves the file during specialization. A new direct request can change a previous choice; record the resulting choice in project definitions. Assessments inspect the document and record findings without rewriting it.
+## Workflow
 
-Read the project definitions, installed public actions and current README. Preserve useful project-specific wording and setup instructions. Introduce the project with its title and a one-line purpose. Use verified badges when applicable.
+1. **Confirm scope.** Use the recorded component choice. Create or Update authorizes the selected work. Preserve Keep and leave Skip absent. Record a new choice in project definitions when a direct edit request changes it. A review leaves the README untouched.
+2. **Identify reader goals.** Read the target’s definitions, requirements, public catalog, relevant skill instructions and existing README. Identify who will use the project, what they want to accomplish and what they can check afterward. Group related actions by reader goal. For each path, confirm the setup, what the reader supplies or decides, what the agent does and what it returns.
+3. **Write or revise.** Apply the format and voice below. For a focused edit, preserve unrelated wording. When a capability changes, check the tagline, overview, affected paths and action list for outdated claims. Revise only what changed. Preserve valid local setup instructions.
+4. **Review.** Use the [component checks](#component-choices-and-checks) for both edits and assessments. Return the changed sections or review findings and any unresolved decisions.
+
+For a creation or update, finish by walking the reader’s first path using the actual instructions. Point to where they start, what result they should see and which steps were exercised or only read. For review-only work, report where a first-time reader would get stuck.
 
 ## Default README structure
 
-Use this format for Knowledge Studio and every project that adopts this skill. Apply it to new READMEs and revisions unless the user or target project specifies another format. Adapt the subject, examples, source URL and actions to the target. Preserve its component choices.
+Use this format and writing style for new and revised READMEs unless the user or target project specifies otherwise. The [Field Notes example](docs/readme-example.md) shows how to apply the pattern to another project. Replace the text in angle quotes with project facts. Repeat the steps, paths and actions as needed. Omit unused optional elements.
+
+````markdown
+<h1 align="center">«Project»</h1>
+
+<p align="center">A «type of project» to «outcome it supports».</p>
+
+«Selected infographic and any verified badges»
+
+## Overview
+
+«Project» provides «capability and how it works».
+
+Our vision is «what people can achieve and how the agent helps».
+
+The operating cycle follows the sequence below.
+
+**«First step» → «Next step» → «Last step»**
+
+- **«Step».** «How this operation advances the vision.»
+
+### Why do we need this?
+
+There is a growing need for «capability» when working with «systems or tasks». In this context, this project delivers three benefits.
+
+- **«Benefit».** «How the project delivers it.»
+
+## Getting Started
+
+You can use «project» **(1) as a «first use»** to «first outcome», or **(2) as a «second use»** to «second outcome».
+
+### How do I start «first use»?
+
+«Explain when this path helps and introduce setup.»
+
+```sh
+git clone «verified URL» «folder»
+cd «folder»
+```
+
+Then, open `«folder»` in your AI coding agent. «Introduce the task.»
+
+1. `«Request»` — This process helps you «do or decide something specific». «What you supply or choose.» «What the agent does and how you can use or check the result.»
+
+### How do I start «second use»?
+
+«Give this path its own setup and numbered requests.»
+
+## Available Actions
+
+- `«Public request»` «verb and result».
+
+### Core Maintenance
+
+- `«Maintenance request»` «verb and result».
+````
 
 ### Writing style
 
+- Derive the centered tagline from the purpose and vision. Name what the project is and the work it makes possible in one short sentence. Use “A … to …” or “An … to …” where natural. Save implementation details for the overview.
 - Start with the reader’s situation. Explain when the project is useful and what the reader wants to accomplish before describing the steps. Use “our” for the shared vision and “you” for the reader’s choices and actions.
 - Let the opening sentence carry the idea. “Our vision is…” introduces the intention. “There are cases where you want to…” introduces a reason to specialize. Use these turns of phrase where they fit the project.
-- Illustrate a general idea with a pair of related examples in one sentence. Name each project or role and the work its skills would perform. For example, “You could be creating a Research Assistant with skills to design experiments, or a Code Assistant with skills to turn requirements into test cases.”
+- When a choice needs illustration, pair two related examples in one sentence. Name each project or role and the work its skills would perform. Use examples from the target’s field.
 - Connect the examples to the procedure with a short transition such as “In either case, start by…” Follow the command block with “Then, open…” and name the working folder. Keep the instructions useful across applications.
-- Introduce a workflow by explaining what it accomplishes and naming its main steps in order. Then describe what the agent checks, what the reader supplies or decides and what the agent produces. Close with the result the reader can use or review.
+- In every Getting Started list, begin the explanation after the request with “This process helps you…”, “This process lets you…” or “This process gives you…”. Name a concrete benefit in the first sentence. Use “process” in reader-facing explanations. Keep internal terms such as “workflow” in technical instructions.
+- Keep each request to one short paragraph. Describe the reader’s choices and the agent’s main steps in order. End with what the reader can use, check or decide. Mention record fields only when they help the reader find or verify something. For verification, say what the checks establish and what still needs human judgment.
 - When revising, preserve the author’s phrasing, order of ideas and transitions. Resolve inline editorial notes and correct spelling, grammar and Markdown. When a note asks to restore an earlier passage, compare the drafts and recover its wording before polishing it.
 
 ### Overview
 
 Explain the purpose, vision and operating principle in that order. Let the opening sentences introduce each idea without separate headings. Introduce the cycle with “The operating cycle follows the sequence below.” Show the steps in order with arrows. Repeat each step as a bold bullet label followed by one sentence explaining how it advances the project’s vision. When the project has an infographic, follow its sequence and explain how people review the agent’s work. Identify any illustrated outputs that require specialized skills.
 
-Close the overview with **Why do we need this?** Use this pattern, replacing the placeholders with the target’s actual need and context.
-
-> There is a growing need for {capability} when working with {systems or tasks}. In this context, this project delivers three benefits.
-
-Give three concrete benefits. Start each bullet with a short bold phrase and explain how the project delivers that benefit. For Knowledge Studio, cover traceability, review as work progresses and retrieval by topic.
+Close the overview with **Why do we need this?** Explain the need in the reader’s context and give three concrete benefits. Start each bullet with a short bold phrase and explain how the project delivers that benefit. For Knowledge Studio, cover traceability, review as work progresses and retrieval by topic.
 
 ### Getting Started
 
-Introduce the ways to use the project in a short paragraph without commands. Give each “How do I start…” subsection its own verified `git clone` and matching `cd` commands when cloning applies, followed by numbered operations and a concrete result. Use distinct example folders. Start each numbered step with the agent request and explain its purpose and result. For Knowledge Studio, explain the source record format and how it supports retrieval. Introduce specialization through the reader’s situation, pair the Research Assistant and Code Assistant examples, then lead into the local setup. Include GitHub guidance in the specialization steps. Omit separate saving and update sections.
+Open with a single short paragraph without commands. Make the alternatives explicit. Bold each number together with its use and give each option a distinct outcome.
+
+Use parallel wording that fits the project. Continue the numbering for additional options. For a single use, introduce it directly without numbering.
+
+Give each option one matching `### How do I start…?` subsection in the same order. Repeat the option’s key words so the reader can find it. Make each path usable on its own.
+
+- State the relevant situation when helpful. Give each path its own verified `git clone` and matching `cd` in a shell block when cloning applies. Use distinct folder names. For a local project, explain how to open the working folder. Include GitHub instructions only where applicable.
+- Follow setup with a short transition, then a numbered list starting at 1. Start each item with the agent request in backticks and an em dash. Use a supported form that fits this path. For example, a walkthrough about one topic can use `Show knowledge {topic}` even when the full request also accepts `ALL`.
+- For Knowledge Studio, keep the knowledge base path first and explain how source records support retrieval. Introduce specialization with the Research Assistant and Code Assistant examples. Other projects supply their own paths, examples and actions. Omit separate saving and update sections.
 
 ### Available Actions
 
-Begin immediately with the project’s user-facing operations. Omit introductory text and placeholder instructions. Use **Core Maintenance** for development and maintenance actions unless the project specifies its own heading. Knowledge Studio uses **Core Development**. Use the catalog’s public requests in order and explain the result of each. For Knowledge Studio, list the four knowledge requests followed by the four core actions. Use the target’s actual capabilities in other projects. Keep loop numbers and internal routines out of the list.
+List primary actions directly under the heading. Use the exact public request in backticks, including its required and optional parameters. Follow it with a present-tense verb and its result in one sentence. Reserve “This process…” for Getting Started. Use catalog order. Group maintenance actions under `### Core Maintenance` when present unless the project specifies another heading. Knowledge Studio lists its four knowledge requests followed by four actions under `### Core Development`. Omit introductory text, placeholder instructions, loop numbers and internal routines.
 
 ## Component choices and checks
 
 Use the verified clone URL and project destination in setup examples. If AGENTS.md is absent, point readers to the skill catalog. Embed the selected infographic with a project-relative link and meaningful alt text when both components are selected for composition. A README can stand alone. Preserve a kept README and report a proposed embed change for a later update.
 
-Check the revision against the author’s wording and inline notes. Verify links, identity, instructions, action names and image references against the target. Record the applicable findings in the project's validation record.
+Check the author’s wording, inline notes and any explicit format exceptions. Record the applicable findings in the project’s validation record.
+
+- Read the tagline and overview together. Confirm that the tagline names the project’s capability and intended outcome. Compare the purpose, vision, cycle, step explanations and three benefits with the target’s definitions and selected visual.
+- Match the opening choices to the subsection titles in order. Walk each path independently. Confirm its setup and request syntax. Read just the first sentence of each numbered explanation. Each should begin with “This process…” and tell the reader why the action matters. Then check that the same paragraph connects the reader’s role and the agent’s work to a usable result.
+- Compare Available Actions with the public catalog in both directions. Check exact requests, order and outcomes. Exclude internal skills. Verify the target’s name, URLs, paths, links, badges and images. Flag inherited details that belong to another project.

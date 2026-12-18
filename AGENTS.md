@@ -25,7 +25,7 @@ Match the user's intent to the [action dispatcher](#action-dispatcher) and read 
 | Loop 2 | Learn | Learn info about {topic} | Register each supplied source and refresh the topic summary. | [info-learn](skills/info-learn/SKILL.md) |
 | Loop 2 | Browse | Show knowledge [ALL or topic] | Show the inventory or one topic with its documents and sources. | [knowledge-show](skills/knowledge-show/SKILL.md) |
 | Loop 2 | Retrieve | Search knowledge {query} [in {topic}] | Search the named topic or all indexed topics and return cited findings. | [knowledge-search](skills/knowledge-search/SKILL.md) |
-| Loop 1 | Setup | Specialize project | Confirm the target, component choices and destination, then adapt the checkout. | [project-maintain](skills/project-maintain/SKILL.md) |
+| Loop 1 | Setup | Specialize project | Preview the user’s task, proposed changes and acceptance checks, then specialize and demonstrate the result. | [project-maintain](skills/project-maintain/SKILL.md) |
 | Loop 1 | Skills | Create skill {name} | Define, build, validate and register a capability. | [skill-maintain](skills/skill-maintain/SKILL.md) |
 | Loop 1 | Verification | Verify all | Check requirements, routes, indexes, selected components and tests. Record findings. | [project-verify](skills/project-verify/SKILL.md) |
 | Loop 1 | Version control | Commit version | Verify the intended changes, commit, push to the confirmed GitHub branch and return the commit link. | [version-commit](skills/version-commit/SKILL.md) |
@@ -40,7 +40,7 @@ Match the user's intent to the [action dispatcher](#action-dispatcher) and read 
 ## Project changes and checks
 
 - Preserve local edits, source provenance and project boundaries. Declare asset groups under `assets/` in the definitions and create them on demand. Create nested READMEs only on explicit request.
-- During specialization, ask once about all three components. Offer Create or Skip for each missing component and Keep or Update for each existing one. Record each choice independently and reassess inherited evidence. Use the [skills catalog](skills/INDEX.md) for internal component work or direct requests about [AGENTS.md](skills/agent-maintain/SKILL.md), [README.md](skills/readme-maintain/SKILL.md) or [infographics](skills/infographics-maintain/SKILL.md).
+- During specialization, agree on what the first usable version must do and show how the person can check each essential outcome. Carry corrected expectations into verification under the same requirement ID. Explain how the component choices support the task and ask once about all three components. Offer Create or Skip for each missing component and Keep or Update for each existing one. Record each choice independently and reassess inherited evidence. Use the [skills catalog](skills/INDEX.md) for internal component work or direct requests about [AGENTS.md](skills/agent-maintain/SKILL.md), [README.md](skills/readme-maintain/SKILL.md) or [infographics](skills/infographics-maintain/SKILL.md).
 - Keep human acceptance separate from automated results. Publish only the authorized scope to the confirmed project destination. An inherited template remote alone gives no permission to push.
 
 Apply the [writing guide](skills/project-verify/docs/writing-style.md) to project-authored prose. Preserve supplied text and quotations. Run `python3 -B skills/project-verify/code/validate_writing.py` during validation and verification.
