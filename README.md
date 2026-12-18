@@ -7,7 +7,7 @@
 <p align="center">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent-Skills-teal">
   <img alt="Python 3.12 and 3.15" src="https://img.shields.io/badge/Python-3.12%20%7C%203.15-blue">
-  <img alt="Skills: 15" src="https://img.shields.io/badge/Skills-15-blue">
+  <img alt="Skills: 14" src="https://img.shields.io/badge/Skills-14-blue">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green"></a>
 </p>
 
@@ -83,7 +83,6 @@ Ask the agent to `Refresh project skills` to review updates from Knowledge Studi
 These are requests to the agent, not shell commands. Detailed workflows are in the [skills catalog](skills/INDEX.md).
 
 - `Create skill {name}` starts the system loop by defining a capability and its acceptance checks.
-- `Save a handoff` records progress and the next action in the current project.
 - `Show knowledge [ALL or topic]` displays available topics or a topic's source-backed information without changing files.
 - `Create topic {name}` creates a topic overview under `assets/knowledge/` and adds it to the master index.
 - `Learn info about {topic}` registers each supplied document, retains its source reference, and updates the topic summary and document list.
