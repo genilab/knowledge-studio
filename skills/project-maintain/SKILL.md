@@ -17,7 +17,7 @@ before changing a remote or publishing; never push to the inherited source
 remote merely because it is configured. Reassess copied validation statuses
 against the target rather than treating source evidence as target acceptance.
 
-Apply the [project layout](../document-maintain/docs/project-layout.md). Declare the layout version and the paths of all project-specific asset groups under `assets/` in the target definitions. Create a group when an operation first needs it. Adapt the titles and contents of all three project controls, AGENTS.md, guide labels, templates and action routes to the confirmed identity and installed skills. Derive requirements from the target purpose and record the local validation results in the target’s own evidence.
+Apply the [project layout](../document-maintain/docs/project-layout.md). Declare the layout version and the paths of all project-specific asset groups under `assets/` in the target definitions. Create a group when an operation first needs it. Adapt the titles and contents of all three project controls, AGENTS.md, guide labels, templates and action routes to the confirmed identity and installed skills. When comparing a target with its immediate parent, record the parent revision and run the target’s layout checker with `--baseline PATH`. Record differences alongside any approved customizations. Derive requirements from the target purpose and record the local validation results in the target’s own evidence.
 
 ## Initialization workflow
 
@@ -36,6 +36,7 @@ Apply the [project layout](../document-maintain/docs/project-layout.md). Declare
    release and repository configuration. Record the discussion in
    `assets/core/definitions.md`: the four-field project header specified by `document-maintain`, followed by
    intention, purpose and a brief overview of the cycle and the activities it covers.
+   For an AI-enabled solution, define what knowledge it manages, how claims retain their sources and which actions its agents perform. Describe both loops in the target instructions. Route capability changes through development and route routine knowledge work to installed skills. Keep status, decisions, blockers and approvals with the target project.
    Use `agent-maintain` to establish the dispatcher in the target's AGENTS.md from the target's agreed actions and available skills.
    Present for HITL review.
    Confirm whether the target is public, private, or local-only; ask when the

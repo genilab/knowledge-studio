@@ -1,4 +1,4 @@
-# Knowledge-worker — Project Index
+# Knowledge Studio — Project Index
 
 ## Knowledge reports
 

@@ -1,6 +1,6 @@
-# Knowledge-worker Requirements
+# Knowledge Studio Requirements
 
-These requirements cover Knowledge-worker’s topic records, document registration, search, reports and project maintenance. The [project definitions](definitions.md) describe the intended behavior. Each row records its acceptance check and automated result. The [validation record](validation.md) summarizes the results and records human review.
+These requirements cover the base template’s topic records, document registration, search, reports and project maintenance. The [project definitions](definitions.md) describe the intended behavior. Each row records its acceptance check and automated result. The [validation record](validation.md) summarizes the results and records human review.
 
 PENDING indicates missing evidence. N/A requires an applicability reason. Requirement IDs stay stable across revisions. R5 is retired.
 
@@ -26,3 +26,4 @@ PENDING indicates missing evidence. N/A requires an applicability reason. Requir
 | R19. Project-authored prose follows the bundled writing guide and projects inherit its checks. | Run the writing and catalog command, verify guide integrity and exercise repeat installation. | PASS — The local writing check and repeat-installation tests verify the bundled writing guide. |
 | R20. This project and its initialized clones follow the bundled project layout v2. Operational asset groups use declared directories under `assets/`. | Run the bundled layout checker in a standalone checkout and reconcile asset indexes with their records. | PASS — Regression tests accepted declared asset groups and rejected misplaced reports, undeclared groups and groups placed at the project root. |
 | R21. Project documentation identifies its owner. Definitions, requirements, validation and agent instructions use the configured project name. Reusable skill records identify their package. Checks run from the project checkout. | Compare project titles with the configured name and package titles with their directories. Inspect authored prose, filenames and local links. In a renamed checkout, check for stale titles and repeat the installer. | PASS — The renamed-project regression detected stale titles in all three project controls and AGENTS.md. All 14 packages identify their own definitions and validation records. The earlier local-only clone passed after two installer runs. |
+| R22. Each project can use the two loops and resume work from its own records. | Trace a capability request, a cited report and a session handoff from the dispatcher to installed skills. Check that initialization retains both loops. | PASS — Instruction review traced Create skill, Create report and Save a handoff to local packages and confirmed both loops in the initialization guide. |

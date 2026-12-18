@@ -9,7 +9,7 @@ only with human approval.
 
 ## Operation
 
-The authoritative cycle is Define → Requirements → Implement → Validate →
+The authoritative cycle is Define → Requirements → Implement → Validate → Index →
 Verify → Release.
 
 `Create skill {name}` starts this workflow; in the flat skills directory. It begins with HITL definition of the skill.

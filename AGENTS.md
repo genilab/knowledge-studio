@@ -1,12 +1,16 @@
-# Knowledge-worker project instructions
+# Knowledge Studio project instructions
 
-Knowledge-worker organizes supplied documents by topic so people and agents can find evidence and create cited reports. Topics live in `assets/knowledge/` and reports in `assets/reports/`. The [master index](INDEX.md) lists reports first and topics second.
+Knowledge Studio is the base project template for GeniLab. Treat each AI-enabled solution as a knowledge management system extended with agentic capabilities. Each project owns its skills, evidence and decisions. Topics live in `assets/knowledge/` and reports in `assets/reports/`. The [master index](INDEX.md) lists reports first and topics second.
 
 Start with the [project definitions](assets/core/definitions.md) for identity, purpose and configuration, the [requirements](assets/core/requirements.md) for acceptance criteria and the [validation record](assets/core/validation.md) for evidence and human decisions. Resolve paths from this repository. When initializing a clone, use its confirmed target name, release profile and destination, and reassess copied evidence.
 
 ## Operations
 
 ### Operating cycle
+
+**Build and maintain the system.** Start here when the request changes what an agent can do. Follow the dispatcher to the applicable guide. For a skill, agree on its purpose, triggers, inputs, outputs, boundaries and acceptance checks, then follow **Define → Requirements → Implement → Validate → Index → Verify → Release**. Start with instructions in `skills/{name}/SKILL.md`. Add code when its benefit and test plan are clear. Obtain explicit approval before releasing outside the project.
+
+**Build and maintain knowledge.** Use the installed skills when the request changes what the project knows or asks what its evidence supports.
 
 1. **Create a topic** — Establish a scoped topic with `info.md` and a `source/` subfolder, and add it to the master index.
 2. **Learn information** — Register each supplied document under the topic's `source/` with its original source, summary, description and an optional useful transcription; update the topic overview.
@@ -15,7 +19,7 @@ Start with the [project definitions](assets/core/definitions.md) for identity, p
 
 Enter the cycle through the requested action. Create or change knowledge only on an explicit request. A single agent can run each workflow and return decisions to the user.
 
-The project-development lifecycle governs changes to the system itself:
+If a knowledge task exposes a missing capability, record the gap for a separate system-development request. For changes spanning the whole project, the system loop uses the project lifecycle:
 **Intention → Requirements → Implementation → Validation → Documentation →
 Verification → Release**. Establish the outcome and acceptance criteria,
 implement and test bounded work, record and review evidence, and obtain
@@ -34,6 +38,7 @@ Match the request to an action below and follow its owning skill. Keep workflow 
 | Knowledge operations | Search information | Show knowledge [ALL or topic] | Inspect topics → show source-backed information and report gaps. | [knowledge-show](skills/knowledge-show/SKILL.md) |
 | Knowledge operations | Search information | Search knowledge {query} [in {topic}] | Search indexed records → inspect evidence → return citations and coverage gaps. | [knowledge-search](skills/knowledge-search/SKILL.md) |
 | Knowledge operations | Create reports | Create report {purpose} [from {topics}] | Inspect registered evidence → write a cited report → register it in Knowledge reports → verify and return for review. | [report-create](skills/report-create/SKILL.md) |
+| Project continuity | Session handoff | What’s next? / Resume the session / Save a handoff | Check the project checkpoint and evidence → report, resume or save as requested | [session-handoff](skills/session-handoff/SKILL.md) |
 | Implementation | Bounded component | Request approved plan step | Implement → test → assess → human review | Select from the [skills index](skills/INDEX.md) for that component. |
 | Validation | Basic project check | Validate project | Check structure, definitions schema, controls, dispatcher routes and index freshness → record findings in the canonical validation sequence → review results | [project-maintain](skills/project-maintain/SKILL.md), [project-verify](skills/project-verify/SKILL.md) for report format |
 | Documentation | Project documentation | Maintain documentation | Maintain definitions, requirements and validation in `assets/core/` using the target identity → check local evidence, skill ownership and applicable artifacts; README work only when applicable or directly requested | [document-maintain](skills/document-maintain/SKILL.md), [agent-maintain](skills/agent-maintain/SKILL.md); [readme-maintain](skills/readme-maintain/SKILL.md) and [infographics-maintain](skills/infographics-maintain/SKILL.md) when applicable |

@@ -57,12 +57,11 @@ separate validation skill or restart its build workflow from verification.
 4. Record assessment evidence in the applicable existing review rows and
    pending actions of the project validation record, following its approved format.
 5. Present the release recommendation, failures, and pending decisions for
-   HITL authorization. Never authorize or execute a release.
+   human authorization. End assessment-only requests here. For a release request, proceed to build step 5 only after explicit approval for the verified scope and destination.
 
 ## Verification Rules
 
-- Treat an absent destination, incomplete required evidence, or mismatch with
-  the approved release profile as `FAILED`.
+- Record a confirmed scope, destination or release-profile mismatch as `FAILED`. Record unavailable evidence as `PENDING` and identify what is needed before release.
 - Use this record format for every finding:
 
 ```text
