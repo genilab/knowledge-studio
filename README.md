@@ -15,45 +15,73 @@
 
 ## Overview
 
-Knowledge Studio starts from a premise shared by every project built from the template. An AI-enabled solution is a knowledge management system extended with agentic capabilities. Each project uses two loops.
+Knowledge Studio provides a framework for maintaining a graph-based knowledge base in Markdown. The graph links topics to document records and each record to its original source. People and AI agents can follow those links to check the evidence behind a finding.
 
-**Loop 2 — Knowledge management actions.** Create topics, register sources, browse records and search for evidence. Each topic links to its documents, and each document retains its original source. Projects can add skills that create and maintain reports for a particular purpose.
+Our vision is to make knowledge management the starting point for building AI-centric information systems. People define what the system needs to know, which sources to trust and when a decision calls for human judgment. Agent skills use that knowledge to perform specific tasks and flag cases that need review.
 
-**Loop 1 — Core development.** Define what the agent should do and how to check its work. Develop each skill through Define → Requirements → Implement → Validate → Index → Verify → Release.
+The operating cycle follows the sequence below.
 
-Each action can be requested independently when its preconditions are met. A human remains responsible for decisions and review.
+**Create a topic → Learn from sources → Search the knowledge base → Apply the findings**
+
+- **Create a topic.** You define what the system needs to know to support a task or decision.
+- **Learn from sources.** The agent organizes the sources you select into linked records that you can review and reuse.
+- **Search the knowledge base.** The agent cites the evidence behind each answer and flags gaps or conflicting findings.
+- **Apply the findings.** Specialized skills use that evidence to perform tasks and flag decisions that need human review.
 
 ### Why do we need this?
 
-- **Keep knowledge traceable.** Preserve sources and connect claims to their supporting material.
-- **Review work as it progresses.** Use the summaries, evidence gaps, and citations to check findings.
-- **Find records by topic.** Use each topic's summary and document list to locate source descriptions and available transcriptions.
+There is a growing need for a well-structured core of knowledge when working with AI-centric information systems. In this context, this project delivers three benefits.
 
-## Getting started
+- **Keep knowledge traceable.** Link each finding to the document and, when available, the passage that supports it. Anyone reviewing an agent’s answer can check the original evidence.
+- **Review work as it progresses.** Check summaries against their sources and flag gaps or conflicting accounts before an agent uses a finding in the next step.
+- **Find records by topic.** Use the topic overview and document list to locate relevant sources, descriptions and available transcriptions. Different skills can reuse those records across tasks.
 
-Clone the template into a folder for your project. This example uses a research portfolio.
+## Getting Started
+
+Use Knowledge Studio as a **knowledge base** to organize sources and answer questions, or as the foundation for a **specialized project** with agent skills tailored to your work.
+
+### How do I start a knowledge base?
+
+Clone Knowledge Studio into a local folder:
 
 ```sh
-git clone https://github.com/genilab/knowledge-studio.git my-research-portfolio
-cd my-research-portfolio
+git clone https://github.com/genilab/knowledge-studio.git my-knowledge-base
+cd my-knowledge-base
 ```
 
-Open the folder with an AI coding agent and ask it to **Specialize project**. Describe the knowledge your project manages, its sources and what you want its agents to do. The agent shows whether AGENTS.md, README.md and an infographic exist and asks which to create, keep, update or skip. Each is optional. You can open the [skills catalog](skills/INDEX.md) directly in a project without agent instructions.
+Then, open `my-knowledge-base` in your AI coding agent. Use these requests to build and explore your knowledge base.
 
-Try `Create topic {name}` and `Learn info about {topic}` with a source you want to keep. When the project is ready to save, ask for `Verify all` and `Commit version`. Set the target project’s GitHub destination during specialization so commits go to its own repository and branch.
+1. `Create topic {name}` — Describe what the topic should cover. The agent creates a topic overview and adds it to the [project index](INDEX.md) so you can keep related sources together.
+2. `Learn info about {topic}` — Attach a document, paste text or share a link. The agent updates the topic overview and creates a [standard Markdown record](skills/topic-create/docs/knowledge-schema.md) for each source. The record starts with the original reference (`source`) and a one-line `summary`, followed by **Summary** and **Description** sections. You can search these records and follow the reference back to the original when available.
+3. `Show knowledge {topic}` — Review the topic summary and its list of documents. Follow the source links to check how the agent represented each document.
+4. `Search knowledge {query} in {topic}` — Ask a question about the topic. Follow the citations to check the answer. Gaps in the evidence can help you decide what to add next.
 
-## Available actions
+### How do I start a specialized project?
 
-These are requests to the agent, not shell commands. Detailed workflows are in the [skills catalog](skills/INDEX.md).
+There are cases where you want to use Knowledge Studio as the base for a specialized project. For example, you could be creating a **Research Assistant** with the skills required to compare competing explanations and design experiments, or a **Code Assistant** with specialized skills for translating requirements into software designs and test cases.
 
-### Loop 2 — Knowledge management actions
+In either case, start by cloning Knowledge Studio into a local working folder.
+
+```sh
+git clone https://github.com/genilab/knowledge-studio.git my-specialized-project
+cd my-specialized-project
+```
+
+Then, open `my-specialized-project` in your AI coding agent and use the following core development skills to specialize the project.
+
+1. `Specialize project` — This workflow adapts Knowledge Studio to your project’s purpose, knowledge needs and tasks. For [AGENTS.md](AGENTS.md), `README.md` and the infographic, the agent asks whether to **Create** or **Skip** each missing component and **Keep** or **Update** each existing one. It applies your choices and verifies the setup.
+2. `Create skill {name}` — This workflow turns a recurring task into a reusable skill. You define when it should run, what it needs, what it should produce and how to check the result. The agent builds and validates the skill, then adds it to the [skills catalog](skills/INDEX.md).
+3. `Verify all` — This workflow checks your project against its requirements. The agent reviews the skills, public actions and selected components, runs the available tests and reports any gaps or decisions that need your attention.
+4. `Commit version` — This workflow saves your selected changes to GitHub. The agent checks the repository and branch, verifies the changes, then commits and pushes them. You receive a link to review the saved version.
+
+## Available Actions
 
 - `Create topic {name}` creates a topic overview under `assets/knowledge/` and adds it to the master index.
 - `Learn info about {topic}` registers each supplied document, retains its source reference, and updates the topic summary and document list.
 - `Show knowledge [ALL or topic]` displays available topics or a topic’s source-backed information.
 - `Search knowledge {query} [in {topic}]` finds supporting records and returns cited findings and gaps in chat.
 
-### Loop 1 — Core development
+### Core Development
 
 - `Specialize project` adapts a new or existing project and records the components you select.
 - `Create skill {name}` defines, builds, validates and registers an agent capability.

@@ -4,7 +4,8 @@
 - Guidelines [PASSED] -- The revised instructions retain preservation, repository scope, human acceptance and publication rules.
 - Structure [PASSED] -- The entry point routes to definitions, requirements, validation and the skill index.
 - Operations [PASSED] -- Walked the verification and instruction-maintenance routes to their respective skill packages. The skill specifies findings for review requests.
-- Dispatcher coverage [PASSED] -- The entry point identifies both cycles and routes topic creation, source registration, topic display and query-based search to their respective packages. Static inspection only.
+- Dispatcher coverage [PASSED] -- Compared the eight action names and owners with the catalog and the public README. All three internal component links resolve outside the public table.
+- Knowledge base startup [PASSED] -- Walked the instructions in a disposable clone with an empty topic index. Created Library hours, registered a synthetic inline note and followed its citation to the transcription. Checked the YAML summary against the topic and compared file hashes around read-only browsing and retrieval. This was a manual walkthrough with scripted checks.
 
 - Current package alignment [PASSED] -- Package files, name, trigger and catalog links checked. SKILL.md specifies the cycle, five dispatcher columns, relative links and review mode.
 - Format [PASSED] -- Frontmatter, heading and ordered definition criteria pass structural checks.
