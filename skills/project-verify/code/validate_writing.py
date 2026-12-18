@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
-GUIDE = Path("skills/document-maintain/docs/writing-style.md")
+GUIDE = Path("skills/project-verify/docs/writing-style.md")
 REVISION = "Project writing standard v1"
 DIGEST = "9d18ae78d45d29218b5bdde7ead3281ab250236541a78d6154266758c0f1e85f"
 SKIP = {".git", ".venv", "node_modules", "legacy", "__pycache__"}
@@ -78,7 +78,7 @@ def main(root):
     if not guide.is_file() or hashlib.sha256(guide.read_bytes()).hexdigest() != DIGEST:
         errors.append(f"{GUIDE}:1: guide-integrity: missing or modified {REVISION}")
     agents = root / "AGENTS.md"
-    if not agents.is_file() or not re.search(
+    if agents.is_file() and not re.search(
         r"\[[^\]\n]+\]\(" + re.escape(GUIDE.as_posix()) + r"\)", agents.read_text(encoding="utf-8")
     ):
         errors.append("AGENTS.md:1: guide-link: missing project-relative writing guide link")

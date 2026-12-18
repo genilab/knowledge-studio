@@ -5,6 +5,8 @@ description: Create, revise or review a project's AGENTS.md when its entry point
 
 # Maintain project instructions
 
+Internal component skill. Run on a Create or Update selection or direct request. During specialization Keep preserves the existing file and Skip leaves it absent. On a later creation or update record the component choice in project definitions. Keep public dispatch separate from the internal component skills. The skills catalog provides discovery when AGENTS.md is skipped.
+
 Use `## Operations` in AGENTS.md with `### Operating cycle` and `### Action dispatcher`. Use the dispatcher columns `Cycle | Subcycle | Action | Workflow | Owning skills` in that order. Write the action as a request the user can make and the workflow as a short description of its outcome or handoffs.
 Project definitions explain the purpose of the cycle and its activities in overview.
 

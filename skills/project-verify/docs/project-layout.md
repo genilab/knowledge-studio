@@ -5,7 +5,7 @@ must contain its instructions, acceptance criteria and validation procedures.
 
 | Location | Required contents and ownership |
 | --- | --- |
-| `AGENTS.md` | Project purpose, links to the three project controls and the skills catalog, operating cycle and action dispatcher. Each action routes to a cataloged skill or to the catalog for task-dependent selection. |
+| `AGENTS.md` | When selected, project purpose, links to the three project controls and the skills catalog, operating cycle and action dispatcher. Each action routes to a cataloged skill or to the catalog for task-dependent selection. |
 | `INDEX.md` | The project's master index. Its entries reflect the project's actual inventory. |
 | `assets/` | Groups of files the project maintains or generates during operations. Give each group its own directory. |
 | `assets/core/definitions.md` | Project identity, source-only skills, release profile and GitHub destination in the four-field header. Describe the purpose, cycle, layout version and asset groups in the body. |
@@ -13,7 +13,7 @@ must contain its instructions, acceptance criteria and validation procedures.
 | `assets/core/validation.md` | One project assessment with Pending Actions, Latest Automated Validation and Validation Status in that order. Keep automated results and human review in separate columns. |
 | `skills/INDEX.md` | One entry per active package with links to its instructions and validation evidence. |
 | `skills/{name}/` | Each active package owns its SKILL.md, docs/definitions.md and docs/validation.md. Put supporting Markdown guides in docs/, executable checks in code/ and their tests in code/tests/. |
-| `assets/diagrams/` | Project diagrams, their sources and supporting briefs. Public projects ship a root README.md and a project infographic. Assess existing or requested artifacts for other profiles. |
+| `assets/diagrams/` | Project diagrams, their sources and supporting briefs. The component choices in project definitions govern the README and infographic independently for every release profile. |
 
 ## Extensions
 
@@ -50,9 +50,21 @@ affected links from their containing files and update project-relative source
 paths only for originals that moved. Verify the destination inventory and links
 before treating the move as complete.
 
-Run `python3 -B skills/document-maintain/code/validate_layout.py` and the writing
+Run `python3 -B skills/project-verify/code/validate_layout.py` and the writing
 and catalog checks. For an explicitly requested comparison with another checkout, the layout
 checker accepts an optional `--baseline PATH`. Run the
 project's domain checks and inspect the master index against its records.
 Correct failures and rerun the checks before recording the result. A successful
 automated run supplies evidence for human review.
+
+## Component choices
+
+Record a Components section in assets/core/definitions.md using the table below. Set each choice independently to Create or Skip for a missing component, or Keep or Update for an existing component. Preserve the selected path on repeat runs. The infographic path names the actual rendered file under assets/diagrams/. A skipped infographic uses a dash for its path. If a selected component is missing, verification fails until it is supplied or the user changes the choice. Skip is N/A. The catalog is always required and provides discovery when the user skips AGENTS.md.
+
+| Component | Choice | Path |
+| --- | --- | --- |
+| AGENTS.md | Keep | AGENTS.md |
+| README.md | Keep | README.md |
+| Infographic | Skip | - |
+
+For older projects without this section, verification uses the original layout requirements until specialization records explicit choices.

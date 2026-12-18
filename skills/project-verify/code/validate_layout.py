@@ -7,14 +7,15 @@ import re
 from inherit_writing import FILES
 
 ROOT = Path(__file__).resolve().parents[3]
-GUIDE = "skills/document-maintain/docs/project-layout.md"
+GUIDE = "skills/project-verify/docs/project-layout.md"
 LAYOUT = "Project layout v2"
-GUIDE_DIGEST = "f6b6acbb84da87964914b343118476afa26d58fa6489a343f815afb0482429ad"
+GUIDE_DIGEST = "a6942af80d0a3c7e5c65128fa3e204a3375663e8740e9c9259854a6cfc31e41a"
 CONTROLS = [f"assets/core/{name}.md" for name in ("definitions", "requirements", "validation")]
 AGENT_SECTIONS = ["## Operations", "### Operating cycle", "### Action dispatcher"]
 QA_SECTIONS = ["## Pending Actions", "## Latest Automated Validation", "## Validation Status"]
 ROOT_DOCUMENTS = {"AGENTS.md", "INDEX.md", "README.md", "LICENSE.md", "CONTRIBUTING.md",
                   "CODE_OF_CONDUCT.md", "SECURITY.md", "CHANGELOG.md"}
+IMAGE_TYPES = {".svg", ".png", ".jpg", ".jpeg", ".webp", ".pdf"}
 DISPATCH = ["Cycle", "Subcycle", "Action", "Workflow", "Owning skills"]
 
 
@@ -45,7 +46,7 @@ def ordered_sections(body, headings):
     return actual == headings
 
 
-def check_profile(root, definitions, read, errors):
+def check_profile(definitions, errors):
     header = re.match(r"\A---\n(.*?)\n---\n", definitions, re.S)
     fields = re.findall(r"^([^\s#][^:\n]*):", header[1], re.M) if header else []
     if fields != ["project", "source_only_skills", "release_profile", "project_github"]:
@@ -59,12 +60,42 @@ def check_profile(root, definitions, read, errors):
         errors.append(f"{CONTROLS[0]}: require the project's GitHub destination")
     if profile in {"local", "local-only"} and destination.lower() not in {"null", "~", ""}:
         errors.append(f"{CONTROLS[0]}: local-only project must have a null destination")
-    if profile == "public":
-        read("README.md")
-        if not any(p.suffix.lower() in {".svg", ".png", ".jpg", ".jpeg", ".webp", ".pdf"}
-                   for p in (root / "assets/diagrams").glob("*") if p.is_file()):
-            errors.append("assets/diagrams/: public project needs a project infographic")
-    return config.get("project", "").strip().strip("'\"")
+    return config.get("project", "").strip().strip("'\""), profile
+
+
+def check_components(root, definitions, profile, read, errors):
+    section = re.search(r"^## Components[ \t]*$([\s\S]*?)(?=^## |\Z)", definitions, re.M)
+    if not section:
+        if profile == "public":
+            read("README.md")
+            if not any(p.is_file() and p.suffix.lower() in IMAGE_TYPES for p in (root / "assets/diagrams").glob("*")):
+                errors.append("assets/diagrams/: missing public project infographic")
+        return True
+
+    rows = check_table(section[1], ["Component", "Choice", "Path"], CONTROLS[0], errors)
+    if sorted(row[0] for row in rows) != ["AGENTS.md", "Infographic", "README.md"]:
+        errors.append(f"{CONTROLS[0]}: select each component exactly once")
+    check_agents = False
+    for name, choice, location in rows:
+        if choice not in {"Create", "Update", "Keep", "Skip"}:
+            errors.append(f"{name}: unknown component choice {choice}")
+            continue
+        if name in {"AGENTS.md", "README.md"} and location != name:
+            errors.append(f"{name}: use its root filename")
+            continue
+        if choice == "Skip":
+            continue
+        if name == "AGENTS.md":
+            check_agents = True
+        elif name == "README.md":
+            read(location)
+        elif name == "Infographic":
+            image = root / location
+            diagrams = root / "assets/diagrams"
+            if (Path(location).is_absolute() or not image.resolve().is_relative_to(diagrams)
+                    or image.suffix.lower() not in IMAGE_TYPES or not image.is_file() or not image.stat().st_size):
+                errors.append(f"{location}: selected infographic missing or invalid")
+    return check_agents
 
 
 def check_folders(root, definitions, errors):
@@ -199,19 +230,21 @@ def validate(root, baseline=None):
             return ""
         return file.read_text(encoding="utf-8")
 
-    agents = read("AGENTS.md")
     read("INDEX.md")
     guide = root / GUIDE
     if not guide.resolve().is_relative_to(root) or not guide.is_file() or hashlib.sha256(guide.read_bytes()).hexdigest() != GUIDE_DIGEST:
         errors.append(f"{GUIDE}: missing or modified {LAYOUT}")
     definitions, requirements, validation = (read(path) for path in CONTROLS)
-    project_name = check_profile(root, definitions, read, errors)
+    project_name, profile = check_profile(definitions, errors)
+    check_agents = check_components(root, definitions, profile, read, errors)
     check_folders(root, definitions, errors)
     packages = check_packages(root, read, errors)
     for path, body in zip(CONTROLS, (definitions, requirements, validation), strict=True):
         check_project_title(path, body, project_name, errors)
-    check_project_title("AGENTS.md", agents, project_name, errors)
-    check_dispatcher(agents, packages, errors)
+    if check_agents:
+        agents = read("AGENTS.md")
+        check_project_title("AGENTS.md", agents, project_name, errors)
+        check_dispatcher(agents, packages, errors)
     check_records(requirements, validation, errors)
 
     if baseline:

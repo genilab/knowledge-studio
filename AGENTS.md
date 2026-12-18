@@ -8,14 +8,14 @@ Start with the [project definitions](assets/core/definitions.md) for identity, p
 
 ### Operating cycle
 
-**Build and maintain the system.** Start here when the request changes what an agent can do. Follow the dispatcher to the applicable guide. For a skill, agree on its purpose, triggers, inputs, outputs, boundaries and acceptance checks, then follow **Define → Requirements → Implement → Validate → Index → Verify → Release**. Start with instructions in `skills/{name}/SKILL.md`. Add code when its benefit and test plan are clear. Obtain explicit approval before releasing outside the project.
-
-**Build and maintain knowledge.** Use the installed skills when the request changes what the project knows or asks what its evidence supports.
+**Loop 2 — Knowledge management actions.** Use the installed skills when the request changes what the project knows or asks what its evidence supports.
 
 1. **Create a topic** — Establish a scoped topic with `info.md` and a `source/` subfolder, and add it to the master index.
 2. **Learn information** — Register each supplied document under the topic's `source/` with its original source, summary, description and an optional useful transcription; update the topic overview.
 3. **Show knowledge** — Display the topic inventory or inspect one topic and its sources.
 4. **Search knowledge** — Query registered records and return attributed findings and gaps in chat.
+
+**Loop 1 — Core development.** Start here when the request changes what an agent can do. Follow the dispatcher to the applicable guide. For a skill, agree on its purpose, triggers, inputs, outputs, boundaries and acceptance checks, then follow **Define → Requirements → Implement → Validate → Index → Verify → Release**. Start with instructions in `skills/{name}/SKILL.md`. Add code when its benefit and test plan are clear. Obtain explicit approval before releasing outside the project.
 
 Enter the cycle through the requested action. Create or change knowledge only on an explicit request. A single agent can run each workflow and return decisions to the user.
 
@@ -31,29 +31,22 @@ Match the request to an action below and follow its owning skill. Keep workflow 
 
 | Cycle | Subcycle | Action | Workflow | Owning skills |
 | --- | --- | --- | --- | --- |
-| Intention and requirements | Project initialization | Initialize project | Inspect folder/clone → confirm target identity, release profile and README applicability → establish definitions, requirements and dispatcher → plan baseline and documentation → validate | [project-maintain](skills/project-maintain/SKILL.md), [agent-maintain](skills/agent-maintain/SKILL.md), [skill-index](skills/skill-index/SKILL.md) |
-| Intention and requirements | Prior-version incorporation | Study supplied skills | Inventory → extract roles, inputs, outputs, decisions and safeguards → map reusable patterns → define knowledge workflows and skill packages → present for human review | [document-maintain](skills/document-maintain/SKILL.md), [skill-maintain](skills/skill-maintain/SKILL.md), [agent-maintain](skills/agent-maintain/SKILL.md) |
-| Knowledge operations | Create a topic | Create topic {name} | Resolve schema → preflight ID, scope and index → create topic info.md and source/ → add index entry → check preservation and report. | [topic-create](skills/topic-create/SKILL.md) |
-| Knowledge operations | Learn information | Learn info about {topic} | For each document: preflight topic and source → create document info under source/ → decide transcription → update topic summary and list → check consistency and report. | [info-learn](skills/info-learn/SKILL.md) |
-| Knowledge operations | Search information | Show knowledge [ALL or topic] | Inspect topics → show source-backed information and report gaps. | [knowledge-show](skills/knowledge-show/SKILL.md) |
-| Knowledge operations | Search information | Search knowledge {query} [in {topic}] | Search indexed records → inspect evidence → return citations and coverage gaps. | [knowledge-search](skills/knowledge-search/SKILL.md) |
-| Implementation | Bounded component | Request approved plan step | Implement → test → assess → human review | Select from the [skills index](skills/INDEX.md) for that component. |
-| Validation | Basic project check | Validate project | Check structure, definitions schema, controls, dispatcher routes and index freshness → record findings in the canonical validation sequence → review results | [project-maintain](skills/project-maintain/SKILL.md), [project-verify](skills/project-verify/SKILL.md) for report format |
-| Documentation | Project documentation | Maintain documentation | Maintain definitions, requirements and validation in `assets/core/` using the target identity → check local evidence, skill ownership and applicable artifacts; README work only when applicable or directly requested | [document-maintain](skills/document-maintain/SKILL.md), [agent-maintain](skills/agent-maintain/SKILL.md); [readme-maintain](skills/readme-maintain/SKILL.md) and [infographics-maintain](skills/infographics-maintain/SKILL.md) when applicable |
-| Documentation | Public README | Maintain README {project} | Use the current README format → derive target-specific content and verified banners → check links and evidence → present for review. | [readme-maintain](skills/readme-maintain/SKILL.md) |
-| Documentation | Infographics | Maintain infographic; Learn infographic template | Select an evidenced layout → apply the approved panel style → check readability and meaning → record review. | [infographics-maintain](skills/infographics-maintain/SKILL.md) |
-| Verification | Full project check | Verify all | Review plan → verify the definitions schema, requirements, artifacts, dispatcher routes and freshness of all project indexes → record individual checks in requirements.md and summarize the latest automated run → review Requirement alignment → review Skill alignment from the skills index → continue guided review | [project-verify](skills/project-verify/SKILL.md), [skill-index](skills/skill-index/SKILL.md) for package alignment, [agent-maintain](skills/agent-maintain/SKILL.md) for dispatcher assessment |
-| Release | Release readiness | Maintain release | Prepare → validate → authorize → release | [release-maintain](skills/release-maintain/SKILL.md) |
-| Skills | Skill lifecycle | Create skill; Validate skill | Create or assess the package → refresh catalog and package alignment evidence → reconcile affected dispatcher routes → review | [skill-maintain](skills/skill-maintain/SKILL.md), [skill-index](skills/skill-index/SKILL.md), [agent-maintain](skills/agent-maintain/SKILL.md) for route changes |
-| Skills | Package updates | Refresh project skills | Compare installed skills with their recorded source → review changes with the user → apply selected updates and verify | [project-maintain](skills/project-maintain/SKILL.md) |
-| Skills | Catalog maintenance | Refresh skills index | Compare active packages with their evidence → update per-skill alignment → reconcile the single Skill alignment item | [skill-index](skills/skill-index/SKILL.md), [project-verify](skills/project-verify/SKILL.md) for the dashboard summary |
-| Documentation | Agent instructions | Maintain AGENTS.md | Create, revise or assess the repository entry point and check its identity, local controls and routes | [agent-maintain](skills/agent-maintain/SKILL.md) |
+| Loop 2 | Create a topic | Create topic {name} | Resolve schema → preflight ID, scope and index → create topic info.md and source/ → add index entry → check preservation and report. | [topic-create](skills/topic-create/SKILL.md) |
+| Loop 2 | Learn information | Learn info about {topic} | For each document: preflight topic and source → create document info under source/ → decide transcription → update topic summary and list → check consistency and report. | [info-learn](skills/info-learn/SKILL.md) |
+| Loop 2 | Search information | Show knowledge [ALL or topic] | Inspect topics → show source-backed information and report gaps. | [knowledge-show](skills/knowledge-show/SKILL.md) |
+| Loop 2 | Search information | Search knowledge {query} [in {topic}] | Search indexed records → inspect evidence → return citations and coverage gaps. | [knowledge-search](skills/knowledge-search/SKILL.md) |
+| Loop 1 | Project setup | Specialize project | Agree on target purpose and component choices, then adapt the project | [project-maintain](skills/project-maintain/SKILL.md) |
+| Loop 1 | Skills | Create skill {name} | Define, implement, validate and register a capability | [skill-maintain](skills/skill-maintain/SKILL.md) |
+| Loop 1 | Verification | Verify all | Verify requirements, routes, indexes, selected components and tests | [project-verify](skills/project-verify/SKILL.md) |
+| Loop 1 | Version control | Commit version | Verify and commit the intended changes, push to the configured GitHub branch and return its commit link | [version-commit](skills/version-commit/SKILL.md) |
+
+The catalog also lists three internal component skills. Invoke them for selected workflow steps or direct requests about AGENTS.md, README.md or an infographic.
 
 ## Working agreements
 
-Apply the [writing guide](skills/document-maintain/docs/writing-style.md) to project-authored prose. Preserve supplied text and quotations. Run `python3 -B skills/document-maintain/code/validate_writing.py` during validation and verification.
+Apply the [writing guide](skills/project-verify/docs/writing-style.md) to project-authored prose. Preserve supplied text and quotations. Run `python3 -B skills/project-verify/code/validate_writing.py` during validation and verification.
 
-Follow the [project layout](skills/document-maintain/docs/project-layout.md). Run `python3 -B skills/document-maintain/code/validate_layout.py` from the project root during validation and verification.
+Follow the [project layout](skills/project-verify/docs/project-layout.md). Run `python3 -B skills/project-verify/code/validate_layout.py` from the project root during validation and verification.
 
 Put each operational asset group under `assets/`. Record its project-relative path in the project definitions and create the directory when first needed.
 
@@ -67,5 +60,5 @@ created from knowledge, followed by a Knowledge topics table. Project control
 documents are linked above, not listed as knowledge reports. Topic creation
 preserves the reports table. When a project needs a report, its purpose-specific skill owns creation, revisions, citations and the report’s index entry. Route the request to that skill when installed. If it is missing, identify the capability gap. Do not create
 a topic index under `assets/knowledge/`.
-A README requires an applicable project release profile or a direct request;
+The component choices in project definitions govern README creation and maintenance;
 create a nested README only when the user explicitly requests one.

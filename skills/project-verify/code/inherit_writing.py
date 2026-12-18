@@ -1,10 +1,11 @@
 """Install the portable writing and layout files into an initialized project checkout."""
 import argparse
 from pathlib import Path
+import re
 import shutil
 
 ROOT = Path(__file__).resolve().parents[3]
-PACKAGE = Path("skills/document-maintain")
+PACKAGE = Path("skills/project-verify")
 FILES = [
     PACKAGE / "docs/writing-style.md",
     PACKAGE / "docs/project-layout.md",
@@ -15,15 +16,15 @@ FILES = [
     PACKAGE / "code/tests/test_writing.py",
     Path(".github/workflows/project-standards.yml"),
 ]
-ENTRY = "Apply the [writing guide](skills/document-maintain/docs/writing-style.md) to project-authored prose. Preserve supplied text and quotations. Run `python3 -B skills/document-maintain/code/validate_writing.py` during validation and verification."
+ENTRY = "Apply the [writing guide](skills/project-verify/docs/writing-style.md) to project-authored prose. Preserve supplied text and quotations. Run `python3 -B skills/project-verify/code/validate_writing.py` during validation and verification."
 
-LAYOUT_ENTRY = "Follow the [project layout](skills/document-maintain/docs/project-layout.md). Run `python3 -B skills/document-maintain/code/validate_layout.py` from the project root during validation and verification."
+LAYOUT_ENTRY = "Follow the [project layout](skills/project-verify/docs/project-layout.md). Run `python3 -B skills/project-verify/code/validate_layout.py` from the project root during validation and verification."
 
 
 def install(target):
     target = target.resolve()
     agents = target / "AGENTS.md"
-    original = agents.read_text(encoding="utf-8")
+    original = agents.read_text(encoding="utf-8") if agents.is_file() else None
     if not (target / "skills/skill-maintain/code/validate_skill_catalog.py").is_file():
         raise ValueError("Initialize the reusable skill baseline first")
     for filename, marker in [
@@ -33,7 +34,7 @@ def install(target):
     ]:
         control = target / PACKAGE / filename
         if not control.is_file() or marker not in control.read_text(encoding="utf-8"):
-            raise ValueError(f"Merge the current document-maintain baseline before installation: {control.name}")
+            raise ValueError(f"Merge the current project-verify baseline before installation: {control.name}")
     for rel in FILES:
         source, dest = ROOT / rel, target / rel
         if not source.is_file():
@@ -48,6 +49,14 @@ def install(target):
         if not dest.exists():
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / rel, dest)
+    definitions = target / "assets/core/definitions.md"
+    if definitions.is_file():
+        section = re.search(r"^## Components[ \t]*$([\s\S]*?)(?=^## |\Z)",
+                            definitions.read_text(encoding="utf-8"), re.M)
+        if section and not re.search(r"^\|\s*AGENTS\.md\s*\|\s*(Create|Update)\s*\|", section[1], re.M):
+            return
+    if original is None:
+        return
     additions = [entry for entry in (ENTRY, LAYOUT_ENTRY) if entry not in original]
     if additions:
         with agents.open("a", encoding="utf-8") as out:

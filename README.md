@@ -9,7 +9,7 @@
 <p align="center">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent-Skills-teal">
   <img alt="Python 3.12 and 3.15" src="https://img.shields.io/badge/Python-3.12%20%7C%203.15-blue">
-  <img alt="Skills: 13" src="https://img.shields.io/badge/Skills-13-blue">
+  <img alt="Skills: 11" src="https://img.shields.io/badge/Skills-11-blue">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green"></a>
 </p>
 
@@ -38,43 +38,9 @@ git clone https://github.com/genilab/knowledge-studio.git my-research-portfolio
 cd my-research-portfolio
 ```
 
-Open the folder with an AI coding agent that can read [AGENTS.md](AGENTS.md) and edit local files. Ask it to `Initialize project`. Describe what the project needs to know, which sources it can use and what its agents should do. Together you’ll decide how to organize your areas of interest. You can revise the agent’s proposed topics before choosing where to begin.
+Open the folder with an AI coding agent and ask it to **Specialize project**. Describe the knowledge your project manages, its sources and what you want its agents to do. The agent shows whether AGENTS.md, README.md and an infographic exist and asks which to create, keep, update or skip. Each is optional. You can open the [skills catalog](skills/INDEX.md) directly in a project without agent instructions.
 
-When you’re ready, ask the agent to `Create topic {name}`. Then attach a document, paste text, or share a source link and ask it to `Learn info about {topic}`. Review the summary together and check that it points back to the original source.
-
-### Saving your copy
-
-Saving a copy on GitHub is optional and gives you a backup of your committed work. Create an empty repository on GitHub, or use the GitHub CLI command below. Choose `--private` to limit access or `--public` to share your research. Replace `YOUR-ACCOUNT` with your GitHub username.
-
-```sh
-gh repo create YOUR-ACCOUNT/my-research-portfolio --private
-```
-
-From your portfolio folder, connect your repository once. The `portfolio` remote is your destination for saving work. The original `origin` remote remains available for skill updates.
-
-```sh
-git remote add portfolio https://github.com/YOUR-ACCOUNT/my-research-portfolio.git
-git remote -v
-```
-
-To save changes, list the files and stage the ones you want to share. Replace `PATH-TO-FILE` with a file from the status output and repeat the add command for each file.
-
-```sh
-git status --short
-git add -- "PATH-TO-FILE"
-git diff --cached
-```
-
-After reviewing the staged changes, commit and push. If your work is already committed, just run the push command.
-
-```sh
-git commit -m "Save research portfolio"
-git push -u portfolio HEAD
-```
-
-### Keeping it up to date
-
-Ask the agent to `Refresh project skills` to review updates from Knowledge Studio and choose which to apply. Your topics, documents, and reports stay in place.
+Try `Create topic {name}` and `Learn info about {topic}` with a source you want to keep. When the project is ready to save, ask for `Verify all` and `Commit version`. Set the target project’s GitHub destination during specialization so commits go to its own repository and branch.
 
 ## Available actions
 
@@ -89,4 +55,7 @@ These are requests to the agent, not shell commands. Detailed workflows are in t
 
 ### Loop 1 — Core development
 
-- `Create skill {name}` defines a capability and its acceptance checks.
+- `Specialize project` adapts a new or existing project and records the components you select.
+- `Create skill {name}` defines, builds, validates and registers an agent capability.
+- `Verify all` checks requirements, skills, public routes, selected components and tests.
+- `Commit version` saves the intended changes to the project’s GitHub branch and returns the commit link.

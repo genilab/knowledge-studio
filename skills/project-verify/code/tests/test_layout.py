@@ -14,17 +14,55 @@ class LayoutTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.project = Path(temp.name)
-        for name in ["AGENTS.md", "INDEX.md", "skills/INDEX.md", GUIDE, *CONTROLS]:
+        for name in ["INDEX.md", *CONTROLS]:
             target = self.project / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, target)
         shutil.copytree(ROOT / "skills", self.project / "skills", dirs_exist_ok=True)
-        for name in ["README.md", "assets/diagrams"]:
-            source = ROOT / name
-            if source.is_dir():
-                shutil.copytree(source, self.project / name)
-            elif source.is_file():
-                shutil.copyfile(source, self.project / name)
+        # Exercise the same selected components even when the host project skipped them.
+        definitions = self.project / CONTROLS[0]
+        body = re.sub(r"^## Components\n.*?(?=^## |\Z)", "", definitions.read_text(), flags=re.M | re.S)
+        definitions.write_text(body + """
+## Components
+
+| Component | Choice | Path |
+| --- | --- | --- |
+| AGENTS.md | Keep | AGENTS.md |
+| README.md | Keep | README.md |
+| Infographic | Keep | assets/diagrams/test.svg |
+""")
+        name = re.search(r"^project: (.+)$", body, re.M)[1].strip("'\"")
+        owner = "skills/project-maintain/SKILL.md"
+        links = " ".join(f"[guide]({path})" for path in [*CONTROLS, GUIDE, "skills/INDEX.md"])
+        (self.project / "AGENTS.md").write_text(
+            f"# {name} instructions\n\n{links}\n## Operations\n### Operating cycle\n### Action dispatcher\n"
+            "| Cycle | Subcycle | Action | Workflow | Owning skills |\n| --- | --- | --- | --- | --- |\n"
+            f"| Loop 1 | Setup | Specialize project | Configure | [skill]({owner}) |\n"
+        )
+        (self.project / "README.md").write_text(f"# {name}\n")
+        image = self.project / "assets/diagrams/test.svg"
+        image.parent.mkdir(parents=True, exist_ok=True)
+        image.write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
+
+    def test_component_choices_are_independent(self):
+        definitions = self.project / CONTROLS[0]
+        body = definitions.read_text()
+        for name, path in [("AGENTS.md", "AGENTS.md"), ("README.md", "README.md"),
+                           ("Infographic", "assets/diagrams/test.svg")]:
+            (self.project / path).unlink()
+            self.assertTrue(any(path in error for error in validate(self.project)))
+            body = body.replace(f"| {name} | Keep |", f"| {name} | Skip |")
+            definitions.write_text(body)
+            self.assertEqual(validate(self.project), [])
+
+    def test_missing_or_ambiguous_choice(self):
+        path = self.project / CONTROLS[0]
+        body = path.read_text()
+        for replacement in ["", "| README.md | Maybe | README.md |",
+                            "| AGENTS.md | Skip | AGENTS.md |"]:
+            with self.subTest(replacement=replacement):
+                path.write_text(body.replace("| README.md | Keep | README.md |", replacement))
+                self.assertTrue(validate(self.project))
 
     def test_project_controls_and_extensions(self):
         self.assertEqual(validate(self.project), [])

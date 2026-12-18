@@ -5,6 +5,8 @@ description: Create or revise project infographics, select one-loop or double-lo
 
 # Maintain Infographics
 
+Internal component skill. Create or update the selected overview during specialization or on direct request. Honor Keep and Skip. Record the overview path and component choice in project definitions after a direct creation or update. A standalone infographic can be selected independently of the README.
+
 Use `Maintain infographic {project} [using {template}]` to create or revise a
 diagram. Use `Learn infographic template from {reference}` to incorporate an
 example, guideline or correction. Resolve project paths from its configured
@@ -94,7 +96,7 @@ root. This portable package may be transferred as part of the approved reusable 
    project example. Check that the generic model survives label changes and
    that other templates retain their contracts. Record performed checks and
    limits through `skill-maintain`; refresh `skills/INDEX.md` through
-   `skill-index` when discovery or routing changes.
+   the catalog maintenance step in Create skill when discovery or routing changes.
 6. Save authorized reusable learning in the package; keep project-specific
    adaptations with the target project. Present the incorporated rules and
    remaining decisions. Do not claim that unstored conversation feedback has

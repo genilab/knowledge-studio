@@ -2,17 +2,15 @@
 
 ## Purpose
 
-Assess project completeness and guide a human through verification and corrections.
+Verify all project records, installed skills, selected components and tests.
 
 ## Operation
 
-Verify all proposes a review plan, checks evidence and maintains the project's
-concise assessment table and pending action list. Human confirmation is recorded
-one item at a time; assessment does not authorize release.
+Python is justified for deterministic layout, guide integrity and package checks. Unit tests exercise acceptance, missing components, relocation, invalid routes and guide drift. Review evidence and human decisions separately.
 
 ## Requirements
 
-- **Format:** SKILL.md names the package and describes when to use it.
-- **Guidelines:** The instructions identify the skill's scope and expected result.
-- **Structure:** The package includes its instructions, definitions and validation record, with a working catalog entry.
-- **Operation:** Specify evidence-based statuses, the two alignment summaries, index freshness and the human review sequence.
+- **Format:** Use the project validation table and requirements register.
+- **Guidelines:** Treat skipped components as N/A and missing elected files as findings.
+- **Structure:** Run the checks from the target checkout.
+- **Operation:** Validate the installed catalog, applicable dispatcher, project assets, links and test results.

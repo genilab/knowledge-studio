@@ -8,18 +8,6 @@ description: Create, revise, keep consistent, validate and verify skills against
 Use for `Create skill {name}`. Create or revise the package directly under
 `skills/{name}/`; use the same lifecycle for revisions.
 
-## Modes
-
-Creation and revision run the build workflow, consistency checks and the
-Verification Workflow below. `Validate skill {name}` and
-`Verify skill {name}` run only the Verification Workflow: inspect the
-implementation, assess every applicable requirement, record evidence and
-report gaps. Do not silently repair implementation, activate or release it.
-Updating the existing validation record and status/index is allowed; findings
-do not constitute human approval. Resolve failed checks before advancement.
-This skill owns both maintenance and assessment; do not invoke itself as a
-separate validation skill or restart its build workflow from verification.
-
 ## Build Workflow
 
 1. **Define.** Begin a HITL interaction with the human to define the skill's purpose, trigger,
@@ -36,7 +24,7 @@ separate validation skill or restart its build workflow from verification.
 4. **Validate.** Run the Verification Workflow below. Assess every requirement
    against instructions, code and supporting files; this skill creates or
    updates docs/validation.md with evidence and remaining gaps.
-5. **Index.** Confirm verification refreshed skill-index once. Check the catalog
+5. **Index.** Reconcile the catalog entry with the installed package. Check the catalog
    lists a single Skills table, with the maintained package's
    scope, trigger, result and boundary. Do not add a summary or extra sections.
 6. **Verify.** Review the definition, implementation, validation evidence, and
@@ -103,14 +91,7 @@ skills/{skill-name}/
    readable validation entry for each assessed requirement, using its status
    and direct evidence or the required correction. This process owns the
    validation record for every skill.
-5. **Index.** Invoke `skill-index` after recording the findings so
-   `skills/INDEX.md` reflects the validated skill's current status.
-   Supply the applicable project requirement IDs, supported findings, unresolved checks and package evidence link for the alignment cell. Refreshing the catalog also reconciles the project-level Skill alignment summary through the skill-index workflow.
-   Check the resulting entry and link. Reconcile the catalog with packages on
-   disk, including skills missing from the index; do not rely on the index
-   alone to discover packages. Keep readiness separate from file existence.
-   Check that the catalog has a single Skill / Trigger / Short description / Requirement alignment table.
-   Flag reintroduced Purpose/selection introductions or summary sections.
+5. **Index.** Update the single row in skills/INDEX.md with the public or internal trigger, scope, applicable requirements and link to package validation. Check catalog entries against installed packages in both directions. Call agent-maintain when a public route changes in selected agent instructions, and readme-maintain when selected public documentation changes. Keep skipped components absent. Update the Skill alignment summary.
 6. **Verify.** Present the complete definition, implementation evidence, and
    findings for human review. Validation does not release or share a skill.
 

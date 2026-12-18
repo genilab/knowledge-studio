@@ -37,7 +37,7 @@ not a supported feature.
 ## Operating cycle overview
 
 This project is a reusable baseline: a target project can start by cloning its
-repository and running `Initialize project` in the clone. Instructions and
+repository and running `Specialize project` in the clone. Instructions and
 skills resolve paths from the clone's root, independent of machine, parent
 folder or hosting environment. Initialization adapts target identity and
 configuration while preserving source provenance and existing work. A clone's
@@ -62,13 +62,23 @@ The included skill-package validator supports Python 3.12 and 3.15; the knowledg
 workflows are instruction-based. The project is distributed under the MIT
 license in [LICENSE](../../LICENSE).
 
-## Initialization boundary
+## Components
 
-Initialize each clone from its own definitions, installed skills and configured release profile. Give the project controls the confirmed target name and assess each requirement against that checkout. Record the target’s validation results and human decisions before release.
+| Component | Choice | Path |
+| --- | --- | --- |
+| AGENTS.md | Update | AGENTS.md |
+| README.md | Update | README.md |
+| Infographic | Keep | assets/diagrams/knowledge-workflow.png |
+
+## Specialization boundary
+
+The public core actions are Specialize project, Create skill, Verify all and Commit version. During specialization the user chooses each optional component independently. Its internal skill also handles later direct maintenance requests. Commit version saves to the confirmed target repository and branch.
+
+Specialize each clone from its own definitions, installed skills and configured release profile. Give the project controls the confirmed target name and assess each requirement against that checkout. Record the target’s validation results and human decisions before release.
 
 ## Project folders
 
-The `assets/` directory holds the groups of files Knowledge Studio maintains or generates in its operations. A clone uses its own project identity and the bundled [project layout v2](../../skills/document-maintain/docs/project-layout.md). Create additional asset groups under `assets/` when a workflow needs them.
+The `assets/` directory holds the groups of files Knowledge Studio maintains or generates in its operations. A clone uses its own project identity and the bundled [project layout v2](../../skills/project-verify/docs/project-layout.md). Create additional asset groups under `assets/` when a workflow needs them.
 
 - `assets/core/` Project definitions, requirements and validation evidence.
 - `assets/diagrams/` Project diagrams and briefs.
