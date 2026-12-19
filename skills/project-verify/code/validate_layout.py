@@ -8,12 +8,11 @@ from inherit_writing import FILES
 
 ROOT = Path(__file__).resolve().parents[3]
 GUIDE = "skills/project-verify/docs/project-layout.md"
-LAYOUT = "Project layout v4"
-GUIDE_DIGEST = "c7ac67fc8b64d5b1ac7e3e1ac746432b67220f1e162a4ab623ace1e887bb75af"
-CONTROLS = [f"assets/core/{name}.md" for name in ("definitions", "requirements", "validation")]
+LAYOUT = "Project layout v5"
+GUIDE_DIGEST = "b9d3bb722beb118a2b3c483babb5d4ac3c77ef698e2a3b6c87b7510644463783"
+PROJECT = "PROJECT.md"
 AGENT_SECTIONS = ["## Operations", "### Operating cycle", "### Action dispatcher"]
-QA_SECTIONS = ["## Pending Actions", "## Latest Automated Validation", "## Validation Status"]
-ROOT_DOCUMENTS = {"AGENTS.md", "README.md", "LICENSE.md", "CONTRIBUTING.md",
+ROOT_DOCUMENTS = {PROJECT, "AGENTS.md", "README.md", "LICENSE.md", "CONTRIBUTING.md",
                   "CODE_OF_CONDUCT.md", "SECURITY.md", "CHANGELOG.md"}
 IMAGE_TYPES = {".svg", ".png", ".jpg", ".jpeg", ".webp", ".pdf"}
 DISPATCH = ["Cycle", "Subcycle", "Action", "Workflow", "Owning skills"]
@@ -58,25 +57,25 @@ def check_knowledge_index(body, errors):
         check_table(section[1], columns, f"{location} {heading[3:]}", errors, allow_empty=True)
 
 
-def check_profile(definitions, errors):
-    header = re.match(r"\A---\n(.*?)\n---\n", definitions, re.S)
+def check_profile(settings, errors):
+    header = re.match(r"\A---\n(.*?)\n---\n", settings, re.S)
     fields = re.findall(r"^([^\s#][^:\n]*):", header[1], re.M) if header else []
     if fields != ["project", "source_only_skills", "release_profile", "project_github"]:
-        errors.append(f"{CONTROLS[0]}: invalid or unordered configuration fields")
+        errors.append(f"{PROJECT}: invalid or unordered configuration fields")
     config = dict(re.findall(r"^(\w+):[ \t]*(.*)$", header[1], re.M)) if header else {}
     profile = config.get("release_profile", "").strip().strip("'\"")
     destination = config.get("project_github", "").strip().strip("'\"")
     if profile not in {"public", "private", "local", "local-only"} or not config.get("project", "").strip():
-        errors.append(f"{CONTROLS[0]}: require project identity and a recognized release profile")
+        errors.append(f"{PROJECT}: require project identity and a recognized release profile")
     if profile in {"public", "private"} and not destination.startswith(("https://github.com/", "git@github.com:")):
-        errors.append(f"{CONTROLS[0]}: require the project's GitHub destination")
+        errors.append(f"{PROJECT}: require the project's GitHub destination")
     if profile in {"local", "local-only"} and destination.lower() not in {"null", "~", ""}:
-        errors.append(f"{CONTROLS[0]}: local-only project must have a null destination")
+        errors.append(f"{PROJECT}: local-only project must have a null destination")
     return config.get("project", "").strip().strip("'\""), profile
 
 
-def check_components(root, definitions, profile, read, errors):
-    section = re.search(r"^## Components[ \t]*$([\s\S]*?)(?=^## |\Z)", definitions, re.M)
+def check_components(root, settings, profile, read, errors):
+    section = re.search(r"^## Components[ \t]*$([\s\S]*?)(?=^## |\Z)", settings, re.M)
     if not section:
         if profile == "public":
             read("README.md")
@@ -84,9 +83,9 @@ def check_components(root, definitions, profile, read, errors):
                 errors.append("assets/diagrams/: missing public project infographic")
         return True
 
-    rows = check_table(section[1], ["Component", "Choice", "Path"], CONTROLS[0], errors)
+    rows = check_table(section[1], ["Component", "Choice", "Path"], PROJECT, errors)
     if sorted(row[0] for row in rows) != ["AGENTS.md", "Infographic", "README.md"]:
-        errors.append(f"{CONTROLS[0]}: select each component exactly once")
+        errors.append(f"{PROJECT}: select each component exactly once")
     check_agents = False
     for name, choice, location in rows:
         if choice not in {"Create", "Update", "Keep", "Skip"}:
@@ -110,22 +109,22 @@ def check_components(root, definitions, profile, read, errors):
     return check_agents
 
 
-def check_folders(root, definitions, errors):
-    folders = re.search(r"^## Project folders\n(.*?)(?=^## |\Z)", definitions, re.M | re.S)
+def check_folders(root, settings, errors):
+    folders = re.search(r"^## Project folders\n(.*?)(?=^## |\Z)", settings, re.M | re.S)
     declared = set(re.findall(r"^- `((?:assets/)?[^/`\n]+)/`[^\S\n]+\S", folders[1], re.M)) if folders else set()
     root_folders = {name for name in declared if "/" not in name}
     asset_groups = {name.removeprefix("assets/") for name in declared if name.startswith("assets/")}
-    asset_groups.update({"core", "diagrams"})
+    asset_groups.add("diagrams")
     if "knowledge" in asset_groups:
-        errors.append(f"{CONTROLS[0]}: declare knowledge/ at the project root")
+        errors.append(f"{PROJECT}: declare knowledge/ at the project root")
     knowledge = root / "knowledge"
     if knowledge.is_symlink() or (knowledge.exists() and not knowledge.is_dir()):
         errors.append("knowledge/: use a project-owned directory at the project root")
     operational_folders = (asset_groups - {"knowledge"}) | {"reports"}
-    if not folders or LAYOUT.casefold() not in definitions.casefold():
-        errors.append(f"{CONTROLS[0]}: record {LAYOUT} and the Project folders section")
+    if not folders or LAYOUT.casefold() not in settings.casefold():
+        errors.append(f"{PROJECT}: record {LAYOUT} and the Project folders section")
     for name in sorted(root_folders & operational_folders):
-        errors.append(f"{CONTROLS[0]}: declare operational folder as assets/{name}/")
+        errors.append(f"{PROJECT}: declare operational folder as assets/{name}/")
     for path in sorted(root.iterdir()):
         if path.name.startswith(".") or path.name == "__pycache__":
             continue
@@ -137,7 +136,7 @@ def check_folders(root, definitions, errors):
         if path.name == "INDEX.md":
             errors.append("INDEX.md: keep the master index at knowledge/INDEX.md")
         elif path.suffix.lower() == ".md" and path.name not in ROOT_DOCUMENTS:
-            errors.append(f"{path.name}: move project control or guide to assets/core/")
+            errors.append(f"{path.name}: undocumented root document")
 
     assets = root / "assets"
     if assets.is_symlink():
@@ -151,7 +150,7 @@ def check_folders(root, definitions, errors):
             elif path.name == "knowledge":
                 errors.append("assets/knowledge/: migrate topics to knowledge/ at the project root")
             elif path.name not in asset_groups:
-                errors.append(f"assets/{path.name}/: declare asset group in {CONTROLS[0]}")
+                errors.append(f"assets/{path.name}/: declare asset group in {PROJECT}")
 
 
 def check_packages(root, read, errors):
@@ -201,7 +200,7 @@ def check_project_title(path, body, project_name, errors):
 def check_dispatcher(agents, packages, errors):
     if not ordered_sections(agents, AGENT_SECTIONS):
         errors.append("AGENTS.md: missing, duplicate or unordered Operations sections")
-    for target in [*CONTROLS, "skills/INDEX.md", GUIDE]:
+    for target in [PROJECT, "skills/INDEX.md", GUIDE]:
         if f"]({target})" not in agents:
             errors.append(f"AGENTS.md: missing link to {target}")
     dispatcher = agents.partition("### Action dispatcher\n")[2].split("\n## ", 1)[0]
@@ -212,29 +211,15 @@ def check_dispatcher(agents, packages, errors):
             errors.append(f"AGENTS.md: unresolved skill owner for {row[2]}")
 
 
-def check_records(requirements, validation, errors):
-    rows = check_table(requirements, ["Requirement", "How to check it", "Status"], CONTROLS[1], errors)
-    ids = []
-    for item, _, status in rows:
-        identifier = re.match(r"^(R\d+)\.\s+\S", item)
-        if not identifier or not re.match(r"^(PASS|PENDING|FAILED|N/A)\b\s+\S", status):
-            errors.append(f"{CONTROLS[1]}: invalid requirement ID or status in {item[:45]}")
-        else:
-            ids.append(identifier[1])
-    if len(ids) != len(set(ids)) or not any(LAYOUT.casefold() in row[0].casefold() for row in rows):
-        errors.append(f"{CONTROLS[1]}: require unique IDs and a project layout requirement")
-    if not ordered_sections(validation, QA_SECTIONS):
-        errors.append(f"{CONTROLS[2]}: missing, duplicate or unordered validation sections")
-    review = validation.partition("## Validation Status\n")[2]
-    review_rows = check_table(review, ["Element", "Evidence / attention required", "Automated Validation", "Human Validation"],
-                CONTROLS[2], errors)
-
-    required_rows = ["Folder structure", "Project definitions and requirements", "Requirement alignment",
-                     "Skill alignment", "Master index (knowledge/INDEX.md)", "AGENTS.md", "README.md", "Infographics"]
-    if [row[0] for row in review_rows if row[0] in required_rows] != required_rows:
-        errors.append(f"{CONTROLS[2]}: missing, repeated or unordered review items")
-    if any(status not in {"PASS", "PENDING", "FAILED", "N/A"} for row in review_rows for status in row[2:]):
-        errors.append(f"{CONTROLS[2]}: invalid review status")
+def check_shared_decisions(settings, errors):
+    section = re.search(r"^## Shared decisions\n(.*?)(?=^## |\Z)", settings, re.M | re.S)
+    if not section:
+        errors.append(f"{PROJECT}: missing Shared decisions")
+        return
+    rows = check_table(section[1], ["ID", "Agreement", "How to verify"], PROJECT, errors, allow_empty=True)
+    ids = [row[0] for row in rows]
+    if len(ids) != len(set(ids)):
+        errors.append(f"{PROJECT}: shared decisions require unique IDs")
 
 
 def validate(root, baseline=None):
@@ -255,20 +240,19 @@ def validate(root, baseline=None):
     guide = root / GUIDE
     if not guide.resolve().is_relative_to(root) or not guide.is_file() or hashlib.sha256(guide.read_bytes()).hexdigest() != GUIDE_DIGEST:
         errors.append(f"{GUIDE}: missing or modified {LAYOUT}")
-    definitions, requirements, validation = (read(path) for path in CONTROLS)
-    project_name, profile = check_profile(definitions, errors)
-    check_agents = check_components(root, definitions, profile, read, errors)
-    check_folders(root, definitions, errors)
+    settings = read(PROJECT)
+    project_name, profile = check_profile(settings, errors)
+    check_agents = check_components(root, settings, profile, read, errors)
+    check_folders(root, settings, errors)
     packages = check_packages(root, read, errors)
     if "topic-create" in packages and knowledge_index:
         check_knowledge_index(knowledge_index, errors)
-    for path, body in zip(CONTROLS, (definitions, requirements, validation), strict=True):
-        check_project_title(path, body, project_name, errors)
+    check_project_title(PROJECT, settings, project_name, errors)
     if check_agents:
         agents = read("AGENTS.md")
         check_project_title("AGENTS.md", agents, project_name, errors)
         check_dispatcher(agents, packages, errors)
-    check_records(requirements, validation, errors)
+    check_shared_decisions(settings, errors)
 
     if baseline:
         for rel in FILES:

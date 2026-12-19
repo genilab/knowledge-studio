@@ -21,10 +21,6 @@ The operating cycle follows the sequence below.
 
 **Create a topic → Learn from sources → Search the knowledge base → Apply the findings**
 
-- **Create a topic.** You define what the system needs to know to support a task or decision.
-- **Learn from sources.** The agent organizes the sources you select into linked records that you can review and reuse.
-- **Search the knowledge base.** The agent cites the evidence behind each answer and flags gaps or conflicting findings.
-- **Apply the findings.** Specialized skills use that evidence to perform tasks and flag decisions that need human review.
 
 ### Why do we need this?
 
@@ -34,11 +30,12 @@ There is a growing need for a well-structured core of knowledge when working wit
 - **Review work as it progresses.** Check summaries against their sources and flag gaps or conflicting accounts before an agent uses a finding in the next step.
 - **Find records by topic.** Use the topic overview and document list to locate relevant sources, descriptions and available transcriptions. Different skills can reuse those records across tasks.
 
+
 ## Getting Started
 
 You can use Knowledge Studio **(1) as a knowledge base** to organize sources and answer questions, or **(2) as the foundation for a specialized project** with agent skills tailored to your work.
 
-### How do I start a knowledge base?
+### Initializing a Knowledge Base
 
 Clone Knowledge Studio into a local folder:
 
@@ -49,12 +46,12 @@ cd my-knowledge-base
 
 Then, open `my-knowledge-base` in your AI coding agent. Use these requests to build and explore your knowledge base.
 
-1. `Create topic {name}` — This process lets you organize related sources around a question you want to explore. Describe what the topic should cover. The agent creates `knowledge/{topic-id}/info.md` in the project root and adds it to the [project index](knowledge/INDEX.md) so you can return to it as you gather more material.
-2. `Learn info about {topic}` — This process helps you find and reuse what you’ve read. Attach a document, paste text or share a link. The agent updates the topic overview and creates a searchable [Markdown record](skills/topic-create/docs/knowledge-schema.md). You can scan the one-line `summary`, read the **Summary** and **Description** for details or use the `source` reference to revisit the original.
+1. `Create topic {name}` — This process lets you organize related sources around a question you want to explore. Describe what the topic should cover. The agent creates `knowledge/{topic-id}/info.md` in the project root and adds it to the project index so you can return to it as you gather more material.
+2. `Learn info about {topic}` — This process helps you find and reuse what you’ve read. Attach a document, paste text or share a link. The agent updates the topic overview and creates a searchable Markdown record. You can scan the one-line `summary`, read the **Summary** and **Description** for details or use the `source` reference to revisit the original.
 3. `Show knowledge {topic}` — This process lets you see at a glance what you’ve collected on a topic. The agent shows the topic summary and lists the documents. You can follow the source links to check each description against the original.
-4. `Search knowledge {query} in {topic}` — This process helps you judge how well your sources answer a question. When you ask a question, the agent searches the topic’s records, cites the relevant evidence and flags gaps or conflicting accounts. You can follow the citations to check the answer and decide what to investigate next.
+4. `Search knowledge {query} in {topic}` — This process helps you judge how well your sources answer a question. When you ask a question, the agent searches the topic’s records, cites the relevant evidence and flags gaps or conflicting accounts. You can follow the citations to check the answer and decide what to investigate next
 
-### How do I start a specialized project?
+### Instantiating a Specialized Project
 
 There are cases where you want to use Knowledge Studio as the base for a specialized project. For example, you could be creating a **Research Assistant** with the skills required to compare competing explanations and design experiments, or a **Code Assistant** with specialized skills for translating requirements into software designs and test cases.
 
@@ -67,9 +64,9 @@ cd my-specialized-project
 
 Then, open `my-specialized-project` in your AI coding agent and use the following core development skills to specialize the project.
 
-1. `Specialize project` — This process helps you tailor Knowledge Studio to the way you work. Bring one task you want to finish and an example of the result you need. Before changing files, the agent shows what it proposes to build, which skills already cover your needs and how you can check each requirement. For [AGENTS.md](AGENTS.md), `README.md` and the infographic, you choose whether to **Create** or **Skip** each missing component and **Keep** or **Update** each existing one. You can correct the expected result or say what can wait. The agent updates the check to match your correction. After the build, it tries your example and shows which first-use needs passed, where to inspect the evidence and which still need work.
-2. `Create skill {name}` — This process lets you teach the agent a recurring task so you don’t have to explain it each time. You describe when to use the skill, what it needs, what you expect it to produce and how you’ll check the result. The agent builds and validates the skill, then adds it to the [skills catalog](skills/INDEX.md) for reuse.
-3. `Verify all` — This process helps you build confidence that your project works as intended. The agent checks that your project implements the behaviors agreed in the session and that its actions, workflows, skills and instructions agree. It also checks recorded requirements and selected components and runs the available tests. You can see what passed, what failed and what still needs your judgment.
+1. `Specialize project` — This process helps you tailor Knowledge Studio to the way you work. Bring one task you want to finish and an example of the result you need. Before changing files, the agent shows what it proposes to build, which skills already cover your needs and how you can check each requirement. For `AGENTS.md`, `README.md` and the infographic, you choose whether to **Create** or **Skip** each missing component and **Keep** or **Update** each existing one. You can correct the expected result or say what can wait. The agent records the agreed project purpose, settings and component choices in `PROJECT.md` and updates the check to match your correction. After the build, it tries your example and shows which first-use needs passed, where to inspect the evidence and which still need work.
+2. `Create skill {name}` — This process lets you teach the agent a recurring task so you don’t have to explain it each time. You describe when to use the skill, what it needs, what you expect it to produce and how you’ll check the result. The agent builds and validates the skill, then adds it to the skills catalog for reuse.
+3. `Verify all` — This process helps you build confidence that your project works as intended. The agent reads shared project decisions and each skill’s own requirements and evidence, then checks that your project implements the behaviors agreed in the session and that its actions, workflows, skills and instructions agree. It also checks recorded requirements and selected components and runs the available tests. You can see what passed, what failed and what still needs your judgment.
 4. `Commit version` — This process gives you a saved version of your project you can return to later. You choose which changes to include. The agent checks the GitHub repository and branch, verifies your changes, then commits and pushes them. You get a link to review the saved version.
 
 ## Available Actions
@@ -81,7 +78,7 @@ Then, open `my-specialized-project` in your AI coding agent and use the followin
 
 ### Core Development
 
-- `Specialize project` adapts a new or existing project and records the components you select.
+- `Specialize project` adapts a new or existing project and records its agreed settings and component choices in `PROJECT.md`.
 - `Create skill {name}` defines, builds, validates and registers an agent capability.
 - `Verify all` checks recorded requirements, traces agreed session behaviors through implementation and instructions, reviews selected components and runs the available tests.
 - `Commit version` saves the intended changes to the project’s GitHub branch and returns the commit link.

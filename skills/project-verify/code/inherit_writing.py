@@ -27,6 +27,9 @@ def install(target):
     original = agents.read_text(encoding="utf-8") if agents.is_file() else None
     if not (target / "skills/skill-maintain/code/validate_skill_catalog.py").is_file():
         raise ValueError("Initialize the reusable skill baseline first")
+    settings = target / "PROJECT.md"
+    if settings.resolve() != settings or not settings.is_file():
+        raise ValueError("Migrate project settings and component choices into PROJECT.md before installation")
     for filename, marker in [
         ("docs/definitions.md", "Python is justified"),
         ("docs/validation.md", "- Code validation [PASSED]"),
@@ -49,12 +52,9 @@ def install(target):
         if not dest.exists():
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / rel, dest)
-    definitions = target / "assets/core/definitions.md"
-    if definitions.is_file():
-        section = re.search(r"^## Components[ \t]*$([\s\S]*?)(?=^## |\Z)",
-                            definitions.read_text(encoding="utf-8"), re.M)
-        if section and not re.search(r"^\|\s*AGENTS\.md\s*\|\s*(Create|Update)\s*\|", section[1], re.M):
-            return
+    section = re.search(r"^## Components[ \t]*$([\s\S]*?)(?=^## |\Z)", settings.read_text(encoding="utf-8"), re.M)
+    if section and not re.search(r"^\|\s*AGENTS\.md\s*\|\s*(Create|Update)\s*\|", section[1], re.M):
+        return
     if original is None:
         return
     additions = [entry for entry in (ENTRY, LAYOUT_ENTRY) if entry not in original]

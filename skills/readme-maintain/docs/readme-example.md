@@ -13,13 +13,7 @@ Field Notes keeps observations from each site visit together. Each entry links a
 
 Our vision is to help field teams decide where to look more closely on their next visit. You choose which observations to compare. The agent points out differences and shows you the notes behind them.
 
-The operating cycle follows the sequence below.
-
 **Record a visit → Compare observations → Plan the next visit**
-
-- **Record a visit.** You describe what you saw so someone returning to the site knows what to look for.
-- **Compare observations.** The agent links each difference to the entries you can check.
-- **Plan the next visit.** You decide which changes deserve a closer look.
 
 ### Why do we need this?
 
@@ -33,13 +27,13 @@ There is a growing need for a shared record of observations when working with te
 
 You can use Field Notes **(1) to keep a field journal** of your observations, or **(2) to compare site visits** and decide what to inspect next.
 
-### How do I start a field journal?
+### Starting a Field Journal
 
-Open the local `field-notes` folder in your AI coding agent. Start with the first request in the [skills catalog](skills/INDEX.md).
+Open the local `field-notes` folder in your AI coding agent. Start with the first request in the skills catalog.
 
 1. `Record visit {site}` — This process lets you keep observations from one visit together. Give the agent the site name, date and your notes. The agent creates a dated entry so you can find it the next time you visit.
 
-### How do I start a comparison of site visits?
+### Comparing Site Visits
 
 Open the local `field-notes` folder in your AI coding agent. Choose a site with at least two dated entries.
 

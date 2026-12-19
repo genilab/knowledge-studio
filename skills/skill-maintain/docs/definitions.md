@@ -18,8 +18,8 @@ boundary, target result, and scope. Requirements establish the
 minimum capability and constraint set. Implement creates or revises the skill
 package. Validate assesses every requirement against the `SKILL.md`, code, and
 supporting files through the internal Verification Workflow. `skill-maintain` creates or
-updates `docs/validation.md`; the verification stage records the findings. The indexing step updates
-`skills/INDEX.md`. Verify checks that the definition, implementation,
+updates `docs/validation.md`; the verification stage records the findings. The indexing step checks discovery in
+`skills/INDEX.md` and updates changed entries. Verify checks that the definition, implementation,
 validation evidence, and index entry align. Release presents the verified
 package for HITL approval before a skill is shared.
 
@@ -31,5 +31,5 @@ Creation and semantic requirement assessment remain instruction-based.
 
 - **Format:** SKILL.md names the package and describes when to use it.
 - **Guidelines:** The instructions identify the skill's scope and expected result.
-- **Structure:** The package includes its instructions, definitions and validation record, with a working catalog entry.
+- **Structure:** R4. The package includes its instructions, definitions and validation record, with a working catalog entry.
 - **Operation:** Specify how to assess the package against its requirements, record findings and refresh the catalog. Route changes to public actions, startup or shared rules to the selected documentation skills within the authorized scope.

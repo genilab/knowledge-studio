@@ -15,4 +15,4 @@ The package is instruction-only; no Python runtime is required.
 - **Guidelines:** Resolve configured roots, preserve source/host content and require a decision for ambiguous changes.
 - **Structure:** Keep SKILL.md, docs/definitions.md and docs/validation.md; maintain one selection entry.
 - **Operation:** Reject collisions, path escapes and missing scope before writes.
-- **Operation:** Create the topic `info.md` and empty `source/` subfolder, add the topic to the master index and check consistency while preserving knowledge-report entries and other content.
+- **Operation:** R10. Create the topic `info.md` and empty `source/` subfolder, add the topic to the master index and check consistency while preserving knowledge-report entries and other content. R17 limits a new topic to the overview and source folder.

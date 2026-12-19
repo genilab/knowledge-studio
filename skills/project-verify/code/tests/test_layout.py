@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from validate_layout import CONTROLS, GUIDE, ROOT, check_knowledge_index, validate
+from validate_layout import PROJECT, GUIDE, ROOT, check_knowledge_index, validate
 
 
 class LayoutTests(unittest.TestCase):
@@ -14,15 +14,15 @@ class LayoutTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.project = Path(temp.name)
-        for name in ["knowledge/INDEX.md", *CONTROLS]:
+        for name in ["knowledge/INDEX.md", PROJECT]:
             target = self.project / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, target)
         shutil.copytree(ROOT / "skills", self.project / "skills", dirs_exist_ok=True)
         # Exercise the same selected components even when the host project skipped them.
-        definitions = self.project / CONTROLS[0]
-        body = re.sub(r"^## Components\n.*?(?=^## |\Z)", "", definitions.read_text(), flags=re.M | re.S)
-        definitions.write_text(body + """
+        settings = self.project / PROJECT
+        body = re.sub(r"^## Components\n.*?(?=^## |\Z)", "", settings.read_text(), flags=re.M | re.S)
+        settings.write_text(body + """
 ## Components
 
 | Component | Choice | Path |
@@ -33,7 +33,7 @@ class LayoutTests(unittest.TestCase):
 """)
         name = re.search(r"^project: (.+)$", body, re.M)[1].strip("'\"")
         owner = "skills/project-maintain/SKILL.md"
-        links = " ".join(f"[guide]({path})" for path in [*CONTROLS, GUIDE, "skills/INDEX.md"])
+        links = " ".join(f"[guide]({path})" for path in [PROJECT, GUIDE, "skills/INDEX.md"])
         (self.project / "AGENTS.md").write_text(
             f"# {name} instructions\n\n{links}\n## Operations\n### Operating cycle\n### Action dispatcher\n"
             "| Cycle | Subcycle | Action | Workflow | Owning skills |\n| --- | --- | --- | --- | --- |\n"
@@ -45,18 +45,18 @@ class LayoutTests(unittest.TestCase):
         image.write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
 
     def test_component_choices_are_independent(self):
-        definitions = self.project / CONTROLS[0]
-        body = definitions.read_text()
+        settings = self.project / PROJECT
+        body = settings.read_text()
         for name, path in [("AGENTS.md", "AGENTS.md"), ("README.md", "README.md"),
                            ("Infographic", "assets/diagrams/test.svg")]:
             (self.project / path).unlink()
             self.assertTrue(any(path in error for error in validate(self.project)))
             body = body.replace(f"| {name} | Keep |", f"| {name} | Skip |")
-            definitions.write_text(body)
+            settings.write_text(body)
             self.assertEqual(validate(self.project), [])
 
     def test_missing_or_ambiguous_choice(self):
-        path = self.project / CONTROLS[0]
+        path = self.project / PROJECT
         body = path.read_text()
         for replacement in ["", "| README.md | Maybe | README.md |",
                             "| AGENTS.md | Skip | AGENTS.md |"]:
@@ -88,30 +88,39 @@ class LayoutTests(unittest.TestCase):
             check_knowledge_index(invalid, errors)
             self.assertTrue(errors)
 
+    def test_shared_decisions_require_an_agreement_and_unique_id(self):
+        settings = self.project / PROJECT
+        body = settings.read_text()
+        section = "## Shared decisions\n\n| ID | Agreement | How to verify |\n| --- | --- | --- |\n"
+        row = "| D1 | Use the project index | Follow the link |\n"
+        for rows, error in [(row + row, "unique IDs"), ("| D1 | | Follow the link |\n", "incomplete table row")]:
+            settings.write_text(re.sub(r"^## Shared decisions\n.*?(?=^## |\Z)", section + rows + "\n", body, flags=re.M | re.S))
+            self.assertTrue(any(error in message for message in validate(self.project)))
+
     def test_project_controls_and_extensions(self):
         self.assertEqual(validate(self.project), [])
         (self.project / "manuals").mkdir()
-        (self.project / CONTROLS[1]).rename(self.project / "requirements.md")
+        (self.project / PROJECT).rename(self.project / "requirements.md")
         errors = "\n".join(validate(self.project))
         self.assertIn("undocumented project folder", errors)
-        self.assertIn("move project control", errors)
+        self.assertIn("undocumented root document", errors)
         self.assertIn("missing or empty", errors)
 
     def test_knowledge_uses_the_declared_project_root_folder(self):
-        definitions = self.project / CONTROLS[0]
-        body = definitions.read_text()
+        settings = self.project / PROJECT
+        body = settings.read_text()
         if "- `knowledge/`" not in body:
             body = body.replace("## Project folders\n", "## Project folders\n\n- `knowledge/` Topic records.\n")
-            definitions.write_text(body)
+            settings.write_text(body)
         knowledge = self.project / "knowledge"
         (knowledge / "field-notes/source").mkdir(parents=True)
         self.assertEqual(validate(self.project), [])
 
         knowledge.rename(self.project / "assets/knowledge")
-        definitions.write_text(body.replace("- `knowledge/`", "- `assets/knowledge/`"))
+        settings.write_text(body.replace("- `knowledge/`", "- `assets/knowledge/`"))
         errors = validate(self.project)
         self.assertIn("assets/knowledge/: migrate topics to knowledge/ at the project root", errors)
-        self.assertIn(f"{CONTROLS[0]}: declare knowledge/ at the project root", errors)
+        self.assertIn(f"{PROJECT}: declare knowledge/ at the project root", errors)
 
         knowledge.symlink_to(self.project / "assets/knowledge", target_is_directory=True)
         self.assertIn("knowledge/: use a project-owned directory at the project root", validate(self.project))
@@ -122,10 +131,10 @@ class LayoutTests(unittest.TestCase):
         report = reports / "evidence.md"
         report.write_text("# Evidence\n")
         self.assertIn("reports/: move operational assets to assets/reports/", validate(self.project))
-        definitions = self.project / CONTROLS[0]
-        body = definitions.read_text()
+        settings = self.project / PROJECT
+        body = settings.read_text()
         if "- `assets/reports/`" not in body:
-            definitions.write_text(body.replace("## Project folders\n", "## Project folders\n\n- `assets/reports/` Generated reports.\n", 1))
+            settings.write_text(body.replace("## Project folders\n", "## Project folders\n\n- `assets/reports/` Generated reports.\n", 1))
         reports.rename(self.project / "assets/reports")
         self.assertEqual((self.project / "assets/reports/evidence.md").read_text(), "# Evidence\n")
         self.assertEqual(validate(self.project), [])
@@ -134,8 +143,8 @@ class LayoutTests(unittest.TestCase):
         group = "layout-test-exports"
         (self.project / "assets" / group).mkdir()
         self.assertTrue(any(f"assets/{group}/: declare asset group" in error for error in validate(self.project)))
-        definitions = self.project / CONTROLS[0]
-        definitions.write_text(definitions.read_text().replace(
+        settings = self.project / PROJECT
+        settings.write_text(settings.read_text().replace(
             "## Project folders\n", f"## Project folders\n\n- `assets/{group}/` Generated exports.\n", 1))
         self.assertEqual(validate(self.project), [])
         (self.project / "assets" / group).rename(self.project / group)
@@ -151,14 +160,14 @@ class LayoutTests(unittest.TestCase):
         self.assertIn("direct children", errors)
         self.assertIn("unresolved skill owner", errors)
 
-    def test_renamed_project_updates_all_control_titles(self):
-        definitions = self.project / CONTROLS[0]
-        source = definitions.read_text()
+    def test_renamed_project_updates_project_and_agent_titles(self):
+        settings = self.project / PROJECT
+        source = settings.read_text()
         original = re.search(r"^project:[ \t]*(.+)$", source, re.M)[1].strip().strip("'\"")
         target_name = original + " Renamed"
         config = re.sub(r"^project:.*$", lambda _: f"project: {target_name}", source, count=1, flags=re.M)
-        definitions.write_text(config)
-        for name in ["AGENTS.md", *CONTROLS]:
+        settings.write_text(config)
+        for name in ["AGENTS.md", PROJECT]:
             with self.subTest(name=name):
                 self.assertIn(f"{name}: heading must identify the configured project", validate(self.project))
                 path = self.project / name

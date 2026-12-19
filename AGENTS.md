@@ -15,7 +15,7 @@ Match the user's intent to the [action dispatcher](#action-dispatcher) and read 
 
 **Loop 2 — Knowledge management.** Start with a topic, learn from supplied sources and retrieve evidence. Use the [knowledge schema](skills/topic-create/docs/knowledge-schema.md) for every topic and document. Apply findings through an installed purpose-specific skill when requested. That skill owns any report, citations, revisions and entry in the **Knowledge reports** table. If a capability is missing, explain the gap in chat.
 
-**Loop 1 — Core development.** Use this loop when the user asks to adapt the project or change its capabilities. Read the [definitions](assets/core/definitions.md), [requirements](assets/core/requirements.md) and [validation record](assets/core/validation.md). For a skill, agree on its purpose, triggers, inputs, outputs, boundaries and acceptance checks. Follow **Define → Requirements → Implement → Validate → Index → Verify → Release**. Start with instructions in `skills/{name}/SKILL.md`. Add code only with a clear benefit and test plan.
+**Loop 1 — Core development.** Use this loop when the user asks to adapt the project or change its capabilities. Start maintenance and specialization with the target’s [PROJECT.md](PROJECT.md). Record agreed changes to its purpose, settings, component choices, folders and shared decisions there. Consult the owning skill for its requirements and evidence. For a skill, agree on its purpose, triggers, inputs, outputs, boundaries and acceptance checks. Follow **Define → Requirements → Implement → Validate → Index → Verify → Release**. Keep skill-specific requirements in `skills/{name}/docs/definitions.md`, behavior in `SKILL.md` and evidence in `docs/validation.md` within the same package. Update the catalog when discovery changes. Record a cross-skill agreement once in `PROJECT.md` with its stable ID and acceptance check. Add code only with a clear benefit and test plan.
 
 ### Action dispatcher
 
@@ -25,7 +25,7 @@ Match the user's intent to the [action dispatcher](#action-dispatcher) and read 
 | Loop 2 | Learn | Learn info about {topic} | Register each supplied source and refresh the topic summary. | [info-learn](skills/info-learn/SKILL.md) |
 | Loop 2 | Browse | Show knowledge [ALL or topic] | Show the inventory or one topic with its documents and sources. | [knowledge-show](skills/knowledge-show/SKILL.md) |
 | Loop 2 | Retrieve | Search knowledge {query} [in {topic}] | Search the named topic or all indexed topics and return cited findings. | [knowledge-search](skills/knowledge-search/SKILL.md) |
-| Loop 1 | Setup | Specialize project | Preview the user’s task, proposed changes and acceptance checks, then specialize and demonstrate the result. | [project-maintain](skills/project-maintain/SKILL.md) |
+| Loop 1 | Setup | Specialize project | Preview the task and checks, apply agreed project changes in `PROJECT.md`, then demonstrate the result. | [project-maintain](skills/project-maintain/SKILL.md) |
 | Loop 1 | Skills | Create skill {name} | Define, build, validate and register a capability. | [skill-maintain](skills/skill-maintain/SKILL.md) |
 | Loop 1 | Verification | Verify all | Check requirements, routes, indexes, selected components and tests. Verify that agreed session behaviors work and are consistent across actions, workflows, skills and instructions. Record gaps and evidence. | [project-verify](skills/project-verify/SKILL.md) |
 | Loop 1 | Version control | Commit version | Verify the intended changes, commit, push to the confirmed GitHub branch and return the commit link. | [version-commit](skills/version-commit/SKILL.md) |
@@ -39,8 +39,9 @@ Match the user's intent to the [action dispatcher](#action-dispatcher) and read 
 
 ## Project changes and checks
 
-- Preserve local edits, source provenance and project boundaries. Declare asset groups under `assets/` in the definitions and create them on demand. Create nested READMEs only on explicit request.
+- Preserve local edits, source provenance and project boundaries. Declare asset groups under `assets/` in `PROJECT.md` and create them on demand. Create nested READMEs only on explicit request.
 - During specialization, agree on what the first usable version must do and show how the person can check each essential outcome. Carry corrected expectations into verification under the same requirement ID. Explain how the component choices support the task and ask once about all three components. Offer Create or Skip for each missing component and Keep or Update for each existing one. Record each choice independently and reassess inherited evidence. Use the [skills catalog](skills/INDEX.md) for internal component work or direct requests about [AGENTS.md](skills/agent-maintain/SKILL.md), [README.md](skills/readme-maintain/SKILL.md) or [infographics](skills/infographics-maintain/SKILL.md).
+- Use the [README format and review checks](skills/readme-maintain/SKILL.md#default-readme-structure) for README creation, updates and review during specialization and skill maintenance. Present the operating cycle in Overview and teach its use through the Getting Started walkthroughs. Use plain references in README prose and backticks for file paths.
 - Keep human acceptance separate from automated results. Publish only the authorized scope to the confirmed project destination. An inherited template remote alone gives no permission to push.
 
 Apply the [writing guide](skills/project-verify/docs/writing-style.md) to project-authored prose. Preserve supplied text and quotations. Run `python3 -B skills/project-verify/code/validate_writing.py` during validation and verification.

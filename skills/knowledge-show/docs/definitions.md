@@ -14,5 +14,5 @@ The package is instruction-only; no Python runtime is required.
 - **Format:** Use name/description frontmatter, one H1 and a bounded workflow; keep definitions to Purpose, Operation and Requirements.
 - **Guidelines:** Resolve configured roots, preserve source/host content and require a decision for ambiguous changes.
 - **Structure:** Keep SKILL.md, docs/definitions.md and docs/validation.md; maintain one selection entry.
-- **Operation:** Keep all files unchanged during display.
+- **Operation:** R12. Keep all files unchanged during display.
 - **Operation:** Show topic summary, document records, original source links and explicit gaps.

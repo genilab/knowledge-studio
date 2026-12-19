@@ -37,9 +37,7 @@ diagram has been reviewed. During migration, update all known in-scope embeds.
 Root README example:
 `![Project inputs, operating cycle and maintained assets](assets/diagrams/project-cycle.svg)`.
 Resolve links relative to the containing document for nested documentation.
-Record template ID, source evidence, changes and validation in the existing
-project control records; use a small co-located brief only if those records do
-not exist. Template specifications remain with the skill.
+Record template ID, source evidence, changes and validation in the diagram brief beside the asset when needed for reuse. Template specifications remain with the skill.
 
 ## Rule precedence and checking
 

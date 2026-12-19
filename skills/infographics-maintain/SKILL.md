@@ -5,7 +5,7 @@ description: Create or revise project infographics, select one-loop or double-lo
 
 # Maintain Infographics
 
-Internal component skill. Create or update the selected overview during specialization or on direct request. Honor Keep and Skip. Record the overview path and component choice in project definitions after a direct creation or update. A standalone infographic can be selected independently of the README.
+Internal component skill. Create or update the selected overview during specialization or on direct request. Read the target’s root `PROJECT.md` for its purpose, component choice and diagram path. Honor Keep and Skip. Record the overview path and component choice in `PROJECT.md` after a direct creation or update. A standalone infographic can be selected independently of the README.
 
 Use `Maintain infographic {project} [using {template}]` to create or revise a
 diagram. Use `Learn infographic template from {reference}` to incorporate an
@@ -58,8 +58,8 @@ root. This portable package may be transferred as part of the approved reusable 
    explicitly leave visual validation PENDING. Fix observed defects.
 6. **Integrate.** Update in-scope document embeds using relative links to
    `assets/diagrams/`, plus descriptive alt text. Keep whole-README composition
-   and validation with `readme-maintain`. Record artifact
-   findings in the project validation dashboard using PASS, FAILED or PENDING
+   and validation with `readme-maintain`. Record reusable artifact
+   findings in this skill’s docs/validation.md using PASS, FAILED or PENDING
    independently for automated and human validation, with evidence and attention
    required. Do not create a parallel activity log.
 7. **Review.** Present the result and unresolved findings. Publication,
@@ -82,7 +82,7 @@ root. This portable package may be transferred as part of the approved reusable 
    Apply purpose-specific rules across every matching layout;
    keep them in a scoped catalog note or shared purpose profile rather than
    burying them in one template. Do not promote a project-only preference to
-   a purpose-wide default without evidence of that intended scope. Retain attribution in the owning project's control record
+   a purpose-wide default without evidence of that intended scope. Retain attribution in the diagram brief
    with a resolvable source reference when available.
 3. Reconcile against existing templates. Current explicit user instructions
    take precedence; retain compatible common rules. Keep a stylistic example
