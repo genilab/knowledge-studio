@@ -8,18 +8,18 @@ from inherit_writing import FILES
 
 ROOT = Path(__file__).resolve().parents[3]
 GUIDE = "skills/project-verify/docs/project-layout.md"
-LAYOUT = "Project layout v2"
-GUIDE_DIGEST = "a6942af80d0a3c7e5c65128fa3e204a3375663e8740e9c9259854a6cfc31e41a"
+LAYOUT = "Project layout v4"
+GUIDE_DIGEST = "c7ac67fc8b64d5b1ac7e3e1ac746432b67220f1e162a4ab623ace1e887bb75af"
 CONTROLS = [f"assets/core/{name}.md" for name in ("definitions", "requirements", "validation")]
 AGENT_SECTIONS = ["## Operations", "### Operating cycle", "### Action dispatcher"]
 QA_SECTIONS = ["## Pending Actions", "## Latest Automated Validation", "## Validation Status"]
-ROOT_DOCUMENTS = {"AGENTS.md", "INDEX.md", "README.md", "LICENSE.md", "CONTRIBUTING.md",
+ROOT_DOCUMENTS = {"AGENTS.md", "README.md", "LICENSE.md", "CONTRIBUTING.md",
                   "CODE_OF_CONDUCT.md", "SECURITY.md", "CHANGELOG.md"}
 IMAGE_TYPES = {".svg", ".png", ".jpg", ".jpeg", ".webp", ".pdf"}
 DISPATCH = ["Cycle", "Subcycle", "Action", "Workflow", "Owning skills"]
 
 
-def check_table(body, columns, location, errors):
+def check_table(body, columns, location, errors, *, allow_empty=False):
     tables = []
     current = []
     for line in body.splitlines() + [""]:
@@ -29,8 +29,8 @@ def check_table(body, columns, location, errors):
             if current[0] == columns:
                 tables.append(current)
             current = []
-    if len(tables) != 1 or len(tables[0]) < 3:
-        errors.append(f"{location}: expected one populated table with columns {columns}")
+    if len(tables) != 1 or len(tables[0]) < (2 if allow_empty else 3):
+        errors.append(f"{location}: expected one table with columns {columns}")
         return []
     if len(tables[0][1]) != len(columns) or not all(re.fullmatch(r":?-{3,}:?", cell) for cell in tables[0][1]):
         errors.append(f"{location}: invalid table delimiter")
@@ -44,6 +44,18 @@ def check_table(body, columns, location, errors):
 def ordered_sections(body, headings):
     actual = [line for line in body.splitlines() if line in headings]
     return actual == headings
+
+
+def check_knowledge_index(body, errors):
+    location = "knowledge/INDEX.md"
+    reports = "## Knowledge reports"
+    topics = "## Knowledge topics"
+    if not ordered_sections(body, [reports, topics]):
+        errors.append(f"{location}: expected Knowledge reports followed by Knowledge topics")
+        return
+    for heading, columns in [(reports, ["Report", "Topic"]), (topics, ["Topic", "Scope"])]:
+        section = re.search(rf"^{heading}$([\s\S]*?)(?=^## |\Z)", body, re.M)
+        check_table(section[1], columns, f"{location} {heading[3:]}", errors, allow_empty=True)
 
 
 def check_profile(definitions, errors):
@@ -104,7 +116,12 @@ def check_folders(root, definitions, errors):
     root_folders = {name for name in declared if "/" not in name}
     asset_groups = {name.removeprefix("assets/") for name in declared if name.startswith("assets/")}
     asset_groups.update({"core", "diagrams"})
-    operational_folders = asset_groups | {"knowledge", "reports"}
+    if "knowledge" in asset_groups:
+        errors.append(f"{CONTROLS[0]}: declare knowledge/ at the project root")
+    knowledge = root / "knowledge"
+    if knowledge.is_symlink() or (knowledge.exists() and not knowledge.is_dir()):
+        errors.append("knowledge/: use a project-owned directory at the project root")
+    operational_folders = (asset_groups - {"knowledge"}) | {"reports"}
     if not folders or LAYOUT.casefold() not in definitions.casefold():
         errors.append(f"{CONTROLS[0]}: record {LAYOUT} and the Project folders section")
     for name in sorted(root_folders & operational_folders):
@@ -117,7 +134,9 @@ def check_folders(root, definitions, errors):
                 errors.append(f"{path.name}/: move operational assets to assets/{path.name}/")
             elif path.name not in {"assets", "skills"} | root_folders:
                 errors.append(f"{path.name}/: undocumented project folder")
-        if path.suffix.lower() == ".md" and path.name not in ROOT_DOCUMENTS:
+        if path.name == "INDEX.md":
+            errors.append("INDEX.md: keep the master index at knowledge/INDEX.md")
+        elif path.suffix.lower() == ".md" and path.name not in ROOT_DOCUMENTS:
             errors.append(f"{path.name}: move project control or guide to assets/core/")
 
     assets = root / "assets"
@@ -129,6 +148,8 @@ def check_folders(root, definitions, errors):
                 continue
             if not path.is_dir() or not path.resolve().is_relative_to(assets):
                 errors.append(f"assets/{path.name}: use a directory within assets/")
+            elif path.name == "knowledge":
+                errors.append("assets/knowledge/: migrate topics to knowledge/ at the project root")
             elif path.name not in asset_groups:
                 errors.append(f"assets/{path.name}/: declare asset group in {CONTROLS[0]}")
 
@@ -209,7 +230,7 @@ def check_records(requirements, validation, errors):
                 CONTROLS[2], errors)
 
     required_rows = ["Folder structure", "Project definitions and requirements", "Requirement alignment",
-                     "Skill alignment", "Master index (INDEX.md)", "AGENTS.md", "README.md", "Infographics"]
+                     "Skill alignment", "Master index (knowledge/INDEX.md)", "AGENTS.md", "README.md", "Infographics"]
     if [row[0] for row in review_rows if row[0] in required_rows] != required_rows:
         errors.append(f"{CONTROLS[2]}: missing, repeated or unordered review items")
     if any(status not in {"PASS", "PENDING", "FAILED", "N/A"} for row in review_rows for status in row[2:]):
@@ -230,7 +251,7 @@ def validate(root, baseline=None):
             return ""
         return file.read_text(encoding="utf-8")
 
-    read("INDEX.md")
+    knowledge_index = read("knowledge/INDEX.md")
     guide = root / GUIDE
     if not guide.resolve().is_relative_to(root) or not guide.is_file() or hashlib.sha256(guide.read_bytes()).hexdigest() != GUIDE_DIGEST:
         errors.append(f"{GUIDE}: missing or modified {LAYOUT}")
@@ -239,6 +260,8 @@ def validate(root, baseline=None):
     check_agents = check_components(root, definitions, profile, read, errors)
     check_folders(root, definitions, errors)
     packages = check_packages(root, read, errors)
+    if "topic-create" in packages and knowledge_index:
+        check_knowledge_index(knowledge_index, errors)
     for path, body in zip(CONTROLS, (definitions, requirements, validation), strict=True):
         check_project_title(path, body, project_name, errors)
     if check_agents:

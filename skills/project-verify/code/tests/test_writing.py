@@ -18,7 +18,7 @@ class WritingTests(unittest.TestCase):
     def test_source_records(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            source_dirs = [root / 'assets/knowledge/paper/source', root / 'knowledge/earlier-topic/source']
+            source_dirs = [root / 'knowledge/paper/source', root / 'assets/knowledge/earlier-topic/source']
             for source in source_dirs:
                 source.mkdir(parents=True)
                 for name in ['manuscript.md', 'input_source.md', 'input_info.md']:

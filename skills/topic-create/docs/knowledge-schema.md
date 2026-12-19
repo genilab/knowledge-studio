@@ -1,20 +1,22 @@
 # Knowledge Schema
 
 This is the base format for topics and documents of any kind. Paths are
-relative to the project root; the root `INDEX.md` lists knowledge reports and
-topics. No topic-linking feature or separate topic index is required.
+relative to the project root (`$BASE`). In `$BASE/knowledge/INDEX.md`, link each new topic
+to `{topic-id}/info.md` in the Knowledge topics table. Resolve report links from the same directory, for example `../assets/reports/{report-id}.md`. No topic-linking feature or separate topic index is required.
 
 ## Layout
 
 ```text
-assets/knowledge/{topic-id}/
-├── info.md
-└── source/
-    ├── {document-id}_info.md
-    └── {document-id}_source.md    # only when a transcription is useful
+knowledge/
+├── INDEX.md
+└── {topic-id}/
+    ├── info.md
+    └── source/
+        ├── {document-id}_info.md
+        └── {document-id}_source.md    # only when a transcription is useful
 ```
 
-Create `assets/knowledge/` when creating the first topic. A newly created topic
+The knowledge directory contains the master index even before the first topic exists. If the master index is missing, unreadable, or duplicated at the project root, report the layout issue before writing. For a requested migration, follow the [layout guide](../../project-verify/docs/project-layout.md#initializing-and-checking-a-project). A newly created topic
 contains `info.md` and an empty `source/` subfolder.
 Each registered document adds one `source/{document-id}_info.md`. A
 transcription is optional and its decision is made separately for each document.

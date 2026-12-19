@@ -25,11 +25,11 @@ Knowledge Studio succeeds TeamK as the starting point for new projects. Each pro
 
 ## Knowledge model
 
-The knowledge base lives under `assets/knowledge/{topic}/`. The [knowledge schema](../../skills/topic-create/docs/knowledge-schema.md)
+The knowledge base lives under `knowledge/{topic}/`. The [knowledge schema](../../skills/topic-create/docs/knowledge-schema.md)
 defines one topic `info.md` and a `source/` subfolder containing one
 `{document}_info.md` per registered document, with an optional
 `{document}_source.md` transcription. The master
-`INDEX.md` lists reports created from knowledge and knowledge
+`knowledge/INDEX.md` lists reports created from knowledge and knowledge
 topics in separate tables; project control documents are not knowledge reports.
 The knowledge graph is represented by links from findings to document records and from those records to original sources. Cite a passage or locator when available and identify disagreement and uncertainty. Connecting related topics is
 not a supported feature.
@@ -72,15 +72,15 @@ license in [LICENSE](../../LICENSE).
 
 ## Specialization boundary
 
-The public core actions are Specialize project, Create skill, Verify all and Commit version. Specialization starts from a task the user wants to finish. The user sees the proposed behavior and acceptance checks before edits, chooses each optional component independently, and receives the observed result for each agreed requirement. Its internal skill also handles later direct maintenance requests. Commit version saves to the confirmed target repository and branch.
+The public core actions are Specialize project, Create skill, Verify all and Commit version. Specialization starts from a task the user wants to finish. The user sees the proposed behavior and acceptance checks before edits, chooses each optional component independently, and receives the observed result for each agreed requirement. Its internal skill also handles later direct maintenance requests. Verify all checks recorded requirements and traces the behaviors agreed during the session across their implementations and the instructions that use them. Commit version saves to the confirmed target repository and branch.
 
 Specialize each clone from its own definitions, installed skills and configured release profile. Give the project controls the confirmed target name and assess each requirement against that checkout. Record the target’s validation results and human decisions before release.
 
 ## Project folders
 
-The `assets/` directory holds the groups of files Knowledge Studio maintains or generates in its operations. A clone uses its own project identity and the bundled [project layout v2](../../skills/project-verify/docs/project-layout.md). Create additional asset groups under `assets/` when a workflow needs them.
+The project root holds the knowledge directory. The `assets/` directory holds project controls, diagrams and reports. A clone uses its own project identity and the bundled [project layout v4](../../skills/project-verify/docs/project-layout.md). Create additional asset groups under `assets/` when a workflow needs them.
 
 - `assets/core/` Project definitions, requirements and validation evidence.
 - `assets/diagrams/` Project diagrams and briefs.
-- `assets/knowledge/` Topic overviews and their registered source records.
+- `knowledge/` Master index, topic overviews and their registered source records.
 - `assets/reports/` Cited reports created and maintained by purpose-specific skills and listed in the master index.

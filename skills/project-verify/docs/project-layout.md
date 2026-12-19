@@ -1,4 +1,4 @@
-# Project layout v2
+# Project layout v4
 
 Resolve paths from the project's own root. A fresh clone
 must contain its instructions, acceptance criteria and validation procedures.
@@ -6,7 +6,8 @@ must contain its instructions, acceptance criteria and validation procedures.
 | Location | Required contents and ownership |
 | --- | --- |
 | `AGENTS.md` | When selected, project purpose, links to the three project controls and the skills catalog, operating cycle and action dispatcher. Each action routes to a cataloged skill or to the catalog for task-dependent selection. |
-| `INDEX.md` | The project's master index. Its entries reflect the project's actual inventory. |
+| `knowledge/INDEX.md` | The project's master index, present even when its tables are empty. Resolve all its links from `knowledge/`. Its entries reflect the project's actual inventory. |
+| `knowledge/{topic-id}/` | Topic overview (`info.md`) and registered source records (`source/`). Create on first use. |
 | `assets/` | Groups of files the project maintains or generates during operations. Give each group its own directory. |
 | `assets/core/definitions.md` | Project identity, source-only skills, release profile and GitHub destination in the four-field header. Describe the purpose, cycle, layout version and asset groups in the body. |
 | `assets/core/requirements.md` | One register with stable requirement IDs, an observable check and a status with evidence for each row. Include a requirement for this layout and its inheritance. |
@@ -18,14 +19,13 @@ must contain its instructions, acceptance criteria and validation procedures.
 ## Extensions
 
 Keep documentation for core components and the three project controls in `assets/core/`.
-Create operational directories under `assets/{group}/`. For example, a knowledge
-project uses `assets/knowledge/` for topic and source records and `assets/reports/`
-for reports. List each additional asset group under **Project folders** in the
+Declare `knowledge/` under **Project folders** and include its master index when initializing a project.
+Keep operational assets under `assets/{group}/`, including reports under `assets/reports/`. List each additional asset group under **Project folders** in the
 definitions. Use one bullet per group, beginning with its project-relative path
 in backticks and a trailing slash. Create the directory on first use. An empty
 group needs no placeholder.
 
-The root holds AGENTS.md, INDEX.md, an applicable README.md and repository-wide
+The root holds AGENTS.md, an applicable README.md and repository-wide
 license, contributor, conduct, security or change records. Declare any additional
 root directories needed for implementation or tooling in **Project folders**
 using the same path format. Each skill keeps its supporting documents under
@@ -42,8 +42,10 @@ project definitions and check them against the requirements. Preserve local
 customizations, data and history. Source references in knowledge records retain
 their original attribution.
 
-For an authorized layout migration, map each existing root-level asset group to
-its destination under `assets/`. Check for path conflicts and inventory index
+When moving a root master index into `knowledge/`, preserve both tables and rebase local links from the new directory. Resolve any conflict with an existing destination before moving the index.
+
+For an authorized layout migration, map topics from the previous layout to
+`knowledge/` and asset groups to their declared destinations under `assets/`. Check for path conflicts and inventory index
 entries, citations and other local references before moving files. Stop on a
 conflict and preserve both copies. Keep IDs, contents and provenance. Recalculate
 affected links from their containing files and update project-relative source

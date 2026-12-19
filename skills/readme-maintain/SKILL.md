@@ -100,7 +100,7 @@ Give each option one matching `### How do I start…?` subsection in the same or
 
 - State the relevant situation when helpful. Give each path its own verified `git clone` and matching `cd` in a shell block when cloning applies. Use distinct folder names. For a local project, explain how to open the working folder. Include GitHub instructions only where applicable.
 - Follow setup with a short transition, then a numbered list starting at 1. Start each item with the agent request in backticks and an em dash. Use a supported form that fits this path. For example, a walkthrough about one topic can use `Show knowledge {topic}` even when the full request also accepts `ALL`.
-- For Knowledge Studio, keep the knowledge base path first and explain how source records support retrieval. Introduce specialization with the Research Assistant and Code Assistant examples. Other projects supply their own paths, examples and actions. Omit separate saving and update sections.
+- For Knowledge Studio, keep the knowledge base path first. Link the topic walkthrough to `knowledge/INDEX.md` and explain how source records support retrieval. Introduce specialization with the Research Assistant and Code Assistant examples. Other projects supply their own paths, examples and actions. Omit separate saving and update sections.
 
 ### Available Actions
 

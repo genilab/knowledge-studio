@@ -49,7 +49,7 @@ cd my-knowledge-base
 
 Then, open `my-knowledge-base` in your AI coding agent. Use these requests to build and explore your knowledge base.
 
-1. `Create topic {name}` — This process lets you organize related sources around a question you want to explore. Describe what the topic should cover. The agent creates a topic overview and adds it to the [project index](INDEX.md) so you can return to it as you gather more material.
+1. `Create topic {name}` — This process lets you organize related sources around a question you want to explore. Describe what the topic should cover. The agent creates `knowledge/{topic-id}/info.md` in the project root and adds it to the [project index](knowledge/INDEX.md) so you can return to it as you gather more material.
 2. `Learn info about {topic}` — This process helps you find and reuse what you’ve read. Attach a document, paste text or share a link. The agent updates the topic overview and creates a searchable [Markdown record](skills/topic-create/docs/knowledge-schema.md). You can scan the one-line `summary`, read the **Summary** and **Description** for details or use the `source` reference to revisit the original.
 3. `Show knowledge {topic}` — This process lets you see at a glance what you’ve collected on a topic. The agent shows the topic summary and lists the documents. You can follow the source links to check each description against the original.
 4. `Search knowledge {query} in {topic}` — This process helps you judge how well your sources answer a question. When you ask a question, the agent searches the topic’s records, cites the relevant evidence and flags gaps or conflicting accounts. You can follow the citations to check the answer and decide what to investigate next.
@@ -69,12 +69,12 @@ Then, open `my-specialized-project` in your AI coding agent and use the followin
 
 1. `Specialize project` — This process helps you tailor Knowledge Studio to the way you work. Bring one task you want to finish and an example of the result you need. Before changing files, the agent shows what it proposes to build, which skills already cover your needs and how you can check each requirement. For [AGENTS.md](AGENTS.md), `README.md` and the infographic, you choose whether to **Create** or **Skip** each missing component and **Keep** or **Update** each existing one. You can correct the expected result or say what can wait. The agent updates the check to match your correction. After the build, it tries your example and shows which first-use needs passed, where to inspect the evidence and which still need work.
 2. `Create skill {name}` — This process lets you teach the agent a recurring task so you don’t have to explain it each time. You describe when to use the skill, what it needs, what you expect it to produce and how you’ll check the result. The agent builds and validates the skill, then adds it to the [skills catalog](skills/INDEX.md) for reuse.
-3. `Verify all` — This process helps you build confidence that your project works as intended. The agent checks your skills, public actions and selected components against your requirements and runs the available tests. You can see what passed, what failed and what still needs your judgment.
+3. `Verify all` — This process helps you build confidence that your project works as intended. The agent checks that your project implements the behaviors agreed in the session and that its actions, workflows, skills and instructions agree. It also checks recorded requirements and selected components and runs the available tests. You can see what passed, what failed and what still needs your judgment.
 4. `Commit version` — This process gives you a saved version of your project you can return to later. You choose which changes to include. The agent checks the GitHub repository and branch, verifies your changes, then commits and pushes them. You get a link to review the saved version.
 
 ## Available Actions
 
-- `Create topic {name}` creates a topic overview under `assets/knowledge/` and adds it to the master index.
+- `Create topic {name}` creates a topic overview under `knowledge/` and adds it to `knowledge/INDEX.md`.
 - `Learn info about {topic}` registers each supplied document, retains its source reference, and updates the topic summary and document list.
 - `Show knowledge [ALL or topic]` displays available topics or a topic’s source-backed information.
 - `Search knowledge {query} [in {topic}]` finds supporting records and returns cited findings and gaps in chat.
@@ -83,5 +83,5 @@ Then, open `my-specialized-project` in your AI coding agent and use the followin
 
 - `Specialize project` adapts a new or existing project and records the components you select.
 - `Create skill {name}` defines, builds, validates and registers an agent capability.
-- `Verify all` checks requirements, skills, public routes, selected components and tests.
+- `Verify all` checks recorded requirements, traces agreed session behaviors through implementation and instructions, reviews selected components and runs the available tests.
 - `Commit version` saves the intended changes to the project’s GitHub branch and returns the commit link.

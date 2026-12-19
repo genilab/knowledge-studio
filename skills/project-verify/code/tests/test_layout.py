@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from validate_layout import CONTROLS, GUIDE, ROOT, validate
+from validate_layout import CONTROLS, GUIDE, ROOT, check_knowledge_index, validate
 
 
 class LayoutTests(unittest.TestCase):
@@ -14,7 +14,7 @@ class LayoutTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.project = Path(temp.name)
-        for name in ["INDEX.md", *CONTROLS]:
+        for name in ["knowledge/INDEX.md", *CONTROLS]:
             target = self.project / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, target)
@@ -64,6 +64,30 @@ class LayoutTests(unittest.TestCase):
                 path.write_text(body.replace("| README.md | Keep | README.md |", replacement))
                 self.assertTrue(validate(self.project))
 
+    def test_master_index_location(self):
+        index = self.project / "knowledge/INDEX.md"
+        old = self.project / "INDEX.md"
+        shutil.copyfile(index, old)
+        self.assertIn("INDEX.md: keep the master index at knowledge/INDEX.md", validate(self.project))
+        index.unlink()
+        self.assertIn("knowledge/INDEX.md: missing or empty", validate(self.project))
+
+    def test_knowledge_index_accepts_empty_and_populated_tables(self):
+        reports = "## Knowledge reports\n\n| Report | Topic |\n| --- | --- |\n"
+        topics = "## Knowledge topics\n\n| Topic | Scope |\n| --- | --- |\n"
+        for report_row, topic_row in [
+            ("", ""),
+            ("| [Hours](../assets/reports/hours.md) | Library |\n",
+             "| [Library](library/info.md) | Opening hours |\n"),
+        ]:
+            errors = []
+            check_knowledge_index(reports + report_row + "\n" + topics + topic_row, errors)
+            self.assertEqual(errors, [])
+        for invalid in [reports, topics + reports, reports + topics.replace("| Scope |", "| Report |")]:
+            errors = []
+            check_knowledge_index(invalid, errors)
+            self.assertTrue(errors)
+
     def test_project_controls_and_extensions(self):
         self.assertEqual(validate(self.project), [])
         (self.project / "manuals").mkdir()
@@ -72,6 +96,25 @@ class LayoutTests(unittest.TestCase):
         self.assertIn("undocumented project folder", errors)
         self.assertIn("move project control", errors)
         self.assertIn("missing or empty", errors)
+
+    def test_knowledge_uses_the_declared_project_root_folder(self):
+        definitions = self.project / CONTROLS[0]
+        body = definitions.read_text()
+        if "- `knowledge/`" not in body:
+            body = body.replace("## Project folders\n", "## Project folders\n\n- `knowledge/` Topic records.\n")
+            definitions.write_text(body)
+        knowledge = self.project / "knowledge"
+        (knowledge / "field-notes/source").mkdir(parents=True)
+        self.assertEqual(validate(self.project), [])
+
+        knowledge.rename(self.project / "assets/knowledge")
+        definitions.write_text(body.replace("- `knowledge/`", "- `assets/knowledge/`"))
+        errors = validate(self.project)
+        self.assertIn("assets/knowledge/: migrate topics to knowledge/ at the project root", errors)
+        self.assertIn(f"{CONTROLS[0]}: declare knowledge/ at the project root", errors)
+
+        knowledge.symlink_to(self.project / "assets/knowledge", target_is_directory=True)
+        self.assertIn("knowledge/: use a project-owned directory at the project root", validate(self.project))
 
     def test_operational_groups_belong_under_assets(self):
         reports = self.project / "reports"
