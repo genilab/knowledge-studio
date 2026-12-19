@@ -9,8 +9,9 @@ from inherit_writing import FILES
 ROOT = Path(__file__).resolve().parents[3]
 GUIDE = "skills/project-verify/docs/project-layout.md"
 LAYOUT = "Project layout v5"
-GUIDE_DIGEST = "b9d3bb722beb118a2b3c483babb5d4ac3c77ef698e2a3b6c87b7510644463783"
+GUIDE_DIGEST = "e869a2b98d9b115c28ae899b280f28419a57f852954b3be315b79f3f5d792347"
 PROJECT = "PROJECT.md"
+PROJECT_SECTIONS = ["## Shared decisions", "## Components", "## Project folders"]
 AGENT_SECTIONS = ["## Operations", "### Operating cycle", "### Action dispatcher"]
 ROOT_DOCUMENTS = {PROJECT, "AGENTS.md", "README.md", "LICENSE.md", "CONTRIBUTING.md",
                   "CODE_OF_CONDUCT.md", "SECURITY.md", "CHANGELOG.md"}
@@ -41,7 +42,8 @@ def check_table(body, columns, location, errors, *, allow_empty=False):
 
 
 def ordered_sections(body, headings):
-    actual = [line for line in body.splitlines() if line in headings]
+    lines = (line.rstrip() for line in body.splitlines())
+    actual = [line for line in lines if line in headings]
     return actual == headings
 
 
@@ -110,7 +112,7 @@ def check_components(root, settings, profile, read, errors):
 
 
 def check_folders(root, settings, errors):
-    folders = re.search(r"^## Project folders\n(.*?)(?=^## |\Z)", settings, re.M | re.S)
+    folders = re.search(r"^## Project folders[ \t]*\n(.*?)(?=^## |\Z)", settings, re.M | re.S)
     declared = set(re.findall(r"^- `((?:assets/)?[^/`\n]+)/`[^\S\n]+\S", folders[1], re.M)) if folders else set()
     root_folders = {name for name in declared if "/" not in name}
     asset_groups = {name.removeprefix("assets/") for name in declared if name.startswith("assets/")}
@@ -212,7 +214,7 @@ def check_dispatcher(agents, packages, errors):
 
 
 def check_shared_decisions(settings, errors):
-    section = re.search(r"^## Shared decisions\n(.*?)(?=^## |\Z)", settings, re.M | re.S)
+    section = re.search(r"^## Shared decisions[ \t]*\n(.*?)(?=^## |\Z)", settings, re.M | re.S)
     if not section:
         errors.append(f"{PROJECT}: missing Shared decisions")
         return
@@ -241,6 +243,8 @@ def validate(root, baseline=None):
     if not guide.resolve().is_relative_to(root) or not guide.is_file() or hashlib.sha256(guide.read_bytes()).hexdigest() != GUIDE_DIGEST:
         errors.append(f"{GUIDE}: missing or modified {LAYOUT}")
     settings = read(PROJECT)
+    if not ordered_sections(settings, PROJECT_SECTIONS):
+        errors.append(f"{PROJECT}: expected Shared decisions, Components and Project folders once each, in that order")
     project_name, profile = check_profile(settings, errors)
     check_agents = check_components(root, settings, profile, read, errors)
     check_folders(root, settings, errors)

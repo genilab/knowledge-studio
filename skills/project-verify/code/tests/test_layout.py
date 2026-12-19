@@ -1,3 +1,4 @@
+from itertools import permutations
 import re
 import shutil
 import sys
@@ -21,16 +22,17 @@ class LayoutTests(unittest.TestCase):
         shutil.copytree(ROOT / "skills", self.project / "skills", dirs_exist_ok=True)
         # Exercise the same selected components even when the host project skipped them.
         settings = self.project / PROJECT
-        body = re.sub(r"^## Components\n.*?(?=^## |\Z)", "", settings.read_text(), flags=re.M | re.S)
-        settings.write_text(body + """
-## Components
+        body = settings.read_text()
+        components = """## Components
 
 | Component | Choice | Path |
 | --- | --- | --- |
 | AGENTS.md | Keep | AGENTS.md |
 | README.md | Keep | README.md |
 | Infographic | Keep | assets/diagrams/test.svg |
-""")
+
+"""
+        settings.write_text(re.sub(r"^## Components\n.*?(?=^## |\Z)", components, body, flags=re.M | re.S))
         name = re.search(r"^project: (.+)$", body, re.M)[1].strip("'\"")
         owner = "skills/project-maintain/SKILL.md"
         links = " ".join(f"[guide]({path})" for path in [PROJECT, GUIDE, "skills/INDEX.md"])
@@ -43,6 +45,25 @@ class LayoutTests(unittest.TestCase):
         image = self.project / "assets/diagrams/test.svg"
         image.parent.mkdir(parents=True, exist_ok=True)
         image.write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
+
+    def test_required_project_section_order(self):
+        settings = self.project / PROJECT
+        body = settings.read_text()
+        headings = ["Shared decisions", "Components", "Project folders"]
+        sections = [re.search(rf"^## {heading}\n.*?(?=^## |\Z)", body, re.M | re.S)[0] for heading in headings]
+        prefix = body.split("## Shared decisions\n", 1)[0]
+        error = f"{PROJECT}: expected Shared decisions, Components and Project folders once each, in that order"
+        self.assertEqual(validate(self.project), [])
+        for order in permutations(range(3)):
+            if order != (0, 1, 2):
+                with self.subTest(order=order):
+                    settings.write_text(prefix + "\n".join(sections[i] for i in order))
+                    self.assertIn(error, validate(self.project))
+        for heading, section in zip(headings, sections):
+            for copies in (0, 2):
+                with self.subTest(heading=heading, copies=copies):
+                    settings.write_text(body.replace(section, section * copies))
+                    self.assertIn(error, validate(self.project))
 
     def test_component_choices_are_independent(self):
         settings = self.project / PROJECT

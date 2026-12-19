@@ -14,6 +14,14 @@ must contain its instructions, acceptance criteria and validation procedures.
 | `skills/{name}/` | Each active package owns its SKILL.md, docs/definitions.md and docs/validation.md. Put supporting Markdown guides in docs/, executable checks in code/ and their tests in code/tests/. |
 | `assets/diagrams/` | Project diagrams, their sources and supporting briefs. The component choices in PROJECT.md govern the README and infographic independently for every release profile. |
 
+## PROJECT.md format
+
+Start with the configuration header in this order: `project`, `source_only_skills`, `release_profile`, `project_github`. Follow it with the project title and a short purpose statement. During maintenance and specialization, keep each of these level-two sections once, in order:
+
+1. **Shared decisions** uses the columns ID, Agreement and How to verify. Keep the ID when correcting an agreement.
+2. **Components** records each component, choice and path in the table described below.
+3. **Project folders** identifies the layout version and lists declared paths with their purposes.
+
 ## Extensions
 
 Keep skill requirements and evidence in the owning skill’s docs/definitions.md and docs/validation.md. Verify all reports each run in chat.
@@ -69,4 +77,4 @@ Record a Components section in PROJECT.md using the table below. Set each choice
 | README.md | Keep | README.md |
 | Infographic | Skip | - |
 
-For older projects without this section, verification uses the original layout requirements until specialization records explicit choices.
+For an older project missing Components, Verify all reports the format failure. During maintenance or specialization, confirm any missing choices and insert the table between Shared decisions and Project folders.
