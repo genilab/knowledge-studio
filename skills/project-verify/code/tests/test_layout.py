@@ -73,8 +73,47 @@ class LayoutTests(unittest.TestCase):
             (self.project / path).unlink()
             self.assertTrue(any(path in error for error in validate(self.project)))
             body = body.replace(f"| {name} | Keep |", f"| {name} | Skip |")
+            if name == "Infographic":
+                body = body.replace(f"| Infographic | Skip | {path} |", "| Infographic | Skip | - |")
             settings.write_text(body)
             self.assertEqual(validate(self.project), [])
+
+    def test_project_purpose_must_follow_title(self):
+        path = self.project / PROJECT
+        body = re.sub(r"(^# [^\n]+\n).*?(?=^## )", r"\1\n<!-- purpose goes here -->\n\n",
+                      path.read_text(), count=1, flags=re.M | re.S)
+        path.write_text(body)
+        self.assertIn(f"{PROJECT}: include a purpose statement after the project title", validate(self.project))
+
+    def test_project_folder_entries_and_version(self):
+        path = self.project / PROJECT
+        body = path.read_text()
+        for line, error in [("- `assets/future/`", "folder and its purpose"),
+                            ("- `../` Outside", "project-relative folder"),
+                            ("- `knowledge/` Second entry", "duplicate folder declaration")]:
+            with self.subTest(line=line):
+                path.write_text(body.replace("## Project folders\n", f"## Project folders\n\n{line}\n"))
+                self.assertTrue(any(error in message for message in validate(self.project)))
+        before, after = body.split("## Project folders", 1)
+        path.write_text(before + "Project layout v5\n\n## Project folders" + re.sub(
+            "project layout v5", "layout guide", after, flags=re.I))
+        self.assertIn(f"{PROJECT}: record Project layout v5 and the Project folders section", validate(self.project))
+
+    def test_skip_requires_consistent_component_records(self):
+        path = self.project / PROJECT
+        path.write_text(path.read_text().replace("| Keep |", "| Skip |"))
+        errors = validate(self.project)
+        for name in ["AGENTS.md", "README.md"]:
+            self.assertIn(f"{PROJECT}: {name} is marked Skip but exists", errors)
+        self.assertIn(f"{PROJECT}: use a dash for the skipped infographic path", errors)
+
+    def test_github_release_needs_a_repository(self):
+        path = self.project / PROJECT
+        body = re.sub(r"^release_profile:.*$", "release_profile: public", path.read_text(), flags=re.M)
+        for destination in ["https://github.com/", "git@github.com:owner"]:
+            with self.subTest(destination=destination):
+                path.write_text(re.sub(r"^project_github:.*$", f"project_github: {destination}", body, flags=re.M))
+                self.assertIn(f"{PROJECT}: require the project's GitHub destination", validate(self.project))
 
     def test_missing_or_ambiguous_choice(self):
         path = self.project / PROJECT

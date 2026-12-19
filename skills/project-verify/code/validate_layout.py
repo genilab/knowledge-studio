@@ -69,7 +69,8 @@ def check_profile(settings, errors):
     destination = config.get("project_github", "").strip().strip("'\"")
     if profile not in {"public", "private", "local", "local-only"} or not config.get("project", "").strip():
         errors.append(f"{PROJECT}: require project identity and a recognized release profile")
-    if profile in {"public", "private"} and not destination.startswith(("https://github.com/", "git@github.com:")):
+    if profile in {"public", "private"} and not re.fullmatch(
+            r"(?:https://github\.com/|git@github\.com:)[\w-]+/[\w.-]+/?", destination):
         errors.append(f"{PROJECT}: require the project's GitHub destination")
     if profile in {"local", "local-only"} and destination.lower() not in {"null", "~", ""}:
         errors.append(f"{PROJECT}: local-only project must have a null destination")
@@ -97,6 +98,10 @@ def check_components(root, settings, profile, read, errors):
             errors.append(f"{name}: use its root filename")
             continue
         if choice == "Skip":
+            if name == "Infographic" and location != "-":
+                errors.append(f"{PROJECT}: use a dash for the skipped infographic path")
+            if name in {"AGENTS.md", "README.md"} and (root / name).exists():
+                errors.append(f"{PROJECT}: {name} is marked Skip but exists")
             continue
         if name == "AGENTS.md":
             check_agents = True
@@ -113,17 +118,28 @@ def check_components(root, settings, profile, read, errors):
 
 def check_folders(root, settings, errors):
     folders = re.search(r"^## Project folders[ \t]*\n(.*?)(?=^## |\Z)", settings, re.M | re.S)
-    declared = set(re.findall(r"^- `((?:assets/)?[^/`\n]+)/`[^\S\n]+\S", folders[1], re.M)) if folders else set()
+    section = folders[1] if folders else ""
+    declared = set()
+    for line in section.splitlines():
+        if not line.startswith("- "):
+            continue
+        entry = re.fullmatch(r"- `((?:assets/)?[^/`\n]+)/`[ \t]+(\S.*)", line)
+        if not entry or entry[1].split("/")[-1] in {".", ".."}:
+            errors.append(f"{PROJECT}: expected a project-relative folder and its purpose in {line}")
+            continue
+        if entry[1] in declared:
+            errors.append(f"{PROJECT}: duplicate folder declaration for {entry[1]}/")
+        declared.add(entry[1])
     root_folders = {name for name in declared if "/" not in name}
     asset_groups = {name.removeprefix("assets/") for name in declared if name.startswith("assets/")}
     asset_groups.add("diagrams")
-    if "knowledge" in asset_groups:
+    if "knowledge" not in root_folders or "knowledge" in asset_groups:
         errors.append(f"{PROJECT}: declare knowledge/ at the project root")
     knowledge = root / "knowledge"
     if knowledge.is_symlink() or (knowledge.exists() and not knowledge.is_dir()):
         errors.append("knowledge/: use a project-owned directory at the project root")
     operational_folders = (asset_groups - {"knowledge"}) | {"reports"}
-    if not folders or LAYOUT.casefold() not in settings.casefold():
+    if not folders or LAYOUT.casefold() not in section.casefold():
         errors.append(f"{PROJECT}: record {LAYOUT} and the Project folders section")
     for name in sorted(root_folders & operational_folders):
         errors.append(f"{PROJECT}: declare operational folder as assets/{name}/")
@@ -194,7 +210,13 @@ def check_packages(root, read, errors):
 
 def check_project_title(path, body, project_name, errors):
     content = re.sub(r"\A---\n.*?\n---(?:\n|$)", "", body, count=1, flags=re.S)
-    title = content.lstrip().partition("\n")[0].strip()
+    title, _, remainder = content.lstrip().partition("\n")
+    title = title.strip()
+    if path == PROJECT:
+        introduction = re.split(r"^#{1,6}[ \t]+", remainder, maxsplit=1, flags=re.M)[0]
+        introduction = re.sub(r"<!--.*?(?:-->|\Z)", "", introduction, flags=re.S)
+        if not introduction.strip():
+            errors.append(f"{PROJECT}: include a purpose statement after the project title")
     if not project_name or not re.match(rf"^# {re.escape(project_name)}(?:$|[\s:–—])", title, re.I):
         errors.append(f"{path}: heading must identify the configured project")
 
@@ -218,7 +240,7 @@ def check_shared_decisions(settings, errors):
     if not section:
         errors.append(f"{PROJECT}: missing Shared decisions")
         return
-    rows = check_table(section[1], ["ID", "Agreement", "How to verify"], PROJECT, errors, allow_empty=True)
+    rows = check_table(section[1], ["ID", "Agreement", "How to verify"], f"{PROJECT} Shared decisions", errors, allow_empty=True)
     ids = [row[0] for row in rows]
     if len(ids) != len(set(ids)):
         errors.append(f"{PROJECT}: shared decisions require unique IDs")

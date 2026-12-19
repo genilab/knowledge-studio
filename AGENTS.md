@@ -27,7 +27,7 @@ Match the user's intent to the [action dispatcher](#action-dispatcher) and read 
 | Loop 2 | Retrieve | Search knowledge {query} [in {topic}] | Search the named topic or all indexed topics and return cited findings. | [knowledge-search](skills/knowledge-search/SKILL.md) |
 | Loop 1 | Setup | Specialize project | Preview the task and checks, apply agreed project changes in `PROJECT.md`, then demonstrate the result. | [project-maintain](skills/project-maintain/SKILL.md) |
 | Loop 1 | Skills | Create skill {name} | Define, build, validate and register a capability. | [skill-maintain](skills/skill-maintain/SKILL.md) |
-| Loop 1 | Verification | Verify all | Check requirements, routes, indexes, selected components and tests. Verify that agreed session behaviors work and are consistent across actions, workflows, skills and instructions. Record gaps and evidence. | [project-verify](skills/project-verify/SKILL.md) |
+| Loop 1 | Verification | Verify all | Verify PROJECT.md format and content, requirements, routes, indexes, selected components and tests. Verify that agreed session behaviors work and are consistent across actions, workflows, skills and instructions. Record gaps and evidence. | [project-verify](skills/project-verify/SKILL.md) |
 | Loop 1 | Version control | Commit version | Verify the intended changes, commit, push to the confirmed GitHub branch and return the commit link. | [version-commit](skills/version-commit/SKILL.md) |
 
 ## Knowledge handling
