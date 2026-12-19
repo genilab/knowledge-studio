@@ -7,7 +7,7 @@
 <p align="center">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent-Skills-teal">
   <img alt="Python 3.12 and 3.15" src="https://img.shields.io/badge/Python-3.12%20%7C%203.15-blue">
-  <img alt="Skills: 11" src="https://img.shields.io/badge/Skills-11-blue">
+  <img alt="Skills: 12" src="https://img.shields.io/badge/Skills-12-blue">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green"></a>
 </p>
 
@@ -46,10 +46,11 @@ cd my-knowledge-base
 
 Then, open `my-knowledge-base` in your AI coding agent. Use these requests to build and explore your knowledge base.
 
-1. `Create topic {name}` — This process lets you organize related sources around a question you want to explore. Describe what the topic should cover. The agent creates `knowledge/{topic-id}/info.md` in the project root and adds it to the project index so you can return to it as you gather more material.
-2. `Learn info about {topic}` — This process helps you find and reuse what you’ve read. Attach a document, paste text or share a link. The agent updates the topic overview and creates a searchable Markdown record. You can scan the one-line `summary`, read the **Summary** and **Description** for details or use the `source` reference to revisit the original.
-3. `Show knowledge {topic}` — This process lets you see at a glance what you’ve collected on a topic. The agent shows the topic summary and lists the documents. You can follow the source links to check each description against the original.
-4. `Search knowledge {query} in {topic}` — This process helps you judge how well your sources answer a question. When you ask a question, the agent searches the topic’s records, cites the relevant evidence and flags gaps or conflicting accounts. You can follow the citations to check the answer and decide what to investigate next
+1. `Show status` — This process helps you see what knowledge and actions are available when you open a project. The agent summarizes topics and reports from `knowledge/INDEX.md` and skills from `skills/INDEX.md`. A fresh clone lists the bundled skills. If both indexes are valid and empty, the agent asks which idea, question, or paper you would like to start with. If an index is missing or unreadable, it names the path and summarizes the other index when available.
+2. `Create topic {name}` — This process lets you organize related sources around a question you want to explore. Describe what the topic should cover. The agent creates `knowledge/{topic-id}/info.md` in the project root and adds it to the project index so you can return to it as you gather more material.
+3. `Learn info about {topic}` — This process helps you find and reuse what you’ve read. Attach a document, paste text or share a link. The agent updates the topic overview and creates a searchable Markdown record. You can scan the one-line `summary`, read the **Summary** and **Description** for details or use the `source` reference to revisit the original.
+4. `Show knowledge {topic}` — This process lets you see at a glance what you’ve collected on a topic. The agent shows the topic summary and lists the documents. You can follow the source links to check each description against the original.
+5. `Search knowledge {query} in {topic}` — This process helps you judge how well your sources answer a question. When you ask a question, the agent searches the topic’s records, cites the relevant evidence and flags gaps or conflicting accounts. You can follow the citations to check the answer and decide what to investigate next
 
 ### Instantiating a Specialized Project
 
@@ -71,6 +72,7 @@ Then, open `my-specialized-project` in your AI coding agent and use the followin
 
 ## Available Actions
 
+- `Show status` opens a session with a summary of the knowledge index and skills catalog.
 - `Create topic {name}` creates a topic overview under `knowledge/` and adds it to `knowledge/INDEX.md`.
 - `Learn info about {topic}` registers each supplied document, retains its source reference, and updates the topic summary and document list.
 - `Show knowledge [ALL or topic]` displays available topics or a topic’s source-backed information.

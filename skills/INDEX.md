@@ -1,9 +1,10 @@
 # Skills Index
 
-The first four entries are Loop 2 knowledge management actions. The next four are Loop 1 core development. Internal component skills handle selected workflow steps and direct component requests.
+Start with `Show status` for a read-only summary of both indexes. The catalog lists the startup action first, followed by knowledge management and core development actions. Internal component skills handle selected workflow steps and direct component requests.
 
 | Skill | Trigger | Short description | Requirement alignment |
 | --- | --- | --- | --- |
+| [project-status](project-status/SKILL.md) | Show status | Default start. Summarize the knowledge and skills indexes and report any missing index. | [Requirements](project-status/docs/definitions.md) · [Evidence](project-status/docs/validation.md) |
 | [topic-create](topic-create/SKILL.md) | Create topic {name} | Create a topic overview under `knowledge/` and add it to `knowledge/INDEX.md`. | [Requirements](topic-create/docs/definitions.md) · [Evidence](topic-create/docs/validation.md) |
 | [info-learn](info-learn/SKILL.md) | Learn info about {topic} | Register documents with source links, summaries and optional transcriptions. | [Requirements](info-learn/docs/definitions.md) · [Evidence](info-learn/docs/validation.md) |
 | [knowledge-show](knowledge-show/SKILL.md) | Show knowledge [ALL or topic] | Show topics and source-backed information read-only. | [Requirements](knowledge-show/docs/definitions.md) · [Evidence](knowledge-show/docs/validation.md) |

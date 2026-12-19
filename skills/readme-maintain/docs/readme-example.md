@@ -1,6 +1,6 @@
 # Field Notes example
 
-This fictional local project has two public requests, no remote repository and no maintenance actions. The same request appears in two forms below. Getting Started explains why someone would use it. Available Actions gives the full syntax and result. Use the target’s own capabilities and setup when adapting this example.
+This fictional local project has three public requests, no remote repository and no maintenance actions. The same request appears in two forms below. Getting Started explains why someone would use it. Available Actions gives the full syntax and result. Use the target’s own capabilities and setup when adapting this example.
 
 ```markdown
 <h1 align="center">Field Notes</h1>
@@ -29,9 +29,10 @@ You can use Field Notes **(1) to keep a field journal** of your observations, or
 
 ### Starting a Field Journal
 
-Open the local `field-notes` folder in your AI coding agent. Start with the first request in the skills catalog.
+Open the local `field-notes` folder in your AI coding agent. The default opening action is `Show status`.
 
-1. `Record visit {site}` — This process lets you keep observations from one visit together. Give the agent the site name, date and your notes. The agent creates a dated entry so you can find it the next time you visit.
+1. `Show status` — This process helps you choose where to start. The agent summarizes indexed field notes, reports and available skills. If both indexes are valid and empty, it asks which idea, question, or paper to start with. If an index is missing, it gives the path and summarizes the other index when available.
+2. `Record visit {site}` — This process lets you keep observations from one visit together. Give the agent the site name, date and your notes. The agent creates a dated entry so you can find it the next time you visit.
 
 ### Comparing Site Visits
 
@@ -41,6 +42,7 @@ Open the local `field-notes` folder in your AI coding agent. Choose a site with 
 
 ## Available Actions
 
+- `Show status` summarizes the field notes index and available skills.
 - `Record visit {site}` saves a dated entry with the original notes.
 - `Compare visits {site} [on {date1} and {date2}]` lists differences between two visits and links to both entries.
 ```

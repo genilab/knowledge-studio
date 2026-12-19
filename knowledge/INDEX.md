@@ -1,6 +1,6 @@
 # Knowledge Studio — Project Index
 
-Start with the [skills catalog](../skills/INDEX.md) for project actions.
+Use `Show status` for a summary of this index and the [skills catalog](../skills/INDEX.md).
 
 ## Knowledge reports
 

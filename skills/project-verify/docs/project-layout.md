@@ -41,7 +41,7 @@ in PROJECT.md. Keep a single authoritative copy of each project control.
 
 ## Initializing and checking a project
 
-Initialize the clone using its bundled guides, skills, tests and CI configuration.
+Initialize the clone using its bundled guides, skills, tests and CI configuration. Retain the project-status package and its public `Show status` trigger in the catalog. A selected AGENTS.md routes startup to that package. With AGENTS.md skipped, the catalog provides the same opening action.
 Use the configured project name in the titles of AGENTS.md and PROJECT.md. Use the package name in each skill’s definitions and validation records. Adapt the cycle and routes
 to the installed skills. Record the layout version and asset groups in
 PROJECT.md and check them against the requirements. Preserve local

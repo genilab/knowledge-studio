@@ -39,12 +39,24 @@ class LayoutTests(unittest.TestCase):
         (self.project / "AGENTS.md").write_text(
             f"# {name} instructions\n\n{links}\n## Operations\n### Operating cycle\n### Action dispatcher\n"
             "| Cycle | Subcycle | Action | Workflow | Owning skills |\n| --- | --- | --- | --- | --- |\n"
+            "| Loop 2 | Start | Show status | Summarize both indexes | [skill](skills/project-status/SKILL.md) |\n"
             f"| Loop 1 | Setup | Specialize project | Configure | [skill]({owner}) |\n"
         )
         (self.project / "README.md").write_text(f"# {name}\n")
         image = self.project / "assets/diagrams/test.svg"
         image.parent.mkdir(parents=True, exist_ok=True)
         image.write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
+
+    def test_public_status_route(self):
+        for file in ["AGENTS.md", "skills/INDEX.md"]:
+            path = self.project / file
+            body = path.read_text()
+            row = next(line for line in body.splitlines() if "| Show status |" in line)
+            for change in ["", row + "\n" + row, row.replace("project-status/SKILL.md", "knowledge-show/SKILL.md")]:
+                with self.subTest(file=file, change=change):
+                    path.write_text(body.replace(row, change))
+                    self.assertIn(f"{file}: route Show status once to project-status", validate(self.project))
+            path.write_text(body)
 
     def test_required_project_section_order(self):
         settings = self.project / PROJECT

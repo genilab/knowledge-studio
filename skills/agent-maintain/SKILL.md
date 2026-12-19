@@ -25,7 +25,7 @@ Use this pattern for the root file. Replace the text in angle quotes with projec
 
 Match the user's intent to the [action dispatcher](#action-dispatcher) and read the linked `SKILL.md` before acting. Accept natural language as well as the listed requests.
 
-- **“«Opening request»”.** «Read the starting record, summarize what exists and handle first use or a missing record.»
+- **Default start.** Use `Show status` when a session starts without a specific task, or when the user asks for status, says “Boot” or asks to open the project or knowledge base. Summarize the [knowledge index](knowledge/INDEX.md) and the [skills catalog](skills/INDEX.md). Only when both indexes are valid and have no entries, ask “Which idea, question, or paper would you like to start with?” If either index is missing, unreadable or malformed, name its path, mark affected counts unknown and summarize the available inventory.
 - **A specific request.** Go straight to the requested action. «Use supplied inputs, ask for missing details and check prerequisites before a handoff.»
 
 ## Operations
@@ -40,6 +40,7 @@ Match the user's intent to the [action dispatcher](#action-dispatcher) and read 
 
 | Cycle | Subcycle | Action | Workflow | Owning skills |
 | --- | --- | --- | --- | --- |
+| «Cycle» | Start | Show status | Summarize both indexes and report any missing index. | [project-status](skills/project-status/SKILL.md) |
 | «Cycle» | «Stage» | «User request» | «Verb, object and outcome or handoff.» | [«skill-name»](skills/«skill-name»/SKILL.md) |
 
 ## «Domain» handling
@@ -75,7 +76,7 @@ Follow the [project layout](skills/project-verify/docs/project-layout.md). Run `
 
 ### Adapt the pattern
 
-- **Start here.** Use a supported opening request or describe a general request for orientation. Start with a read-only inventory when available. Distinguish normal first use from inaccessible required data. For Knowledge Studio, link startup to `knowledge/INDEX.md` and treat an empty topics table as a valid first use. Give one useful first question. Honor supplied details on a specific request. Describe the prerequisite for a combined request when one action depends on another.
+- **Start here.** Keep `Show status` as the default opening action for the base project and specialized projects. Use the target checkout’s indexes. Honor supplied details on a specific request. Describe the prerequisite for a combined request when one action depends on another.
 - **Operating cycle.** Put routine work first. Use the target’s operating-cycle labels. In a two-loop clone, show Loop 2 before Loop 1. Retain **Define → Requirements → Implement → Validate → Index → Verify → Release** for projects using that skill lifecycle. State what to agree on before building and when code needs a test plan.
 - **Action dispatcher.** Give each public request one row in cycle order. Match its trigger and owner to the catalog. Link the catalog for task-dependent selection. Explain conditional capabilities and missing owners. Keep component skills available for internal work and direct requests outside the table.
 - **Handling and checks.** Use `## Knowledge handling` for a knowledge base. Adapt the heading and bold labels to the target’s work. Explain how to handle supplied material, preserve originals, detect duplicates and report partial results where applicable. Use relative links from the file’s directory. Include only installed guides and runnable checks.

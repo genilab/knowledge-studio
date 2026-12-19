@@ -54,7 +54,8 @@ cd «folder»
 
 Then, open `«folder»` in your AI coding agent. «Introduce the task.»
 
-1. `«Request»` — This process helps you «do or decide something specific». «What you supply or choose.» «What the agent does and how you can use or check the result.»
+1. `Show status` — This process helps you see what is already available. When you open the project without a task, the agent summarizes indexed topics, reports and skills.
+2. `«Request»` — This process helps you «do or decide something specific». «What you supply or choose.» «What the agent does and how you can use or check the result.»
 
 ### «Task heading for the second use»
 
@@ -62,6 +63,7 @@ Then, open `«folder»` in your AI coding agent. «Introduce the task.»
 
 ## Available Actions
 
+- `Show status` summarizes the knowledge index and skills catalog.
 - `«Public request»` «verb and result».
 
 ### Core Maintenance
@@ -98,12 +100,13 @@ Use parallel wording that fits the project. Continue the numbering for additiona
 Give each setup path a descriptive, task-oriented level-three heading and follow the order of the opening choices. Introduce the reader to the work through setup and numbered requests in each walkthrough. Explain each procedure once, where the reader performs it. The next path begins after the preceding walkthrough.
 
 - State the relevant situation when helpful. Give each path its own verified `git clone` and matching `cd` in a shell block when cloning applies. Use distinct folder names. For a local project, explain how to open the working folder. Include GitHub instructions only where applicable.
+- Introduce the default `Show status` in the first walkthrough. Use the target’s catalog and cover the both-empty question and missing-path response. Specific requests go directly to their owners.
 - Follow setup with a short transition, then a numbered list starting at 1. Start each item with the agent request in backticks and an em dash. Use a supported form that fits this path. For example, a walkthrough about one topic can use `Show knowledge {topic}` even when the full request also accepts `ALL`.
 - For Knowledge Studio, use “Initializing a Knowledge Base” and “Instantiating a Specialized Project” in that order. Use a single `###` prefix for each heading. Name the project index in the topic walkthrough and explain how source records support retrieval. Introduce specialization with the Research Assistant and Code Assistant examples. Other projects supply their own paths, examples and actions. Omit separate saving and update sections.
 
 ### Available Actions
 
-List primary actions directly under the heading. Use the exact public request in backticks, including its required and optional parameters. Follow it with a present-tense verb and its result in one sentence. Reserve “This process…” for Getting Started. Use catalog order. Group maintenance actions under `### Core Maintenance` when present unless the project specifies another heading. Knowledge Studio lists its four knowledge requests followed by four actions under `### Core Development`. Omit introductory text, placeholder instructions, loop numbers and internal routines.
+List primary actions directly under the heading. Use the exact public request in backticks, including its required and optional parameters. Follow it with a present-tense verb and its result in one sentence. Reserve “This process…” for Getting Started. Use catalog order. Group maintenance actions under `### Core Maintenance` when present unless the project specifies another heading. List `Show status` as the default start in base and specialized projects. Knowledge Studio lists it before its four knowledge requests followed by four actions under `### Core Development`. Omit introductory text, placeholder instructions, loop numbers and internal routines.
 
 ## Component choices and checks
 

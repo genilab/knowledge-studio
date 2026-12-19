@@ -6,7 +6,7 @@ Knowledge Studio is a Markdown knowledge base and GeniLab’s template for AI-en
 
 Match the user's intent to the [action dispatcher](#action-dispatcher) and read the linked `SKILL.md` before acting. Accept natural language as well as the listed requests.
 
-- **“Open my knowledge base” or “Boot”.** Use `Show knowledge ALL` to summarize topics and scopes from the [master index](knowledge/INDEX.md). If the **Knowledge topics** table is empty, ask “What topic would you like to start with, and what question should it cover?” An empty topics table is valid on first use. Report a missing or unreadable index as a problem.
+- **Default start.** Use `Show status` when a session starts without a specific task, or when the user asks for status, says “Boot” or asks to open the project or knowledge base. Summarize the [knowledge index](knowledge/INDEX.md) and the [skills catalog](skills/INDEX.md). Only when both indexes are valid and have no entries, ask “Which idea, question, or paper would you like to start with?” If either index is missing, unreadable or malformed, name its path, mark affected counts unknown and summarize the available inventory.
 - **A specific request.** Go straight to the requested action. Use the supplied topic, scope and sources. Ask only for missing or ambiguous inputs. If asked to create a topic and learn a source together, verify the new topic before registering the source. Learning alone requires an existing topic.
 
 ## Operations
@@ -21,6 +21,7 @@ Match the user's intent to the [action dispatcher](#action-dispatcher) and read 
 
 | Cycle | Subcycle | Action | Workflow | Owning skills |
 | --- | --- | --- | --- | --- |
+| Loop 2 | Start | Show status | Summarize both indexes and report any missing index. | [project-status](skills/project-status/SKILL.md) |
 | Loop 2 | Organize | Create topic {name} | Confirm scope and ID, create the topic under `knowledge/{topic-id}/` and link it from the index. | [topic-create](skills/topic-create/SKILL.md) |
 | Loop 2 | Learn | Learn info about {topic} | Register each supplied source and refresh the topic summary. | [info-learn](skills/info-learn/SKILL.md) |
 | Loop 2 | Browse | Show knowledge [ALL or topic] | Show the inventory or one topic with its documents and sources. | [knowledge-show](skills/knowledge-show/SKILL.md) |

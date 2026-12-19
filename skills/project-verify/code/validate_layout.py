@@ -9,7 +9,7 @@ from inherit_writing import FILES
 ROOT = Path(__file__).resolve().parents[3]
 GUIDE = "skills/project-verify/docs/project-layout.md"
 LAYOUT = "Project layout v5"
-GUIDE_DIGEST = "e869a2b98d9b115c28ae899b280f28419a57f852954b3be315b79f3f5d792347"
+GUIDE_DIGEST = "e13bdc7c1c6147b0c3fd0afeaf592d1ffeba6596c0a5aaef50fd7e92ae28bd96"
 PROJECT = "PROJECT.md"
 PROJECT_SECTIONS = ["## Shared decisions", "## Components", "## Project folders"]
 AGENT_SECTIONS = ["## Operations", "### Operating cycle", "### Action dispatcher"]
@@ -193,6 +193,9 @@ def check_packages(root, read, errors):
     catalog = check_table(read("skills/INDEX.md"),
                           ["Skill", "Trigger", "Short description", "Requirement alignment"],
                           "skills/INDEX.md", errors)
+    status_entries = [row[0] for row in catalog if row[1] == "Show status"]
+    if status_entries != ["[project-status](project-status/SKILL.md)"]:
+        errors.append("skills/INDEX.md: route Show status once to project-status")
     entries = []
     for row in catalog:
         entry = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", row[0])
@@ -229,10 +232,15 @@ def check_dispatcher(agents, packages, errors):
             errors.append(f"AGENTS.md: missing link to {target}")
     dispatcher = agents.partition("### Action dispatcher\n")[2].split("\n## ", 1)[0]
     owners = {f"skills/{name}/SKILL.md" for name in packages} | {"skills/INDEX.md"}
+    status_routes = []
     for row in check_table(dispatcher, DISPATCH, "AGENTS.md", errors):
         targets = re.findall(r"\]\(([^)]+)\)", row[-1])
+        if row[2] == "Show status":
+            status_routes.append(targets)
         if not targets or any(target not in owners for target in targets):
             errors.append(f"AGENTS.md: unresolved skill owner for {row[2]}")
+    if status_routes != [["skills/project-status/SKILL.md"]]:
+        errors.append("AGENTS.md: route Show status once to project-status")
 
 
 def check_shared_decisions(settings, errors):
