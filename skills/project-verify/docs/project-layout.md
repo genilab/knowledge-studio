@@ -31,6 +31,8 @@ PROJECT.md. Use one bullet per group, beginning with its project-relative path
 in backticks and a trailing slash. Create the directory on first use. An empty
 group needs no placeholder.
 
+An optional root `SESSION.md` holds local session context. Keep it untracked and outside project prose checks. Use a regular file and exclude links.
+
 The root holds AGENTS.md, an applicable README.md and repository-wide
 license, contributor, conduct, security or change records. Declare any additional
 root directories needed for implementation or tooling in **Project folders**

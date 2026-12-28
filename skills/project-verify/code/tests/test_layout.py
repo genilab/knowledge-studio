@@ -58,6 +58,16 @@ class LayoutTests(unittest.TestCase):
                     self.assertIn(f"{file}: route Show status once to project-status", validate(self.project))
             path.write_text(body)
 
+    def test_optional_session_checkpoint(self):
+        self.assertEqual(validate(self.project), [])
+        checkpoint = self.project / "SESSION.md"
+        checkpoint.write_text("Review the index.")
+        self.assertEqual(validate(self.project), [])
+        other = checkpoint.rename(self.project / "OTHER.md")
+        self.assertIn("OTHER.md: undocumented root document", validate(self.project))
+        checkpoint.symlink_to(other)
+        self.assertIn("SESSION.md: use a regular local file", validate(self.project))
+
     def test_required_project_section_order(self):
         settings = self.project / PROJECT
         body = settings.read_text()

@@ -35,6 +35,10 @@ There is a growing need for a well-structured core of knowledge when working wit
 
 You can use Knowledge Studio **(1) as a knowledge base** to organize sources and answer questions, or **(2) as the foundation for a specialized project** with agent skills tailored to your work.
 
+For either path, start Codex in the checkout so it can discover `AGENTS.md`. If a Cloud task starts above the checkout or your agent lacks automatic discovery, include “Read and follow the checkout’s root `AGENTS.md` before starting” and name the checkout in your launch instructions.
+
+Ask “Save this session” to create or refresh a local `SESSION.md`. The next session uses it to resume work. Without a checkpoint or a specific task, the agent shows status and asks what you want to do. Git ignores the checkpoint, so a fresh Cloud checkout needs a private copy to resume from it.
+
 ### Initializing a Knowledge Base
 
 Clone Knowledge Studio into a local folder:

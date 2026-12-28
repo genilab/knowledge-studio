@@ -9,7 +9,7 @@ from inherit_writing import FILES
 ROOT = Path(__file__).resolve().parents[3]
 GUIDE = "skills/project-verify/docs/project-layout.md"
 LAYOUT = "Project layout v5"
-GUIDE_DIGEST = "e13bdc7c1c6147b0c3fd0afeaf592d1ffeba6596c0a5aaef50fd7e92ae28bd96"
+GUIDE_DIGEST = "f09001fb1d764b84ca1a86f8ca186cd475a944a2a1d17d9ef9b767da199795b7"
 PROJECT = "PROJECT.md"
 PROJECT_SECTIONS = ["## Shared decisions", "## Components", "## Project folders"]
 AGENT_SECTIONS = ["## Operations", "### Operating cycle", "### Action dispatcher"]
@@ -144,6 +144,10 @@ def check_folders(root, settings, errors):
     for name in sorted(root_folders & operational_folders):
         errors.append(f"{PROJECT}: declare operational folder as assets/{name}/")
     for path in sorted(root.iterdir()):
+        if path.name == "SESSION.md":
+            if path.is_symlink() or not path.is_file():
+                errors.append("SESSION.md: use a regular local file")
+            continue
         if path.name.startswith(".") or path.name == "__pycache__":
             continue
         if path.is_dir():

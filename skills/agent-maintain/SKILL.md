@@ -23,6 +23,8 @@ Use this pattern for the root file. Replace the text in angle quotes with projec
 
 ## Start here
 
+«Apply any mandatory session startup checks before routing the first request. Describe the target’s checkpoint and authorization rules when applicable.»
+
 Match the user's intent to the [action dispatcher](#action-dispatcher) and read the linked `SKILL.md` before acting. Accept natural language as well as the listed requests.
 
 - **Default start.** Use `Show status` when a session starts without a specific task, or when the user asks for status, says “Boot” or asks to open the project or knowledge base. Summarize the [knowledge index](knowledge/INDEX.md) and the [skills catalog](skills/INDEX.md). Only when both indexes are valid and have no entries, ask “Which idea, question, or paper would you like to start with?” If either index is missing, unreadable or malformed, name its path, mark affected counts unknown and summarize the available inventory.
@@ -76,7 +78,7 @@ Follow the [project layout](skills/project-verify/docs/project-layout.md). Run `
 
 ### Adapt the pattern
 
-- **Start here.** Keep `Show status` as the default opening action for the base project and specialized projects. Use the target checkout’s indexes. Honor supplied details on a specific request. Describe the prerequisite for a combined request when one action depends on another.
+- **Start here.** For Knowledge Studio, apply R28 in `PROJECT.md` before dispatch. Preserve the separate session prompt after status when both a checkpoint and a task are absent. Avoid duplicate questions. Keep `Show status` as the default opening action for the base project and specialized projects. Use the target checkout’s indexes. Honor supplied details on a specific request. Describe the prerequisite for a combined request when one action depends on another.
 - **Operating cycle.** Put routine work first. Use the target’s operating-cycle labels. In a two-loop clone, show Loop 2 before Loop 1. Retain **Define → Requirements → Implement → Validate → Index → Verify → Release** for projects using that skill lifecycle. State what to agree on before building and when code needs a test plan.
 - **Action dispatcher.** Give each public request one row in cycle order. Match its trigger and owner to the catalog. Link the catalog for task-dependent selection. Explain conditional capabilities and missing owners. Keep component skills available for internal work and direct requests outside the table.
 - **Handling and checks.** Use `## Knowledge handling` for a knowledge base. Adapt the heading and bold labels to the target’s work. Explain how to handle supplied material, preserve originals, detect duplicates and report partial results where applicable. Use relative links from the file’s directory. Include only installed guides and runnable checks.

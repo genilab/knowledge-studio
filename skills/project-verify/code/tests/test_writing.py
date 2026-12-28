@@ -15,6 +15,15 @@ class WritingTests(unittest.TestCase):
                           'Moreover, the result holds.'])
         self.assertEqual(list(findings(body)), [(11, 'signpost', 'Moreover')])
 
+    def test_only_root_checkpoint_is_private(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "SESSION.md").touch()
+            nested = root / "notes" / "SESSION.md"
+            nested.parent.mkdir()
+            nested.touch()
+            self.assertEqual(list(prose_files(root)), [nested])
+
     def test_source_records(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -23,7 +23,7 @@ def prose_files(root):
         for name in sorted(names):
             path = Path(directory, name)
             rel = path.relative_to(root)
-            if path.is_symlink() or path.suffix.lower() not in {".md", ".markdown"} or rel == GUIDE:
+            if path.is_symlink() or path.suffix.lower() not in {".md", ".markdown"} or rel in {GUIDE, Path("SESSION.md")}:
                 continue
             parts = rel.parts[1:] if rel.parts[:2] == ("assets", "knowledge") else rel.parts
             if parts[0] == "knowledge" and "source" in parts and (
