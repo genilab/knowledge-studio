@@ -7,3 +7,4 @@
 - Source and summary operation [PASSED] -- Front matter retains the original source and one-line summary; topic entries must match.
 - Transcription operation [PASSED] -- The workflow decides utility for each document and creates a transcription only when useful and accessible.
 - Topic summary operation [PASSED] -- Instructions preflight existing records, update and check summaries and links, and preserve unrelated content; this is a static assessment.
+- Tree storage [PASSED] -- The synthetic lifecycle wrote Markdown at a parent and two leaves. A repeated registration returned the existing record. The fixture compared it, skipped identical material and rejected conflicts. The JSON snapshot remained unchanged during learning.

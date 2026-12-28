@@ -10,6 +10,8 @@ FILES = [
     PACKAGE / "docs/writing-style.md",
     PACKAGE / "docs/project-layout.md",
     PACKAGE / "code/validate_layout.py",
+    PACKAGE / "code/tree_index.py",
+    PACKAGE / "code/tests/test_tree_index.py",
     PACKAGE / "code/tests/test_layout.py",
     PACKAGE / "code/validate_writing.py",
     PACKAGE / "code/inherit_writing.py",

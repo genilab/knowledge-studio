@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from validate_layout import PROJECT, GUIDE, ROOT, check_knowledge_index, validate
+from validate_layout import PROJECT, GUIDE, ROOT, validate
 
 
 class LayoutTests(unittest.TestCase):
@@ -15,10 +15,9 @@ class LayoutTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.project = Path(temp.name)
-        for name in ["knowledge/INDEX.md", PROJECT]:
-            target = self.project / name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / name, target)
+        shutil.copyfile(ROOT / PROJECT, self.project / PROJECT)
+        (self.project / "knowledge").mkdir()
+        (self.project / "knowledge/INDEX.json").write_text('{"version":1,"topics":[],"reports":[]}')
         shutil.copytree(ROOT / "skills", self.project / "skills", dirs_exist_ok=True)
         # Exercise the same selected components even when the host project skipped them.
         settings = self.project / PROJECT
@@ -147,28 +146,13 @@ class LayoutTests(unittest.TestCase):
                 self.assertTrue(validate(self.project))
 
     def test_master_index_location(self):
-        index = self.project / "knowledge/INDEX.md"
+        index = self.project / "knowledge/INDEX.json"
         old = self.project / "INDEX.md"
         shutil.copyfile(index, old)
-        self.assertIn("INDEX.md: keep the master index at knowledge/INDEX.md", validate(self.project))
+        self.assertIn("INDEX.md: keep the master index at knowledge/INDEX.json", validate(self.project))
+        old.unlink()
         index.unlink()
-        self.assertIn("knowledge/INDEX.md: missing or empty", validate(self.project))
-
-    def test_knowledge_index_accepts_empty_and_populated_tables(self):
-        reports = "## Knowledge reports\n\n| Report | Topic |\n| --- | --- |\n"
-        topics = "## Knowledge topics\n\n| Topic | Scope |\n| --- | --- |\n"
-        for report_row, topic_row in [
-            ("", ""),
-            ("| [Hours](../assets/reports/hours.md) | Library |\n",
-             "| [Library](library/info.md) | Opening hours |\n"),
-        ]:
-            errors = []
-            check_knowledge_index(reports + report_row + "\n" + topics + topic_row, errors)
-            self.assertEqual(errors, [])
-        for invalid in [reports, topics + reports, reports + topics.replace("| Scope |", "| Report |")]:
-            errors = []
-            check_knowledge_index(invalid, errors)
-            self.assertTrue(errors)
+        self.assertIn("knowledge/INDEX.json: missing: knowledge/INDEX.json", validate(self.project))
 
     def test_shared_decisions_require_an_agreement_and_unique_id(self):
         settings = self.project / PROJECT

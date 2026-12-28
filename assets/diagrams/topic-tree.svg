@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">Search one branch of a topic tree</title>
+  <desc id="desc">Water has its own documents and two children, Rivers and Lakes. Searching Rivers includes Stations below Rivers. Results cite Markdown document records and original sources.</desc>
+  <style>
+    text { font-family: 'DejaVu Sans', sans-serif; fill:#183248; font-size:16px }
+    .head { fill:white; font-weight:bold; font-size:17px }
+    .topic { font-weight:bold; font-size:18px }
+    .small { font-size:14px; fill:#405d71 }
+    .line { fill:none; stroke:#607d91; stroke-width:2 }
+  </style>
+  <rect width="960" height="340" fill="#f2f6fa" rx="18"/>
+  <g fill="white" stroke="#cad8e3">
+    <rect x="16" y="16" width="260" height="308" rx="12"/>
+    <rect x="292" y="16" width="366" height="308" rx="12"/>
+    <rect x="674" y="16" width="270" height="308" rx="12"/>
+  </g>
+  <path fill="#183248" d="M16 60V28q0-12 12-12h236q12 0 12 12v32Z M292 60V28q0-12 12-12h342q12 0 12 12v32Z M674 60V28q0-12 12-12h246q12 0 12 12v32Z"/>
+  <g text-anchor="middle">
+    <text class="head" x="146" y="44">Ask a question</text>
+    <text class="head" x="475" y="44">knowledge/INDEX.json</text>
+    <text class="head" x="809" y="44">Trace the evidence</text>
+  </g>
+  <text class="topic" x="36" y="99">Where was flow</text>
+  <text class="topic" x="36" y="124">recorded?</text>
+  <rect x="34" y="150" width="224" height="69" rx="8" fill="#d9f4ed"/>
+  <text x="47" y="177">Search for “flow”</text>
+  <text x="47" y="201" font-weight="bold">in id:rivers</text>
+  <text x="36" y="258">Include descendants.</text>
+  <text x="36" y="283">Exclude other branches.</text>
+  <path class="line" d="M329 108V278H360 M329 165H360 M377 185V225H402"/>
+  <rect x="345" y="134" width="292" height="117" rx="10" fill="#d9f4ed"/>
+  <path d="M377 185V225H402" fill="none" stroke="#117761" stroke-width="2"/>
+  <g fill="#183248"><circle cx="329" cy="98" r="10"/><circle cx="369" cy="278" r="9"/></g>
+  <g fill="#087562"><circle cx="369" cy="165" r="9"/><circle cx="411" cy="225" r="9"/></g>
+  <text class="topic" x="351" y="104">Water</text>
+  <text class="topic" x="389" y="171">Rivers</text>
+  <text class="topic" x="430" y="231">Stations</text>
+  <text class="topic" x="389" y="284">Lakes</text>
+  <g text-anchor="end">
+    <text class="small" x="623" y="103">1 document</text>
+    <text class="small" x="623" y="170">2 documents</text>
+    <text class="small" x="623" y="230">1 document</text>
+    <text class="small" x="623" y="283">1 document</text>
+  </g>
+  <path d="M264 177h38v-7l13 12-13 12v-7h-38Z M643 177h38v-7l13 12-13 12v-7h-38Z" fill="#087562"/>
+  <text class="topic" x="704" y="99">Topic overview</text>
+  <text class="small" x="704" y="122">info.md</text>
+  <path class="line" d="M713 133v19m-5-5 5 5 5-5 M713 217v19m-5-5 5 5 5-5"/>
+  <text class="topic" x="704" y="183">Document record</text>
+  <text class="small" x="704" y="206">source/note_info.md</text>
+  <text class="topic" x="704" y="267">Original source</text>
+  <text class="small" x="704" y="290">Reference and passage</text>
+</svg>

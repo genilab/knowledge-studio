@@ -1,8 +1,8 @@
 <h1 align="center">Knowledge Studio</h1>
 
-<p align="center">A graph-based knowledge base to support evidence-based AI systems.</p>
+<p align="center">Organize evidence in a topic tree and trace each finding to its source.</p>
 
-![Example project that extends topic and source management with report output](assets/diagrams/knowledge-workflow.png)
+![A topic and its descendants can each own Markdown documents. A search covers the selected branch and cites the original sources.](assets/diagrams/topic-tree.svg)
 
 <p align="center">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent-Skills-teal">
@@ -13,7 +13,7 @@
 
 ## Overview
 
-Knowledge Studio provides a framework for maintaining a graph-based knowledge base in Markdown. The graph links topics to document records and each record to its original source. People and AI agents can follow those links to check the evidence behind a finding.
+Knowledge Studio stores topic relationships and report registrations in `knowledge/INDEX.json`. Each topic has a Markdown overview and source records. Search Water to include Rivers, or search Rivers alone to leave its parent and siblings out. Follow a matching record to the original source.
 
 Our vision is to make knowledge management the starting point for building AI-centric information systems. People define what the system needs to know, which sources to trust and when a decision calls for human judgment. Agent skills use that knowledge to perform specific tasks and flag cases that need review.
 
@@ -35,7 +35,7 @@ There is a growing need for a well-structured core of knowledge when working wit
 
 You can use Knowledge Studio **(1) as a knowledge base** to organize sources and answer questions, or **(2) as the foundation for a specialized project** with agent skills tailored to your work.
 
-For either path, start Codex in the checkout so it can discover `AGENTS.md`. If a Cloud task starts above the checkout or your agent lacks automatic discovery, include “Read and follow the checkout’s root `AGENTS.md` before starting” and name the checkout in your launch instructions.
+This experimental branch uses Python 3.10 or later for the standard-library tree checker. For either path, start Codex in the checkout so it can discover `AGENTS.md`. If a Cloud task starts above the checkout or your agent lacks automatic discovery, include “Read and follow the checkout’s root `AGENTS.md` before starting” and name the checkout in your launch instructions.
 
 Ask “Save this session” to create or refresh a local `SESSION.md`. The next session uses it to resume work. Without a checkpoint or a specific task, the agent shows status and asks what you want to do. Git ignores the checkpoint, so a fresh Cloud checkout needs a private copy to resume from it.
 
@@ -44,17 +44,19 @@ Ask “Save this session” to create or refresh a local `SESSION.md`. The next 
 Clone Knowledge Studio into a local folder:
 
 ```sh
-git clone https://github.com/genilab/knowledge-studio.git my-knowledge-base
+git clone --branch tree-storage https://github.com/genilab/knowledge-studio.git my-knowledge-base
 cd my-knowledge-base
 ```
 
+For an existing flat collection, follow the read-only migration preview in `skills/topic-create/docs/knowledge-schema.md` before requesting a conversion.
+
 Then, open `my-knowledge-base` in your AI coding agent. Use these requests to build and explore your knowledge base.
 
-1. `Show status` — This process helps you see what knowledge and actions are available when you open a project. The agent summarizes topics and reports from `knowledge/INDEX.md` and skills from `skills/INDEX.md`. A fresh clone lists the bundled skills. If both indexes are valid and empty, the agent asks which idea, question, or paper you would like to start with. If an index is missing or unreadable, it names the path and summarizes the other index when available.
-2. `Create topic {name}` — This process lets you organize related sources around a question you want to explore. Describe what the topic should cover. The agent creates `knowledge/{topic-id}/info.md` in the project root and adds it to the project index so you can return to it as you gather more material.
-3. `Learn info about {topic}` — This process helps you find and reuse what you’ve read. Attach a document, paste text or share a link. The agent updates the topic overview and creates a searchable Markdown record. You can scan the one-line `summary`, read the **Summary** and **Description** for details or use the `source` reference to revisit the original.
-4. `Show knowledge {topic}` — This process lets you see at a glance what you’ve collected on a topic. The agent shows the topic summary and lists the documents. You can follow the source links to check each description against the original.
-5. `Search knowledge {query} in {topic}` — This process helps you judge how well your sources answer a question. When you ask a question, the agent searches the topic’s records, cites the relevant evidence and flags gaps or conflicting accounts. You can follow the citations to check the answer and decide what to investigate next
+1. `Show status` — This process helps you see what knowledge and actions are available when you open a project. The agent summarizes topics and reports from `knowledge/INDEX.json` and skills from `skills/INDEX.md`. A fresh clone lists the bundled skills. If both indexes are valid and empty, the agent asks which idea, question, or paper you would like to start with. If an index is missing or unreadable, it names the path and summarizes the other index when available.
+2. `Create topic {name}` — This process lets you organize related sources around a question you want to explore. Describe what the topic should cover. Name a parent to create a subtopic. For example, create Water, then Rivers under `id:water`. The agent records the parent ID in JSON and creates `knowledge/water/rivers/info.md`. Each topic can hold documents and further subtopics.
+3. `Learn info about {topic}` — This process helps you find and reuse what you’ve read. Select a single topic by stable ID, such as `id:rivers`, when titles repeat. Attach a document, paste text or share a link. The agent updates the topic overview and creates a searchable Markdown record. You can scan the one-line `summary`, read the **Summary** and **Description** for details or use the `source` reference to revisit the original.
+4. `Show knowledge {topic}` — This process lets you see at a glance what you’ve collected on a topic. The agent shows the selected topic and all descendants with their own summaries and documents. You can follow the source links to check each description against the original.
+5. `Search knowledge {query} in {topic}` — This process helps you judge how well your sources answer a question. When you ask a question, the agent searches that subtree, cites the relevant evidence and flags gaps or conflicting accounts. You can follow the citations to check the answer and decide what to investigate next.
 
 ### Instantiating a Specialized Project
 
@@ -63,7 +65,7 @@ There are cases where you want to use Knowledge Studio as the base for a special
 In either case, start by cloning Knowledge Studio into a local working folder.
 
 ```sh
-git clone https://github.com/genilab/knowledge-studio.git my-specialized-project
+git clone --branch tree-storage https://github.com/genilab/knowledge-studio.git my-specialized-project
 cd my-specialized-project
 ```
 
@@ -77,10 +79,10 @@ Then, open `my-specialized-project` in your AI coding agent and use the followin
 ## Available Actions
 
 - `Show status` opens a session with a summary of the knowledge index and skills catalog.
-- `Create topic {name}` creates a topic overview under `knowledge/` and adds it to `knowledge/INDEX.md`.
+- `Create topic {name}` creates a topic overview under `knowledge/` and adds it to `knowledge/INDEX.json`.
 - `Learn info about {topic}` registers each supplied document, retains its source reference, and updates the topic summary and document list.
-- `Show knowledge [ALL or topic]` displays available topics or a topic’s source-backed information.
-- `Search knowledge {query} [in {topic}]` finds supporting records and returns cited findings and gaps in chat.
+- `Show knowledge [ALL or topic]` displays the hierarchy or a subtree with its source records.
+- `Search knowledge {query} [in {topic}]` searches all topics or a subtree and returns cited findings and gaps in chat.
 
 ### Core Development
 

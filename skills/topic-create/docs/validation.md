@@ -5,4 +5,4 @@
 - Guidelines [PASSED] -- Instructions resolve project-relative roots, require scope and reject collisions and escapes.
 - Structure [PASSED] -- Required files, shared schema and catalog entry exist and resolve.
 - Collision and scope operation [PASSED] -- Instructions specify rejection of collisions, path escapes and missing scope.
-- Creation and index operation [PASSED] -- Instructions create a topic under `knowledge/` and check its info.md, source/ and relative entry in `knowledge/INDEX.md` while preserving unrelated content. This is a static assessment.
+- Tree storage [PASSED] -- The synthetic lifecycle appended a child and grandchild to a parent with a document. Planning rejected collisions, invalid scope and missing parents. Existing report metadata and content survived.

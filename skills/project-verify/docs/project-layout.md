@@ -6,8 +6,8 @@ must contain its instructions, acceptance criteria and validation procedures.
 | Location | Required contents and ownership |
 | --- | --- |
 | `AGENTS.md` | When selected, project purpose, links to PROJECT.md and the skills catalog, operating cycle and action dispatcher. Each action routes to a cataloged skill or to the catalog for task-dependent selection. |
-| `knowledge/INDEX.md` | The project's master index, present even when its tables are empty. Resolve all its links from `knowledge/`. Its entries reflect the project's actual inventory. |
-| `knowledge/{topic-id}/` | Topic overview (`info.md`) and registered source records (`source/`). Create on first use. |
+| `knowledge/INDEX.json` | Sole hierarchy and report registry. Resolve topic directory paths from `knowledge/` and report paths from the checkout. Initialize version 1 with empty `topics` and `reports` arrays. |
+| `knowledge/{path}/` | Each node has `info.md`, optional child directories named by ID and its own `source/` for documents. |
 | `assets/` | Groups of files the project maintains or generates during operations. Give each group its own directory. |
 | `PROJECT.md` | Project identity, release settings, component choices, declared folders and shared decisions. Each decision has a stable ID, agreement and observable check. |
 | `skills/INDEX.md` | One entry per active package with links to its instructions and validation evidence. |
@@ -52,7 +52,7 @@ their original attribution.
 
 When upgrading a previous checkout, preserve its configuration and component choices in PROJECT.md. Move skill-specific rules and evidence to their owners. Carry shared decisions forward under their original IDs, including unresolved exceptions and human decisions that still apply. Verify against the previous records before removing them.
 
-When moving a root master index into `knowledge/`, preserve both tables and rebase local links from the new directory. Resolve any conflict with an existing destination before moving the index.
+For legacy Markdown indexes, follow the [migration preview](../../topic-create/docs/knowledge-schema.md#migration). Require separate approval before converting records. Keep the Markdown skills catalog independent.
 
 For an authorized layout migration, map topics from the previous layout to
 `knowledge/` and asset groups to their declared destinations under `assets/`. Check for path conflicts and inventory index

@@ -1,6 +1,6 @@
 # project-verify Validation
 
-- Code validation [PASSED] -- Layout and writing regression suites cover the root knowledge directory, the former asset path, symlinks, optional components and both empty and populated knowledge index tables.
+- Code validation [PASSED] -- Layout and writing regression suites cover the root knowledge directory, the former asset path, symlinks, optional components and empty and populated JSON indexes.
 - Scope [PASSED] -- The workflow checks evidence separately from human review and preserves skipped components.
 - README review [PASSED] -- The read-only step links to checks for the tagline, reader benefits, path choices, usable results and public requests. It requires section findings in addition to the automated checks.
 - AGENTS.md review [PASSED] -- The read-only review links to first-use, direct-request, style and route checks. The temporary register passed layout and writing checks with its own instructions.
@@ -10,3 +10,4 @@
 - Project section order (R26) [PASSED] -- The layout regression accepts Shared decisions, Components and Project folders in order. It rejects all five other orderings and checks each heading separately for omission and duplication.
 - PROJECT.md format and content (R26) [PASSED] -- Regression tests rejected a missing purpose, incomplete GitHub destination, inconsistent Skip choices, and malformed or duplicate folder declarations. In a disposable copy, changing only the purpose to an invoicing service passed the layout check. Comparing it with the knowledge-base purpose in AGENTS.md produced a FAILED content finding.
 - Startup routing (R22) [PASSED] -- The layout regression rejects missing, duplicate and misdirected Show status entries in either the catalog or the selected dispatcher. A specialized checkout with AGENTS.md skipped passed using the catalog route.
+- Tree storage [PASSED] -- The tree tests cover preflight and scoped reads, synthetic writer steps, 40 levels in reverse array order, invalid graphs, escaping paths and a read-only two-topic legacy preview with a report and source. They exercise the checker without calling a live agent.

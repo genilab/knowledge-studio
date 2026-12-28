@@ -5,11 +5,12 @@ from pathlib import Path
 import re
 
 from inherit_writing import FILES
+import tree_index
 
 ROOT = Path(__file__).resolve().parents[3]
 GUIDE = "skills/project-verify/docs/project-layout.md"
 LAYOUT = "Project layout v5"
-GUIDE_DIGEST = "f09001fb1d764b84ca1a86f8ca186cd475a944a2a1d17d9ef9b767da199795b7"
+GUIDE_DIGEST = "c9d6a1aa2630a6343fa68d1e1b1977d07c27a7dc394dd10fe22aea0b4ceca4d3"
 PROJECT = "PROJECT.md"
 PROJECT_SECTIONS = ["## Shared decisions", "## Components", "## Project folders"]
 AGENT_SECTIONS = ["## Operations", "### Operating cycle", "### Action dispatcher"]
@@ -45,18 +46,6 @@ def ordered_sections(body, headings):
     lines = (line.rstrip() for line in body.splitlines())
     actual = [line for line in lines if line in headings]
     return actual == headings
-
-
-def check_knowledge_index(body, errors):
-    location = "knowledge/INDEX.md"
-    reports = "## Knowledge reports"
-    topics = "## Knowledge topics"
-    if not ordered_sections(body, [reports, topics]):
-        errors.append(f"{location}: expected Knowledge reports followed by Knowledge topics")
-        return
-    for heading, columns in [(reports, ["Report", "Topic"]), (topics, ["Topic", "Scope"])]:
-        section = re.search(rf"^{heading}$([\s\S]*?)(?=^## |\Z)", body, re.M)
-        check_table(section[1], columns, f"{location} {heading[3:]}", errors, allow_empty=True)
 
 
 def check_profile(settings, errors):
@@ -155,8 +144,8 @@ def check_folders(root, settings, errors):
                 errors.append(f"{path.name}/: move operational assets to assets/{path.name}/")
             elif path.name not in {"assets", "skills"} | root_folders:
                 errors.append(f"{path.name}/: undocumented project folder")
-        if path.name == "INDEX.md":
-            errors.append("INDEX.md: keep the master index at knowledge/INDEX.md")
+        if path.name in {"INDEX.md", "INDEX.json"}:
+            errors.append(f"{path.name}: keep the master index at knowledge/INDEX.json")
         elif path.suffix.lower() == ".md" and path.name not in ROOT_DOCUMENTS:
             errors.append(f"{path.name}: undocumented root document")
 
@@ -272,7 +261,10 @@ def validate(root, baseline=None):
             return ""
         return file.read_text(encoding="utf-8")
 
-    knowledge_index = read("knowledge/INDEX.md")
+    try:
+        tree_index.load(root).verify()
+    except (ValueError, OSError) as error:
+        errors.append(f"{tree_index.INDEX}: {error}")
     guide = root / GUIDE
     if not guide.resolve().is_relative_to(root) or not guide.is_file() or hashlib.sha256(guide.read_bytes()).hexdigest() != GUIDE_DIGEST:
         errors.append(f"{GUIDE}: missing or modified {LAYOUT}")
@@ -283,8 +275,6 @@ def validate(root, baseline=None):
     check_agents = check_components(root, settings, profile, read, errors)
     check_folders(root, settings, errors)
     packages = check_packages(root, read, errors)
-    if "topic-create" in packages and knowledge_index:
-        check_knowledge_index(knowledge_index, errors)
     check_project_title(PROJECT, settings, project_name, errors)
     if check_agents:
         agents = read("AGENTS.md")
