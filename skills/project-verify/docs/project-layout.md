@@ -71,7 +71,13 @@ automated run supplies evidence for human review.
 
 ## Component choices
 
-Record a Components section in PROJECT.md using the table below. Set each choice independently to Create or Skip for a missing component, or Keep or Update for an existing component. Preserve the selected path on repeat runs. The infographic path names the actual rendered file under assets/diagrams/. A skipped infographic uses a dash for its path. If a selected component is missing, verification fails until it is supplied or the user changes the choice. Skip is N/A. The catalog is always required and provides discovery when the user skips AGENTS.md.
+During first configuration, record the announced project type under Components as a separate line, for example:
+
+README format: `studio`
+
+Use `assistant` for an assistant. Reuse the selection during maintenance. Resolve an older project’s missing selection at configuration time. The release profile governs publication independently.
+
+Record component choices in PROJECT.md using the table below. Set each choice independently to Create or Skip for a missing component, or Keep or Update for an existing component. Preserve the selected path on repeat runs. The infographic path names the actual rendered file under assets/diagrams/. A skipped infographic uses a dash for its path. If a selected component is missing, verification fails until it is supplied or the user changes the choice. Skip is N/A. The catalog is always required and provides discovery when the user skips AGENTS.md.
 
 | Component | Choice | Path |
 | --- | --- | --- |

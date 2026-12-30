@@ -1,15 +1,16 @@
 # Field Notes example
 
-This fictional specialized project has one registered report and three public actions. Its owner requested a knowledge index and skipped the infographic. The report destination in its master index is `../assets/reports/spring-count.md`.
+This fictional assistant maintains one registered report and a visit register declared by its visit-recording skill. It has one indexed topic and three public actions. Its owner skipped the infographic. The report destination in its master index is `../assets/reports/spring-count.md`.
 
 ```markdown
 <h1 align="center">Field Notes</h1>
 
 <p align="center">A field journal for tracking changes between site visits.</p>
 
-## Reports
+## Maintained Documents
 
 - Spring bird count at Alder Marsh (`assets/reports/spring-count.md`)
+- Site visit register (`assets/registers/site-visits.md`)
 
 ## Available Knowledge
 

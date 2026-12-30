@@ -71,7 +71,7 @@ Follow the [project layout](skills/project-verify/docs/project-layout.md). Run `
 
 ### Writing style
 
-- Write for an agent about to act. Open with a short factual paragraph. Use the configured name, the work it supports and the first-use conditions. Use the README for the reader’s report index, requested topic index and public action list.
+- Write for an agent about to act. Open with a short factual paragraph. Use the configured name, the work it supports and the first-use conditions. Use the project’s chosen README for reader guidance and its public action list.
 - Start each instruction with a concrete verb. Name the record, decision or result. Use short sentences and bold lead-ins with the period inside the bold text. Quote user requests and questions. Put literal actions, paths and commands in backticks. Link the record where the agent needs it.
 - Give a concrete response for each distinct condition. For example, “Read the equipment register. Ask ‘Which item would you like to register first?’ when the register is empty. Report a missing register as a problem.” Use that distinction only when the target requires the register.
 - Link shared decisions and configuration from PROJECT.md. Keep procedures, local requirements and reusable evidence with their owning skills. Preserve narrower directory rules in their own scope.

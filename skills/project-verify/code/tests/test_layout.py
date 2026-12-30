@@ -47,6 +47,30 @@ class LayoutTests(unittest.TestCase):
         image.parent.mkdir(parents=True, exist_ok=True)
         image.write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
 
+    def test_readme_format_selects_the_target_sections(self):
+        settings = self.project / PROJECT
+        original = settings.read_text()
+        readme = self.project / "README.md"
+        formats = {
+            "studio": ["Overview", "Getting Started", "Available Actions"],
+            "assistant": ["Maintained Documents", "Available Knowledge", "Available Actions"],
+        }
+        for name, sections in formats.items():
+            settings.write_text(original.replace("## Components", f"## Components\n\nREADME format: `{name}`"))
+            for actual in formats.values():
+                with self.subTest(selected=name, headings=actual):
+                    readme.write_text("".join(f"## {title}\n" for title in actual))
+                    errors = validate(self.project)
+                    if actual == sections:
+                        self.assertEqual(errors, [])
+                    else:
+                        self.assertTrue(any(f"{name} format expects" in e for e in errors))
+        readme.write_text("## Maintained Documents\n```markdown\n## Available Knowledge\n```\n## Available Actions\n")
+        self.assertTrue(any("assistant format expects" in e for e in validate(self.project)))
+        for marker in ["README format: `other`", "README format: `assistant`\nREADME format: `studio`"]:
+            settings.write_text(original.replace("## Components", f"## Components\n{marker}"))
+            self.assertTrue(any("record one README format" in e for e in validate(self.project)))
+
     def test_public_status_route(self):
         for file in ["AGENTS.md", "skills/INDEX.md"]:
             path = self.project / file

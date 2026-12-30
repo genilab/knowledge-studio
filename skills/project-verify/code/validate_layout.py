@@ -9,7 +9,7 @@ from inherit_writing import FILES
 ROOT = Path(__file__).resolve().parents[3]
 GUIDE = "skills/project-verify/docs/project-layout.md"
 LAYOUT = "Project layout v5"
-GUIDE_DIGEST = "f09001fb1d764b84ca1a86f8ca186cd475a944a2a1d17d9ef9b767da199795b7"
+GUIDE_DIGEST = "adac1b72b548bc5dddb9aa78a78125c765a8a2a23209d475663d39a4bd7a6389"
 PROJECT = "PROJECT.md"
 PROJECT_SECTIONS = ["## Shared decisions", "## Components", "## Project folders"]
 AGENT_SECTIONS = ["## Operations", "### Operating cycle", "### Action dispatcher"]
@@ -77,6 +77,43 @@ def check_profile(settings, errors):
     return config.get("project", "").strip().strip("'\""), profile
 
 
+README_SECTIONS = {
+    "studio": ["Overview", "Getting Started", "Available Actions"],
+    "assistant": ["Maintained Documents", "Available Knowledge", "Available Actions"],
+}
+
+
+def readme_format(components, errors):
+    choices = re.findall(r"^README format:(.*)$", components, re.M)
+    if not choices:  # Older checkouts resolve the type during configuration.
+        return None
+    if len(choices) == 1:
+        for name in README_SECTIONS:
+            if choices[0].strip() == f"`{name}`":
+                return name
+    errors.append(f"{PROJECT}: record one README format, `studio` or `assistant`")
+    return None
+
+
+def check_readme_sections(body, name, errors):
+    headings = []
+    fence = ""
+    for line in body.splitlines():
+        if fence:
+            closing = line.strip()
+            if closing.startswith(fence) and closing.strip(fence[0]) == "" and not line.startswith(("    ", "\t")):
+                fence = ""
+            continue
+        opening = re.match(r" {0,3}(`{3,}|~{3,})", line)
+        if opening:
+            fence = opening[1]
+        elif line.startswith("## "):
+            headings.append(line[3:].strip())
+    expected = README_SECTIONS[name]
+    if headings != expected:
+        errors.append(f"README.md: {name} format expects " + ", ".join(expected))
+
+
 def check_components(root, settings, profile, read, errors):
     section = re.search(r"^## Components[ \t]*$([\s\S]*?)(?=^## |\Z)", settings, re.M)
     if not section:
@@ -89,6 +126,7 @@ def check_components(root, settings, profile, read, errors):
     rows = check_table(section[1], ["Component", "Choice", "Path"], PROJECT, errors)
     if sorted(row[0] for row in rows) != ["AGENTS.md", "Infographic", "README.md"]:
         errors.append(f"{PROJECT}: select each component exactly once")
+    format_name = readme_format(section[1], errors)
     check_agents = False
     for name, choice, location in rows:
         if choice not in {"Create", "Update", "Keep", "Skip"}:
@@ -106,7 +144,9 @@ def check_components(root, settings, profile, read, errors):
         if name == "AGENTS.md":
             check_agents = True
         elif name == "README.md":
-            read(location)
+            body = read(location)
+            if body and format_name:
+                check_readme_sections(body, format_name, errors)
         elif name == "Infographic":
             image = root / location
             diagrams = root / "assets/diagrams"
