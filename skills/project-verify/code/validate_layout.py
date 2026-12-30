@@ -9,7 +9,7 @@ from inherit_writing import FILES
 ROOT = Path(__file__).resolve().parents[3]
 GUIDE = "skills/project-verify/docs/project-layout.md"
 LAYOUT = "Project layout v5"
-GUIDE_DIGEST = "adac1b72b548bc5dddb9aa78a78125c765a8a2a23209d475663d39a4bd7a6389"
+GUIDE_DIGEST = "9f3911d1fa46168289ceece141b0aaf10d9a3d9f3968973e999a4ed6da77267f"
 PROJECT = "PROJECT.md"
 PROJECT_SECTIONS = ["## Shared decisions", "## Components", "## Project folders"]
 AGENT_SECTIONS = ["## Operations", "### Operating cycle", "### Action dispatcher"]
@@ -79,7 +79,8 @@ def check_profile(settings, errors):
 
 README_SECTIONS = {
     "studio": ["Overview", "Getting Started", "Available Actions"],
-    "assistant": ["Maintained Documents", "Available Knowledge", "Available Actions"],
+    "project-public": ["Overview", "Using This Project", "Available Actions"],
+    "project-private": ["Maintained Documents", "Available Knowledge", "Available Actions"],
 }
 
 
@@ -88,10 +89,13 @@ def readme_format(components, errors):
     if not choices:  # Older checkouts resolve the type during configuration.
         return None
     if len(choices) == 1:
+        if choices[0].strip() == "`assistant`":
+            errors.append(f"{PROJECT}: resolve the legacy assistant README format from the target audience")
+            return None
         for name in README_SECTIONS:
             if choices[0].strip() == f"`{name}`":
                 return name
-    errors.append(f"{PROJECT}: record one README format, `studio` or `assistant`")
+    errors.append(f"{PROJECT}: record one README format: `studio`, `project-public` or `project-private`")
     return None
 
 

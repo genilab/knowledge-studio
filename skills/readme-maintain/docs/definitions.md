@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Maintain a public guide for a studio or a working index for an assistant.
+Maintain the project’s selected studio guide, public project guide or private project reference.
 
 ## Operation
 
@@ -10,7 +10,7 @@ Create or refresh a selected README from the target’s own project settings and
 
 ## Requirements
 
-- **Format:** Center the project title. Preserve the applicable subtitle, selected infographic and verified badges above the body.
-- **Guidelines:** Use exact titles, plain references and backticked project-relative paths. Preserve the author’s wording where it still applies. Keep body prose free of hyperlinks.
-- **Structure:** Use Overview, Getting Started and Available Actions for a studio. Use Maintained Documents, Available Knowledge and Available Actions for an assistant. State when an inventory is verified empty. Give each public request once with its full syntax and a short result.
-- **Operation:** R9. Honor component choices and explicit project conventions. Use the format announced at setup and recorded under Components in PROJECT.md. Check studio walkthroughs or assistant inventories against the target’s records and public catalog. Distinguish an unavailable index from an empty one. Use the same checks during specialization, maintenance and Verify all.
+- **Format:** Use the target’s title and subtitle. Public guides may include selected media and verified badges. A private reference opens directly from the title and subtitle into the inventories.
+- **Guidelines:** Use plain prose references in public guides. In private references, link document titles and topic titles to their actual files and give each a short description.
+- **Structure:** Studio teaches setup and specialization. Project public teaches access, browsing, searching and using results from the existing project. Project private lists maintained documents, knowledge topics and actions in that order. Check the target’s public requests and distinguish empty inventories from unavailable sources.
+- **Operation:** R9. Read the recorded format under Components in PROJECT.md. At first configuration identify the audience, asking when unclear. Announce and record the selection. Use it during maintenance and read-only verification. Honor component choices independently.

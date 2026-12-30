@@ -53,7 +53,8 @@ class LayoutTests(unittest.TestCase):
         readme = self.project / "README.md"
         formats = {
             "studio": ["Overview", "Getting Started", "Available Actions"],
-            "assistant": ["Maintained Documents", "Available Knowledge", "Available Actions"],
+            "project-public": ["Overview", "Using This Project", "Available Actions"],
+            "project-private": ["Maintained Documents", "Available Knowledge", "Available Actions"],
         }
         for name, sections in formats.items():
             settings.write_text(original.replace("## Components", f"## Components\n\nREADME format: `{name}`"))
@@ -66,8 +67,10 @@ class LayoutTests(unittest.TestCase):
                     else:
                         self.assertTrue(any(f"{name} format expects" in e for e in errors))
         readme.write_text("## Maintained Documents\n```markdown\n## Available Knowledge\n```\n## Available Actions\n")
-        self.assertTrue(any("assistant format expects" in e for e in validate(self.project)))
-        for marker in ["README format: `other`", "README format: `assistant`\nREADME format: `studio`"]:
+        self.assertTrue(any("project-private format expects" in e for e in validate(self.project)))
+        settings.write_text(original.replace("## Components", "## Components\nREADME format: `assistant`"))
+        self.assertTrue(any("resolve the legacy assistant" in e for e in validate(self.project)))
+        for marker in ["README format: `other`", "README format: `project-private`\nREADME format: `studio`"]:
             settings.write_text(original.replace("## Components", f"## Components\n{marker}"))
             self.assertTrue(any("record one README format" in e for e in validate(self.project)))
 
