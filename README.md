@@ -66,7 +66,9 @@ Open the cloned folder in your coding agent:
 
 ### (Method 3) Create a specialized project in chat
 
-Open a ChatGPT or Claude agent session with access to your target folder or cloud workspace. Open `SIMPLE_INSTANTIATION.md` at the root of the Knowledge Studio repository, copy the entire prompt and paste it into the chat.
+Open a ChatGPT or Claude agent session with access to your target folder or cloud workspace.
+
+Open [SIMPLE_INSTANTIATION.md](https://github.com/genilab/knowledge-studio/blob/a4ca438f3dcc7354635a13eba8cf917d9643eff0/SIMPLE_INSTANTIATION.md), copy the entire prompt and paste it into the chat.
 
 The agent asks for:
 
