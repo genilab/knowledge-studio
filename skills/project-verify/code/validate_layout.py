@@ -20,6 +20,18 @@ IMAGE_TYPES = {".svg", ".png", ".jpg", ".jpeg", ".webp", ".pdf"}
 DISPATCH = ["Cycle", "Subcycle", "Action", "Workflow", "Owning skills"]
 
 
+WORKING_TOPIC_ROUTES = {
+    "Work on topic {topic}": "topic-focus",
+    "Learn info about {sub-topic} [under {topic}]": "info-learn",
+}
+
+
+def check_working_topic_routes(routes, location, errors):
+    for action, owner in WORKING_TOPIC_ROUTES.items():
+        if [target for trigger, target in routes if trigger == action] != [owner]:
+            errors.append(f"{location}: route {action} once to {owner}")
+
+
 def check_table(body, columns, location, errors, *, allow_empty=False):
     tables = []
     current = []
@@ -190,14 +202,18 @@ def check_packages(root, read, errors):
     if status_entries != ["[project-status](project-status/SKILL.md)"]:
         errors.append("skills/INDEX.md: route Show status once to project-status")
     entries = []
+    routes = []
     for row in catalog:
         entry = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", row[0])
         if not entry or entry[2] != f"{entry[1]}/SKILL.md":
             errors.append(f"skills/INDEX.md: invalid package link {row[0]}")
             continue
         entries.append(entry[1])
+        routes.append((row[1], entry[1]))
         if f"]({entry[1]}/docs/validation.md)" not in row[3]:
             errors.append(f"skills/INDEX.md: missing evidence link for {entry[1]}")
+    if "topic-focus" in packages:
+        check_working_topic_routes(routes, "skills/INDEX.md", errors)
     if sorted(entries) != sorted(packages):
         errors.append("skills/INDEX.md: entries must match the flat package inventory exactly")
 
@@ -226,12 +242,18 @@ def check_dispatcher(agents, packages, errors):
     dispatcher = agents.partition("### Action dispatcher\n")[2].split("\n## ", 1)[0]
     owners = {f"skills/{name}/SKILL.md" for name in packages} | {"skills/INDEX.md"}
     status_routes = []
+    routes = []
     for row in check_table(dispatcher, DISPATCH, "AGENTS.md", errors):
         targets = re.findall(r"\]\(([^)]+)\)", row[-1])
+        for target in targets:
+            if target in owners and target.endswith("/SKILL.md"):
+                routes.append((row[2], Path(target).parent.name))
         if row[2] == "Show status":
             status_routes.append(targets)
         if not targets or any(target not in owners for target in targets):
             errors.append(f"AGENTS.md: unresolved skill owner for {row[2]}")
+    if "topic-focus" in packages:
+        check_working_topic_routes(routes, "AGENTS.md", errors)
     if status_routes != [["skills/project-status/SKILL.md"]]:
         errors.append("AGENTS.md: route Show status once to project-status")
 

@@ -7,7 +7,7 @@
 <p align="center">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent-Skills-teal">
   <img alt="Python 3.12 and 3.15" src="https://img.shields.io/badge/Python-3.12%20%7C%203.15-blue">
-  <img alt="Skills: 12" src="https://img.shields.io/badge/Skills-12-blue">
+  <img alt="Skills: 13" src="https://img.shields.io/badge/Skills-13-blue">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green"></a>
 </p>
 
@@ -44,7 +44,7 @@ Ask “Save this session” to create or refresh a local `SESSION.md`. The next 
 Clone Knowledge Studio into a local folder:
 
 ```sh
-git clone --branch tree-storage https://github.com/genilab/knowledge-studio.git my-knowledge-base
+git clone --branch tree-knowledge-benchmark https://github.com/genilab/knowledge-studio.git my-knowledge-base
 cd my-knowledge-base
 ```
 
@@ -54,9 +54,10 @@ Then, open `my-knowledge-base` in your AI coding agent. Use these requests to bu
 
 1. `Show status` — This process helps you see what knowledge and actions are available when you open a project. The agent summarizes topics and reports from `knowledge/INDEX.json` and skills from `skills/INDEX.md`. A fresh clone lists the bundled skills. If both indexes are valid and empty, the agent asks which idea, question, or paper you would like to start with. If an index is missing or unreadable, it names the path and summarizes the other index when available.
 2. `Create topic {name}` — This process lets you organize related sources around a question you want to explore. Describe what the topic should cover. Name a parent to create a subtopic. For example, create Water, then Rivers under `id:water`. The agent records the parent ID in JSON and creates `knowledge/water/rivers/info.md`. Each topic can hold documents and further subtopics.
-3. `Learn info about {topic}` — This process helps you find and reuse what you’ve read. Select a single topic by stable ID, such as `id:rivers`, when titles repeat. Attach a document, paste text or share a link. The agent updates the topic overview and creates a searchable Markdown record. You can scan the one-line `summary`, read the **Summary** and **Description** for details or use the `source` reference to revisit the original.
-4. `Show knowledge {topic}` — This process lets you see at a glance what you’ve collected on a topic. The agent shows the selected topic and all descendants with their own summaries and documents. You can follow the source links to check each description against the original.
-5. `Search knowledge {query} in {topic}` — This process helps you judge how well your sources answer a question. When you ask a question, the agent searches that subtree, cites the relevant evidence and flags gaps or conflicting accounts. You can follow the citations to check the answer and decide what to investigate next.
+3. `Work on topic Water` — This process sets Water as the default for learning in this chat.
+4. `Learn info about Rivers` — This process registers a supplied source in Rivers under Water. Use `Learn info about Rivers under Water` to specify the parent for one request.
+5. `Show knowledge {topic}` — This process lets you see at a glance what you’ve collected on a topic. The agent shows the selected topic and all descendants with their own summaries and documents. You can follow the source links to check each description against the original.
+6. `Search knowledge {query} in {topic}` — This process helps you judge how well your sources answer a question. When you ask a question, the agent searches that subtree, cites the relevant evidence and flags gaps or conflicting accounts. You can follow the citations to check the answer and decide what to investigate next.
 
 ### Instantiating a Specialized Project
 
@@ -65,7 +66,7 @@ There are cases where you want to use Knowledge Studio as the base for a special
 In either case, start by cloning Knowledge Studio into a local working folder.
 
 ```sh
-git clone --branch tree-storage https://github.com/genilab/knowledge-studio.git my-specialized-project
+git clone --branch tree-knowledge-benchmark https://github.com/genilab/knowledge-studio.git my-specialized-project
 cd my-specialized-project
 ```
 
@@ -80,7 +81,8 @@ Then, open `my-specialized-project` in your AI coding agent and use the followin
 
 - `Show status` opens a session with a summary of the knowledge index and skills catalog.
 - `Create topic {name}` creates a topic overview under `knowledge/` and adds it to `knowledge/INDEX.json`.
-- `Learn info about {topic}` registers each supplied document, retains its source reference, and updates the topic summary and document list.
+- `Work on topic {topic}` selects an existing topic as the default for learning in this chat.
+- `Learn info about {sub-topic} [under {topic}]` registers a source at one existing topic. An explicit parent takes precedence over the working topic for this request. With neither, the agent looks across the whole tree.
 - `Show knowledge [ALL or topic]` displays the hierarchy or a subtree with its source records.
 - `Search knowledge {query} [in {topic}]` searches all topics or a subtree and returns cited findings and gaps in chat.
 

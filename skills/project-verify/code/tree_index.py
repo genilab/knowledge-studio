@@ -97,14 +97,21 @@ class Tree:
             local(root, path)
             paths.add(path)
 
-    def select(self, selector):
+    def select(self, selector, under=None):
+        candidates = self.nodes
+        if under is not None:
+            subtree = self.walk(under)
+            parent = next(subtree)
+            candidates = {node["id"]: node for node in subtree}
         if selector.startswith("id:"):
             key = selector[3:]
-            require(key in self.nodes, f"unknown ID: {key}")
-            return key
-        matches = [k for k, n in self.nodes.items()
-                   if k == selector or n["title"].casefold() == selector.casefold()]
-        require(matches, f"unknown topic: {selector}")
+            matches = [key] if key in candidates else []
+        else:
+            matches = [key for key, node in candidates.items()
+                       if key == selector or node["title"].casefold() == selector.casefold()]
+        if not matches:
+            scope = f" under id:{parent['id']}" if under is not None else ""
+            raise ValueError(f"unknown topic: {selector}{scope}")
         if len(matches) > 1:
             options = ", ".join(f"id:{k} ({self.nodes[k]['path']})" for k in matches)
             raise ValueError(f"ambiguous topic, choose {options}")
@@ -130,9 +137,9 @@ class Tree:
         require(not target.is_symlink() and not target.exists(), f"occupied: {path}")
         return dict(id=key, title=title, scope=scope, parent=parent_id, path=path)
 
-    def check_source(self, selector, key, source):
+    def check_source(self, selector, key, source, under=None):
         """Identify an existing registration to compare, or validate a new destination."""
-        node = self.nodes[self.select(selector)]
+        node = self.nodes[self.select(selector, under)]
         require(text(key) and re.fullmatch(ID, key), "invalid document ID")
         check_reference(self.root, source)
         existing = list(self.records(node))
@@ -273,9 +280,10 @@ def preview(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["verify", "status", "show", "search", "preview",
-                                           "plan-topic", "check-source"])
+                                           "plan-topic", "check-source", "resolve"])
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[3])
     parser.add_argument("--topic", help="exact title or id:stable-id")
+    parser.add_argument("--under", help="limit learning to descendants of this topic")
     parser.add_argument("--query")
     parser.add_argument("--id")
     parser.add_argument("--title")
@@ -284,16 +292,20 @@ def main():
     args = parser.parse_args()
     root = args.root.resolve()
     try:
-        require(args.topic is None or args.action in ("show", "search", "plan-topic", "check-source"), "unexpected topic filter")
+        require(args.topic is None or args.action in ("show", "search", "plan-topic", "check-source", "resolve"), "unexpected topic filter")
+        require(args.under is None or args.action in ("resolve", "check-source"), "unexpected parent filter")
         if args.action == "preview":
             result = preview(root)
         else:
             tree = load(root)
             if args.action == "plan-topic":
                 result = tree.plan_topic(args.id, args.title, args.scope, args.topic)
+            elif args.action == "resolve":
+                require(args.topic, "select a single topic")
+                result = tree.nodes[tree.select(args.topic, args.under)]
             elif args.action == "check-source":
                 require(args.topic, "select a single topic")
-                result = {"compare_existing": tree.check_source(args.topic, args.id, args.source)}
+                result = {"compare_existing": tree.check_source(args.topic, args.id, args.source, args.under)}
             elif args.action == "verify":
                 tree.verify()
                 result = {"verified": True}

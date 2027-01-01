@@ -21,11 +21,17 @@ Each topic has one immutable global ID. A null parent denotes a root. Every othe
 
 Resolve `id:rivers` by exact ID. Otherwise match a whole ID or case-insensitive whole title. Show candidate IDs and paths for multiple matches and wait for a selection. Never resolve by substring. Reserve `all` and `source` as topic IDs. Use ALL for the full inventory. Show and search visit the selected node before all descendants. Learning affects just the selected node. A parent summary describes its own sources. Avoid copying summaries between nodes.
 
+## Working topic for learning
+
+`Work on topic {topic}` resolves the parent globally and remembers its stable ID for this chat and checkout. `Learn info about {sub-topic} [under {topic}]` uses the explicit parent for one request or the working topic if set. Pass the parent to `resolve` and `check-source` with `--under`. Match only descendants, including grandchildren, even when the target is an exact ID. With neither parent, omit the filter for global resolution. Multiple matches require a choice from the matching IDs and paths. A missing match blocks registration.
+
 ## Read-only commands
 
 Run from the checkout with Python 3.10 or later. The standard library suffices.
 
 ```sh
+python3 -B skills/project-verify/code/tree_index.py resolve --topic Water
+python3 -B skills/project-verify/code/tree_index.py resolve --topic Rivers --under id:water
 python3 -B skills/project-verify/code/tree_index.py status
 python3 -B skills/project-verify/code/tree_index.py show --topic id:water
 python3 -B skills/project-verify/code/tree_index.py search --topic id:water --query flow

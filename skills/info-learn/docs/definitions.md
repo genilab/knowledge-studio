@@ -18,3 +18,4 @@ Use the shared tree checker for deterministic validation.
 - **Operation:** R16. Decide whether a transcription is useful for each document and create it only when appropriate.
 - **Operation:** R11. Update the topic summary from registered documents, verify links and summary consistency, preserve existing records and do not invent unread content.
 - **Operation:** R2. Register only in the selected node. Verify original references and reject conflicting registrations without changing siblings or descendants.
+- **Operation:** R30. An explicit parent takes precedence over the working topic for one request. Resolve only within that branch when scoped and globally otherwise. A failed lookup blocks registration.

@@ -15,7 +15,7 @@ At the start of every new session, load this file and check `$BASE/SESSION.md` b
 Match the user's intent to the [action dispatcher](#action-dispatcher) and read the linked `SKILL.md` before acting. Accept natural language as well as the listed requests.
 
 - **Default start.** Use `Show status` when a session starts without a specific task, or when the user asks for status, says “Boot” or asks to open the project or knowledge base. Count every topic at every depth and each report once. Summarize the [knowledge index](knowledge/INDEX.json) and the [skills catalog](skills/INDEX.md). Only when both indexes are valid and have no entries, ask “Which idea, question, or paper would you like to start with?” If either index is missing, unreadable or malformed, name its path, mark affected counts unknown and summarize the available inventory.
-- **A specific request.** Go straight to the requested action. Use the supplied topic, scope and sources. Ask only for missing or ambiguous inputs. If asked to create a topic and learn a source together, verify the new topic before registering the source. Learning alone requires an existing topic.
+- **A specific request.** Go straight to the requested action. Use the supplied topic, scope and sources. Ask only for missing or ambiguous inputs. If asked to create a topic and learn a source together, verify the new topic before registering the source. Learning alone requires an existing topic. Use the explicit parent first, otherwise the working topic from this chat and checkout. A checkpoint can mention a previous selection as history. Start a new chat without an active selection.
 
 ## Operations
 
@@ -31,7 +31,8 @@ Match the user's intent to the [action dispatcher](#action-dispatcher) and read 
 | --- | --- | --- | --- | --- |
 | Loop 2 | Start | Show status | Summarize both indexes and report any missing index. | [project-status](skills/project-status/SKILL.md) |
 | Loop 2 | Organize | Create topic {name} | Confirm scope, optional parent and stable ID. Add the nested topic to the JSON index. | [topic-create](skills/topic-create/SKILL.md) |
-| Loop 2 | Learn | Learn info about {topic} | Register each supplied source and refresh the topic summary. | [info-learn](skills/info-learn/SKILL.md) |
+| Loop 2 | Organize | Work on topic {topic} | Select the working topic for learning in this conversation. | [topic-focus](skills/topic-focus/SKILL.md) |
+| Loop 2 | Learn | Learn info about {sub-topic} [under {topic}] | Register sources at one existing node under the explicit or working topic. With neither, resolve globally. | [info-learn](skills/info-learn/SKILL.md) |
 | Loop 2 | Browse | Show knowledge [ALL or topic] | Show the full inventory or a subtree with its documents and sources. | [knowledge-show](skills/knowledge-show/SKILL.md) |
 | Loop 2 | Retrieve | Search knowledge {query} [in {topic}] | Search the selected subtree or all indexed topics and return cited findings. | [knowledge-search](skills/knowledge-search/SKILL.md) |
 | Loop 1 | Setup | Specialize project | Preview the task and checks, apply agreed project changes in `PROJECT.md`, then demonstrate the result. | [project-maintain](skills/project-maintain/SKILL.md) |
