@@ -60,14 +60,14 @@ Then, open `my-knowledge-base` in your AI coding agent. Use these requests to bu
 
 There are cases where you want to use Knowledge Studio as the base for a specialized project. For example, you could be creating a **Research Assistant** with the skills required to compare competing explanations and design experiments, or a **Code Assistant** with specialized skills for translating requirements into software designs and test cases.
 
-In either case, start by cloning Knowledge Studio into a local working folder.
+For a new GitHub project, open its target repository in a local folder or select it in your cloud environment. For a local checkout, substitute your target owner and repository in this command.
 
 ```sh
-git clone https://github.com/genilab/knowledge-studio.git my-specialized-project
+git clone https://github.com/OWNER/PROJECT.git my-specialized-project
 cd my-specialized-project
 ```
 
-Then, open `my-specialized-project` in your AI coding agent and use the following core development skills to specialize the project.
+In the target checkout, ask your agent to instantiate a project from `genilab/knowledge-studio` using the source repository’s `skills/project-maintain/docs/instantiate-from-github.md` guide. It asks for your title, purpose, target GitHub repository and README format: `studio`, `project-public` or `project-private`. The guide covers importing the baseline before running the following actions.
 
 1. `Specialize project` — This process helps you tailor Knowledge Studio to the way you work. Bring one task you want to finish and an example of the result you need. Before changing files, the agent shows what it proposes to build, which skills already cover your needs and how you can check each requirement. For `AGENTS.md`, `README.md` and the infographic, you choose whether to **Create** or **Skip** each missing component and **Keep** or **Update** each existing one. You can correct the expected result or say what can wait. The agent records the agreed project purpose, settings and component choices in `PROJECT.md` and updates the check to match your correction. After the build, it tries your example and shows which first-use needs passed, where to inspect the evidence and which still need work.
 2. `Create skill {name}` — This process lets you teach the agent a recurring task so you don’t have to explain it each time. You describe when to use the skill, what it needs, what you expect it to produce and how you’ll check the result. The agent builds and validates the skill, then adds it to the skills catalog for reuse.

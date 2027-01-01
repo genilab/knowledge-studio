@@ -9,7 +9,7 @@ from inherit_writing import FILES
 ROOT = Path(__file__).resolve().parents[3]
 GUIDE = "skills/project-verify/docs/project-layout.md"
 LAYOUT = "Project layout v5"
-GUIDE_DIGEST = "9f3911d1fa46168289ceece141b0aaf10d9a3d9f3968973e999a4ed6da77267f"
+GUIDE_DIGEST = "06f26fcc43fb82a9cbee7ddd6efc215327cc5aede0a112b9ca1ea9194dd5a668"
 PROJECT = "PROJECT.md"
 PROJECT_SECTIONS = ["## Shared decisions", "## Components", "## Project folders"]
 AGENT_SECTIONS = ["## Operations", "### Operating cycle", "### Action dispatcher"]

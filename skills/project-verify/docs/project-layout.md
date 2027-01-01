@@ -75,7 +75,7 @@ During first configuration, record the announced project type under Components a
 
 README format: `studio`
 
-Use `studio` for a reusable studio, `project-public` for a guide to operating an instantiated project, or `project-private` for its owner’s linked reference. Reuse the target’s saved choice. At initialization, resolve a missing choice or the legacy `assistant` value from the intended audience. Ask when unclear. The release profile governs publication independently.
+Use `studio` for a reusable studio, `project-public` for a guide to operating an instantiated project, or `project-private` for its owner’s linked reference. Reuse the target’s saved choice. At initialization, ask for the README format unless the user already supplied the target’s choice. Explain the options by audience. Resolve a legacy `assistant` value during migration. The release profile governs publication independently.
 
 Record component choices in PROJECT.md using the table below. Set each choice independently to Create or Skip for a missing component, or Keep or Update for an existing component. Preserve the selected path on repeat runs. The infographic path names the actual rendered file under assets/diagrams/. A skipped infographic uses a dash for its path. If a selected component is missing, verification fails until it is supplied or the user changes the choice. Skip is N/A. The catalog is always required and provides discovery when the user skips AGENTS.md.
 
