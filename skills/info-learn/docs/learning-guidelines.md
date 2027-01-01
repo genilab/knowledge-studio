@@ -3,7 +3,7 @@
 Apply the shared [knowledge schema](../../topic-create/docs/knowledge-schema.md)
 to each supplied document, regardless of its format or subject.
 
-1. Resolve the existing topic, original source and safe document ID. Preflight
+1. Use `knowledge/INDEX.json` to resolve one exact ID or unique title. Never propagate a write through a subtree. Resolve the selected topic, original source and safe document ID. Preflight
    existing document records needed for the aggregate summary. Read only
    available, supplied or explicitly authorized content; report access gaps.
 2. Create one document information file under the topic's `source/` with `source` and one-line `summary` in

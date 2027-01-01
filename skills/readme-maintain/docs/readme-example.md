@@ -1,6 +1,6 @@
 # Private project example
 
-This fictional private project maintains one registered report and a visit register declared by its visit-recording skill. It has one indexed topic and three public actions. Its owner skipped the infographic. The report destination in its master index is `../assets/reports/spring-count.md`.
+This fictional private project maintains one registered report and a visit register declared by its visit-recording skill. It has one indexed topic and three public actions. Its owner skipped the infographic. The report destination in its master index is `assets/reports/spring-count.md`.
 
 ```markdown
 <h1 align="center">Field Notes</h1>

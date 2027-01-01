@@ -20,3 +20,4 @@
 - Guidelines [PASSED] -- Instructions define diagram scope, evidence and separation from README and release work.
 - Structure [PASSED] -- Required package files, supporting guides and catalog entry exist.
 - Operation [PASSED] -- Selection, source, rendering and accessibility checks are specified; target artifact approval remains separate.
+- Tree storage [PASSED] -- Inspected the rendered 960 by 340 SVG. The selected Rivers subtree includes Stations, excludes Lakes and leads to a document and original reference. Prior PNG retained separately.

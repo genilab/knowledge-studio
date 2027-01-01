@@ -7,7 +7,7 @@ Show topics and source-backed information without changing files.
 ## Operation
 
 Read-only topic view with provenance; does not repair or create content. Resolve roots and schema through the owning project configuration.
-The package is instruction-only; no Python runtime is required.
+Use the shared tree checker for deterministic validation.
 
 ## Requirements
 
@@ -16,3 +16,4 @@ The package is instruction-only; no Python runtime is required.
 - **Structure:** Keep SKILL.md, docs/definitions.md and docs/validation.md; maintain one selection entry.
 - **Operation:** R12. Keep all files unchanged during display.
 - **Operation:** Show topic summary, document records, original source links and explicit gaps.
+- **Operation:** R29. Resolve a unique node and include its entire subtree in parent-first order.

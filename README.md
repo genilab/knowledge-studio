@@ -1,8 +1,8 @@
 <h1 align="center">Knowledge Studio</h1>
 
-<p align="center">A graph-based knowledge base to support evidence-based AI systems.</p>
+<p align="center">Organize evidence in a topic tree and trace each finding to its source.</p>
 
-![Example project that extends topic and source management with report output](assets/diagrams/knowledge-workflow.png)
+![A topic and its descendants can each own Markdown documents. A search covers the selected branch and cites the original sources.](assets/diagrams/topic-tree.svg)
 
 <p align="center">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent-Skills-teal">
@@ -13,7 +13,7 @@
 
 ## Overview
 
-Knowledge Studio provides a framework for maintaining a graph-based knowledge base in Markdown. The graph links topics to document records and each record to its original source. People and AI agents can follow those links to check the evidence behind a finding.
+Knowledge Studio stores topic relationships and report registrations in `knowledge/INDEX.json`. Each topic has a Markdown overview and source records. Search Water to include Rivers, or search Rivers alone to leave its parent and siblings out. Follow a matching record to the original source.
 
 Our vision is to make knowledge management the starting point for building AI-centric information systems. People define what the system needs to know, which sources to trust and when a decision calls for human judgment. Agent skills use that knowledge to perform specific tasks and flag cases that need review.
 
@@ -37,7 +37,7 @@ Choose one method below. See **Available Actions** for the full list of requests
 
 ### (Method 1) Create a knowledge base
 
-Clone Knowledge Studio to start collecting sources locally.
+Clone Knowledge Studio to start collecting sources locally. The tree checker uses Python 3.10 or later.
 
 ```sh
 git clone https://github.com/genilab/knowledge-studio.git my-knowledge-base
@@ -47,8 +47,10 @@ cd my-knowledge-base
 Open the folder in your coding agent and use these setup requests:
 
 - `Show status` lists the topics, reports and skills already available.
-- `Create topic {name}` creates the first topic in your knowledge base.
-- `Learn info about {topic}` adds a source you provide to that topic.
+- `Create topic {name}` creates a root or a subtopic. For example, create Water, then create Rivers under `id:water`.
+- `Learn info about {topic}` adds a source to the selected topic.
+
+For an existing collection with a Markdown index, preview the migration first using `skills/topic-create/docs/knowledge-schema.md`.
 
 ### (Method 2) Create a specialized project from GitHub
 
@@ -82,10 +84,10 @@ Review the generated README and verification results in the chat.
 ## Available Actions
 
 - `Show status` opens a session with a summary of the knowledge index and skills catalog.
-- `Create topic {name}` creates a topic overview under `knowledge/` and adds it to `knowledge/INDEX.md`.
+- `Create topic {name}` creates a topic overview under `knowledge/` and adds it to `knowledge/INDEX.json`.
 - `Learn info about {topic}` registers each supplied document, retains its source reference, and updates the topic summary and document list.
-- `Show knowledge [ALL or topic]` displays available topics or a topic’s source-backed information.
-- `Search knowledge {query} [in {topic}]` finds supporting records and returns cited findings and gaps in chat.
+- `Show knowledge [ALL or topic]` displays the hierarchy or a subtree with its source records.
+- `Search knowledge {query} [in {topic}]` searches all topics or a subtree and returns cited findings and gaps in chat.
 
 ### Core Development
 

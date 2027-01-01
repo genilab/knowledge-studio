@@ -21,7 +21,7 @@ Set up a new Knowledge Studio-based project in my local folder or target cloud e
 
 (7) **Record the configuration.** In the target’s `PROJECT.md`, record my title, purpose, release settings and GitHub destination, or a local profile and null destination for local-only setup. Record the template source and commit separately. Under Components, record my README format and the agreed choices for `AGENTS.md`, `README.md` and the infographic.
 
-(8) **Prepare the files.** Create or update the selected README using this project’s own information. Apply the agreed component choices. Check that `knowledge/INDEX.md` indexes the project’s reports and topics and that `skills/INDEX.md` lists its installed skills. Preserve existing records and describe empty inventories accurately.
+(8) **Prepare the files.** Create or update the selected README using this project’s own information. Apply the agreed component choices. Check that `knowledge/INDEX.json` lists the project’s reports and topic hierarchy and that `skills/INDEX.md` lists its installed skills. Preserve existing records and describe empty inventories accurately.
 
 (9) **Demonstrate the result.** Run `Show status` from the target root and summarize the available reports, topics and skills. Walk through my example task using the project’s actual data. If the collection is empty, identify the first input needed.
 

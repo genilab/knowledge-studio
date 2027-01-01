@@ -29,8 +29,8 @@ Use the [public project example](docs/project-public-example.md). Keep public-fa
 
 Use the [private project example](docs/readme-example.md). Start with the project title and a short subtitle. Follow immediately with these three sections. Keep the infographic as an independent component, and keep badges, onboarding prose and promotional material out of this personal reference.
 
-1. **Maintained Documents** lists each report registered in `knowledge/INDEX.md` and other documents maintained by the project’s owning skills. Link the document title directly to its file and give a short description of what is inside. Resolve master-index destinations from `knowledge/` before making links relative to the root README. List each maintained output once.
-2. **Available Knowledge** lists each indexed topic. Link its title to the actual topic overview and describe its scope. Use the target’s knowledge index on every refresh.
+1. **Maintained Documents** lists each report registered in `knowledge/INDEX.json` and other documents maintained by the project’s owning skills. Link the document title directly to its file and give a short description of what is inside. Use the registered checkout-relative report path for the link. List each maintained output once.
+2. **Available Knowledge** lists each indexed topic at every depth. Link its title to `knowledge/{path}/info.md` using the indexed path and describe its scope. Use the target’s knowledge index on every refresh.
 3. **Available Actions** lists the target’s user-facing requests from `skills/INDEX.md` in catalog order. Give each full request and a short result. Check the dispatcher when present.
 
 Use Markdown links for document and topic titles in the private reference. Keep prose references plain in the two public guides and use backticks for filenames. Header badges and media may link in the public guides. Include all three private sections even for an empty collection. State a verified empty inventory directly. For an unavailable source, name the affected path, identify the unknown coverage and retain previously verified entries pending reconciliation.

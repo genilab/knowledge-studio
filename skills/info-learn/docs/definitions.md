@@ -7,7 +7,7 @@ Register each supplied document in an existing topic with source links, summarie
 ## Operation
 
 Create document information records, decide transcription utility, and update the topic summary and document list. Preserve original references; do not create topics or retrieve unrelated material. Resolve roots and schema through the owning project configuration.
-The package is instruction-only; no Python runtime is required.
+Use the shared tree checker for deterministic validation.
 
 ## Requirements
 
@@ -17,3 +17,4 @@ The package is instruction-only; no Python runtime is required.
 - **Operation:** R14. Write each document record as `source/{document-id}_info.md` with Summary and Description sections. Store the original source reference and one-line summary in each document record's front matter; keep the topic list synchronized.
 - **Operation:** R16. Decide whether a transcription is useful for each document and create it only when appropriate.
 - **Operation:** R11. Update the topic summary from registered documents, verify links and summary consistency, preserve existing records and do not invent unread content.
+- **Operation:** R2. Register only in the selected node. Verify original references and reject conflicting registrations without changing siblings or descendants.
