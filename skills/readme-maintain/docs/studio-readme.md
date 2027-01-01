@@ -67,7 +67,7 @@ Close Overview with its level-three subsection `### Why do we need this?`. Expla
 
 Introduce the choice once and point to Available Actions. Give each supported method its own numbered level-three heading. Include only the steps needed to initialize the project, with commands or a starting request where helpful.
 
-For Knowledge Studio, use three methods in order: create a knowledge base, create a specialized project from GitHub, and create a specialized project in chat. Refer to `DEFAULT_INSTANTIATION.md` in the chat method. Other studios use the methods they support.
+For Knowledge Studio, use three methods in order: create a knowledge base, create a specialized project from GitHub, and create a specialized project in chat. In the chat method, link directly to `DEFAULT_INSTANTIATION.md` with a GitHub permalink pinned to the prompt’s latest revision. Refresh the link when the prompt changes. Other studios use the methods they support.
 
 ### Available Actions
 

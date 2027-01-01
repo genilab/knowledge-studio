@@ -66,12 +66,7 @@ Open the cloned folder in your coding agent:
 
 ### (Method 3) Create a specialized project in chat
 
-Open a ChatGPT or Claude agent session with access to your target folder or cloud workspace. Run this GitHub CLI command in a terminal, then copy the prompt it prints and paste it into the chat.
-
-```sh
-gh api -H 'Accept: application/vnd.github.raw+json' \
-  'repos/genilab/knowledge-studio/contents/DEFAULT_INSTANTIATION.md?ref=experiment/readme-formats'
-```
+Open a ChatGPT or Claude agent session with access to your target folder or cloud workspace. Open [DEFAULT_INSTANTIATION.md](https://github.com/genilab/knowledge-studio/blob/0d1280ff3216e0afe0937f9f1d4ad1edd1f6759a/DEFAULT_INSTANTIATION.md), copy the entire prompt and paste it into the chat.
 
 The agent asks for:
 
