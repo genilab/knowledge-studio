@@ -70,7 +70,7 @@ Open the cloned folder in your coding agent:
 
 Open a ChatGPT or Claude agent session with access to your target folder or cloud workspace.
 
-Open [SIMPLE_INSTANTIATION.md](https://github.com/genilab/knowledge-studio/blob/a4ca438f3dcc7354635a13eba8cf917d9643eff0/SIMPLE_INSTANTIATION.md), copy the entire prompt and paste it into the chat.
+Open [SIMPLE_INSTANTIATION.md](https://github.com/genilab/knowledge-studio/blob/42139ea0bcdcc110b27db3d724d98f6c7cad3d3f/SIMPLE_INSTANTIATION.md), copy the entire prompt and paste it into the chat.
 
 The agent asks for:
 
