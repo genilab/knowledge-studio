@@ -71,7 +71,7 @@ For Knowledge Studio, use three methods in order: create a knowledge base, creat
 
 ### Available Actions
 
-List primary actions directly under the heading. Use the exact public request in backticks, including its required and optional parameters. Follow it with a present-tense verb and its result in one sentence. Use catalog order. Group maintenance actions under `### Core Maintenance` when present unless the project specifies another heading. List `Show status` as the default start in base and specialized projects. Knowledge Studio lists it before its four knowledge requests followed by four actions under `### Core Development`. Omit introductory text, placeholder instructions, loop numbers and internal routines.
+List primary actions directly under the heading. Use the exact public request in backticks, including its required and optional parameters. Follow it with a present-tense verb and its result in one sentence. Use catalog order. Group maintenance actions under `### Core Maintenance` when present unless the project specifies another heading. List `Show status` as the default start in base and specialized projects. Knowledge Studio lists it before its five knowledge requests followed by four actions under `### Core Development`. Omit introductory text, placeholder instructions, loop numbers and internal routines.
 
 ## Component choices and checks
 

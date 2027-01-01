@@ -108,6 +108,37 @@ class TreeTests(unittest.TestCase):
                 self.learn("id:east", key, source, "Changed")
         self.assertEqual(self.snapshot(), snapshot)
 
+    def test_learning_under_working_topic_and_one_time_override(self):
+        self.create("water", "Water")
+        self.create("coast", "Coast")
+        self.create("basin", "Basin", "Water")
+        river = self.create("river-stations", "Stations", "Basin")
+        shore = self.create("shore-stations", "Stations", "Coast")
+        tree = load(self.root)
+        working_topic = "id:" + tree.select("Water")
+        index = self.file.read_bytes()
+
+        for parent, destination, key in [(working_topic, river, "first"), ("Coast", shore, "override"),
+                                         (working_topic, river, "next")]:
+            target = "id:" + tree.select("Stations", under=parent)
+            self.assertIsNone(tree.check_source(target, key, None, under=parent))
+            self.learn(target, key, None, key)
+            self.assertTrue((destination / "source" / (key + "_info.md")).is_file())
+        self.assertEqual(self.file.read_bytes(), index)
+        before = self.snapshot()
+        for target, parent in [("id:shore-stations", working_topic), ("Water", working_topic),
+                               ("Absent", "Water"), ("Stations", "Unknown")]:
+            with self.subTest(target=target, parent=parent), self.assertRaises(ValueError):
+                tree.check_source(target, "blocked", None, under=parent)
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            tree.select("Stations")
+        self.assertEqual(tree.select("id:shore-stations"), "shore-stations")
+        self.assertEqual(before, self.snapshot())
+        self.create("other-stations", "Stations", "Water")
+        with self.assertRaisesRegex(ValueError, "ambiguous") as error:
+            load(self.root).select("Stations", working_topic)
+        self.assertNotIn("shore-stations", str(error.exception))
+
     def test_cli_status_selection_and_preflight(self):
         script = Path(__file__).resolve().parents[1] / "tree_index.py"
 
@@ -128,6 +159,10 @@ class TreeTests(unittest.TestCase):
                   "--scope", "Local observations")
         self.create("rivers", "Rivers", "id:water")
         self.assertEqual(cli("show", "--topic", "Rivers"), [row])
+        self.assertEqual(cli("resolve", "--topic", "Rivers", "--under", "Water"), row)
+        self.assertIsNone(cli("check-source", "--topic", "id:rivers", "--under", "Water",
+                              "--id", "note")["compare_existing"])
+        self.assertIn("unknown topic", cli("resolve", "--topic", "Water", "--under", "Rivers", success=False))
         self.assertIsNone(cli("check-source", "--topic", "Rivers", "--id", "note")["compare_existing"])
         self.learn("Rivers", "note", None, "Downstream flow")
         before = self.snapshot()

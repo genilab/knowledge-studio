@@ -2,18 +2,18 @@
 
 <p align="center">Organize evidence in a topic tree and trace each finding to its source.</p>
 
-![A topic and its descendants can each own Markdown documents. A search covers the selected branch and cites the original sources.](assets/diagrams/topic-tree.svg)
+![Example project that extends topic and source management with report output](assets/diagrams/knowledge-workflow.png)
 
 <p align="center">
   <img alt="Agent Skills" src="https://img.shields.io/badge/Agent-Skills-teal">
   <img alt="Python 3.12 and 3.15" src="https://img.shields.io/badge/Python-3.12%20%7C%203.15-blue">
-  <img alt="Skills: 12" src="https://img.shields.io/badge/Skills-12-blue">
+  <img alt="Skills: 13" src="https://img.shields.io/badge/Skills-13-blue">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green"></a>
 </p>
 
 ## Overview
 
-Knowledge Studio stores topic relationships and report registrations in `knowledge/INDEX.json`. Each topic has a Markdown overview and source records. Search Water to include Rivers, or search Rivers alone to leave its parent and siblings out. Follow a matching record to the original source.
+Knowledge Studio provides a framework for maintaining a graph-based knowledge base in Markdown. The graph links topics to document records and each record to its original source. People and AI agents can follow those links to check the evidence behind a finding.
 
 Our vision is to make knowledge management the starting point for building AI-centric information systems. People define what the system needs to know, which sources to trust and when a decision calls for human judgment. Agent skills use that knowledge to perform specific tasks and flag cases that need review.
 
@@ -48,7 +48,7 @@ Open the folder in your coding agent and use these setup requests:
 
 - `Show status` lists the topics, reports and skills already available.
 - `Create topic {name}` creates a root or a subtopic. For example, create Water, then create Rivers under `id:water`.
-- `Learn info about {topic}` adds a source to the selected topic.
+- Say `Work on topic Water`, then `Learn info about Rivers` with your source. For a single request, say `Learn info about Rivers under Water`.
 
 For an existing collection with a Markdown index, preview the migration first using `skills/topic-create/docs/knowledge-schema.md`.
 
@@ -85,7 +85,8 @@ Review the generated README and verification results in the chat.
 
 - `Show status` opens a session with a summary of the knowledge index and skills catalog.
 - `Create topic {name}` creates a topic overview under `knowledge/` and adds it to `knowledge/INDEX.json`.
-- `Learn info about {topic}` registers each supplied document, retains its source reference, and updates the topic summary and document list.
+- `Work on topic {topic}` selects an existing topic as the default for learning in this chat.
+- `Learn info about {sub-topic} [under {topic}]` registers a source at one existing topic. An explicit parent takes precedence over the working topic for this request. With neither, the agent looks across the whole tree.
 - `Show knowledge [ALL or topic]` displays the hierarchy or a subtree with its source records.
 - `Search knowledge {query} [in {topic}]` searches all topics or a subtree and returns cited findings and gaps in chat.
 

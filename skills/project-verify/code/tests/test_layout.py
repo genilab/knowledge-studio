@@ -35,10 +35,17 @@ class LayoutTests(unittest.TestCase):
         name = re.search(r"^project: (.+)$", body, re.M)[1].strip("'\"")
         owner = "skills/project-maintain/SKILL.md"
         links = " ".join(f"[guide]({path})" for path in [PROJECT, GUIDE, "skills/INDEX.md"])
+        learning_routes = ""
+        if (self.project / "skills/topic-focus/SKILL.md").is_file():
+            learning_routes = (
+                "| Loop 2 | Organize | Work on topic {topic} | Select | [skill](skills/topic-focus/SKILL.md) |\n"
+                "| Loop 2 | Learn | Learn info about {sub-topic} [under {topic}] | Learn | [skill](skills/info-learn/SKILL.md) |\n"
+            )
         (self.project / "AGENTS.md").write_text(
             f"# {name} instructions\n\n{links}\n## Operations\n### Operating cycle\n### Action dispatcher\n"
             "| Cycle | Subcycle | Action | Workflow | Owning skills |\n| --- | --- | --- | --- | --- |\n"
             "| Loop 2 | Start | Show status | Summarize both indexes | [skill](skills/project-status/SKILL.md) |\n"
+            f"{learning_routes}"
             f"| Loop 1 | Setup | Specialize project | Configure | [skill]({owner}) |\n"
         )
         (self.project / "README.md").write_text(f"# {name}\n")
@@ -83,6 +90,21 @@ class LayoutTests(unittest.TestCase):
                     path.write_text(body.replace(row, change))
                     self.assertIn(f"{file}: route Show status once to project-status", validate(self.project))
             path.write_text(body)
+
+    def test_working_topic_routes_in_catalog_and_selected_dispatcher(self):
+        if not (self.project / "skills/topic-focus/SKILL.md").is_file():
+            self.skipTest("target does not use working topics")
+        for name in ["AGENTS.md", "skills/INDEX.md"]:
+            path = self.project / name
+            original = path.read_text()
+            for action, owner in [("Work on topic {topic}", "topic-focus"),
+                                  ("Learn info about {sub-topic} [under {topic}]", "info-learn")]:
+                row = next(line for line in original.splitlines() if f"| {action} |" in line)
+                for replacement in [row.replace(action, "Obsolete request"), row.replace(owner, "topic-create")]:
+                    with self.subTest(name=name, replacement=replacement):
+                        path.write_text(original.replace(row, replacement))
+                        self.assertIn(f"{name}: route {action} once to {owner}", validate(self.project))
+            path.write_text(original)
 
     def test_optional_session_checkpoint(self):
         self.assertEqual(validate(self.project), [])
