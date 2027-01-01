@@ -9,11 +9,11 @@ from inherit_writing import FILES
 ROOT = Path(__file__).resolve().parents[3]
 GUIDE = "skills/project-verify/docs/project-layout.md"
 LAYOUT = "Project layout v5"
-GUIDE_DIGEST = "1ebe150617238a5c9da83924d583f01eee9e1d2f693e58fab77ea5c261b0c847"
+GUIDE_DIGEST = "df3803d563f3ac92ff8171b783b720ae14d99dc6166200f07190813d266aafa1"
 PROJECT = "PROJECT.md"
 PROJECT_SECTIONS = ["## Shared decisions", "## Components", "## Project folders"]
 AGENT_SECTIONS = ["## Operations", "### Operating cycle", "### Action dispatcher"]
-ROOT_DOCUMENTS = {PROJECT, "DEFAULT_INSTANTIATION.md", "AGENTS.md", "README.md", "LICENSE.md", "CONTRIBUTING.md",
+ROOT_DOCUMENTS = {PROJECT, "SIMPLE_INSTANTIATION.md", "AGENTS.md", "README.md", "LICENSE.md", "CONTRIBUTING.md",
                   "CODE_OF_CONDUCT.md", "SECURITY.md", "CHANGELOG.md"}
 IMAGE_TYPES = {".svg", ".png", ".jpg", ".jpeg", ".webp", ".pdf"}
 DISPATCH = ["Cycle", "Subcycle", "Action", "Workflow", "Owning skills"]
