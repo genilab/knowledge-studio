@@ -34,7 +34,8 @@ group needs no placeholder.
 An optional root `SESSION.md` holds local session context. Keep it untracked and outside project prose checks. Use a regular file and exclude links.
 
 The root holds AGENTS.md, an applicable README.md and repository-wide
-license, contributor, conduct, security or change records. Declare any additional
+license, contributor, conduct, security or change records. The optional root
+`DEFAULT_INSTANTIATION.md` contains a reusable project setup prompt for chat. Declare any additional
 root directories needed for implementation or tooling in **Project folders**
 using the same path format. Each skill keeps its supporting documents under
 `skills/{name}/docs/`. Runtime metadata and hidden tool configuration need no

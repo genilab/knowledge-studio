@@ -60,7 +60,15 @@ Then, open `my-knowledge-base` in your AI coding agent. Use these requests to bu
 
 There are cases where you want to use Knowledge Studio as the base for a specialized project. For example, you could be creating a **Research Assistant** with the skills required to compare competing explanations and design experiments, or a **Code Assistant** with specialized skills for translating requirements into software designs and test cases.
 
-In either case, start by cloning Knowledge Studio into a local working folder.
+To create the project through a chat session:
+
+- Create the target GitHub repository or a local project folder.
+- Open a new agent chat in that folder or in a cloud environment with access to the target repository.
+- Open `DEFAULT_INSTANTIATION.md` at the root of the Knowledge Studio repository. Copy the entire file, paste it into the chat and send it.
+- Supply the project title, purpose, target repository (or “local only”) and README choice: `studio`, `project-public` or `project-private`.
+- Review the generated README, the `Show status` summary and the `Verify all` results. Request a commit and push when you are ready to publish.
+
+For manual setup, start by cloning Knowledge Studio into a local working folder.
 
 ```sh
 git clone https://github.com/genilab/knowledge-studio.git my-specialized-project
