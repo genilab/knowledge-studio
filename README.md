@@ -44,19 +44,43 @@ git clone https://github.com/genilab/knowledge-studio.git my-knowledge-base
 cd my-knowledge-base
 ```
 
-Open the folder in your coding agent and ask it to create your first topic.
+Open the folder in your coding agent and use these setup requests:
+
+- `Show status` lists the topics, reports and skills already available.
+- `Create topic {name}` creates the first topic in your knowledge base.
+- `Learn info about {topic}` adds a source you provide to that topic.
 
 ### (Method 2) Create a specialized project from GitHub
 
-1. Fork `genilab/knowledge-studio` into your GitHub account or organization.
-2. Clone your fork and open its root folder in your coding agent.
-3. Ask `Specialize project`. Give the agent your project’s title, purpose and fork URL.
+From the directory where you want the project folder, use the signed-in GitHub CLI to fork and clone Knowledge Studio. Add `--org YOUR-ORG` to create the fork in an organization.
+
+```sh
+gh repo fork genilab/knowledge-studio --clone
+cd knowledge-studio
+```
+
+Open the cloned folder in your coding agent:
+
+- `Specialize project` configures your fork. Supply the project title, purpose and fork URL.
+- `Verify all` checks the configured project and reports anything that needs attention.
 
 ### (Method 3) Create a specialized project in chat
 
-1. Open an agent chat in a new local project folder or a cloud workspace with access to your target repository.
-2. Copy the contents of `DEFAULT_INSTANTIATION.md` from the Knowledge Studio repository, paste them into the chat and send.
-3. Supply the title, purpose, target repository (or “local only”) and README format (`studio`, `project-public` or `project-private`). Review the generated README and verification results.
+Open a ChatGPT or Claude agent session with access to your target folder or cloud workspace. Run this GitHub CLI command in a terminal, then copy the prompt it prints and paste it into the chat.
+
+```sh
+gh api -H 'Accept: application/vnd.github.raw+json' \
+  'repos/genilab/knowledge-studio/contents/DEFAULT_INSTANTIATION.md?ref=experiment/readme-formats'
+```
+
+The agent asks for:
+
+- **Title** — the name to use in the project and README.
+- **Purpose** — who will use the project and one task it should support.
+- **Destination** — the target GitHub repository, or “local only.”
+- **README format** — `studio`, `project-public` or `project-private`.
+
+Review the generated README and verification results in the chat.
 
 ## Available Actions
 
